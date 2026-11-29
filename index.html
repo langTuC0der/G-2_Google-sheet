@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kỹ năng Google Sheets THCS · Cổng GĐ3</title>
+  <meta name="description" content="Trung tâm học tập khóa Kỹ năng Google Sheets dành cho học sinh THCS – lộ trình 12 buổi từ làm quen bảng tính đến Dashboard cá nhân.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --emerald: #0f9d58;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --teal: #0d9488;
+      --yellow: #f59e0b;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+      --paper: #ffffff;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 4%, rgba(15, 157, 88, .12), transparent 28rem),
+        radial-gradient(circle at 8% 12%, rgba(13, 148, 136, .10), transparent 26rem),
+        #f4f7f9;
+      font: 16px/1.6 Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 70px;
+      padding: 12px clamp(18px, 4vw, 54px);
+      border-bottom: 1px solid rgba(226, 232, 240, .9);
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem; }
+    .mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+      color: white; background: linear-gradient(135deg, var(--emerald), var(--teal)); font-weight: 900;
+    }
+    .nav-links { display: flex; gap: 8px; margin-left: auto; align-items: center; }
+    .nav-pill {
+      display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px;
+      border-radius: 10px; border: 1px solid var(--line); background: white;
+      font-size: .82rem; font-weight: 700; transition: .18s ease;
+    }
+    .nav-pill:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .nav-pill.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+    .nav-pill.primary:hover { background: var(--emerald-dark); color: white; }
+
+    .page { width: min(1240px, 100%); margin: auto; padding: 34px clamp(16px, 4vw, 48px) 70px; }
+
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(28px, 4.5vw, 52px);
+      border-radius: 28px; color: white;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 75%);
+      box-shadow: 0 25px 60px rgba(6, 78, 59, .24);
+      margin-bottom: 32px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 320px; height: 320px; right: -80px; bottom: -140px;
+      border: 45px solid rgba(255, 255, 255, .06); border-radius: 50%; pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 99px; background: rgba(16, 185, 129, .2); border: 1px solid rgba(110, 231, 183, .35);
+      color: #6ee7b7; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.12; letter-spacing: -.03em; }
+    .hero p { max-width: 720px; color: #cbd5e1; margin: 0 0 24px; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+      border-radius: 12px; font-weight: 800; font-size: .92rem; transition: .2s ease;
+    }
+    .btn-emerald { background: #10b981; color: #022c22; }
+    .btn-emerald:hover { background: #34d399; transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255, 255, 255, .1); color: white; border: 1px solid rgba(255, 255, 255, .22); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .2); }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 34px;
+    }
+    .stat-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .stat-card b { display: block; font-size: 1.55rem; color: var(--emerald-dark); }
+    .stat-card span { font-size: .82rem; color: var(--muted); font-weight: 600; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 18px; gap: 12px; }
+    .section-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow); transition: .2s ease;
+    }
+    .card.ready:hover { border-color: var(--emerald); transform: translateY(-3px); }
+    .card.planned { opacity: .78; background: #fafcff; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge {
+      padding: 4px 10px; border-radius: 99px; font-size: .72rem; font-weight: 800;
+    }
+    .badge-num { background: #ecfdf5; color: var(--emerald-dark); }
+    .badge-ready { background: #d1fae5; color: #065f46; }
+    .badge-soon { background: #f1f5f9; color: #64748b; }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--navy); }
+    .card p { margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
+    .product-tag {
+      font-size: .78rem; font-weight: 700; color: #0f766e; background: #f0fdfa;
+      padding: 7px 11px; border-radius: 9px; margin-bottom: 16px; border: 1px solid #ccfbf1;
+    }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      flex: 1; text-align: center; padding: 9px 12px; border-radius: 10px;
+      font-size: .82rem; font-weight: 800; transition: .18s ease;
+    }
+    .btn-sm.solid { background: var(--emerald); color: white; }
+    .btn-sm.solid:hover { background: var(--emerald-dark); }
+    .btn-sm.outline { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .btn-sm.outline:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn-sm.disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+
+    @media (max-width: 760px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark">S</span>
+      <span>Sheets Lab · GĐ3</span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-pill" href="../index.html">🏠 Cổng tổng</a>
+      <a class="nav-pill" href="PM_Google_Sheets_THCS.md">📋 Program Map</a>
+      <a class="nav-pill primary" href="buoi-01-lam-quen-google-sheets.html">🚀 Vào Buổi 01</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <span class="eyebrow">Giai đoạn 3 · Kỹ năng Google Sheets THCS</span>
+      <h1>Làm Chủ Bảng Tính &amp; Tư Duy Dữ Liệu</h1>
+      <p>Lộ trình 12 buổi học 1:1 trực quan nối tiếp Giai đoạn 2 (Google Docs). Học sinh đi từ giải phẫu ô/vùng dữ liệu, công thức, bộ hàm kinh điển, logic <code>IF</code>, <code>SUMIF</code> đến biểu đồ và Dashboard cá nhân.</p>
+      <div class="hero-actions">
+        <a class="btn btn-emerald" href="buoi-01-lam-quen-google-sheets.html">▶ Mở Slide 3D Buổi 01</a>
+        <a class="btn btn-ghost" href="buoi-01-bai-tap.html">📝 Phiếu Bài Tập Buổi 01</a>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card"><b>12 Buổi</b><span>100 phút / buổi học 1:1</span></div>
+      <div class="stat-card"><b>2 / 12</b><span>Buổi học liệu đã sẵn sàng</span></div>
+      <div class="stat-card"><b>100%</b><span>Slide 3D Impress.js + Sandbox</span></div>
+      <div class="stat-card"><b>Dashboard</b><span>Sản phẩm đồ án cuối khóa</span></div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Lộ Trình 12 Buổi Google Sheets THCS</h2>
+        <p>Mỗi buổi gồm Slide bài giảng 3D tương tác, Sandbox thực hành trực tiếp và Phiếu bài tập.</p>
+      </div>
+    </div>
+
+    <section class="grid" id="sessionsGrid"></section>
+  </main>
+
+  <script>
+    const sessions = [
+      {
+        num: "Buổi 01",
+        title: "Làm quen Google Sheets & Giải phẫu Bảng tính",
+        desc: "Docs Table vs Sheets Grid; Name Box, Formula Bar, Active Cell, Sheet Tabs; Tọa độ ô (B3) & Vùng (B2:D5); Phím tắt di chuyển.",
+        product: "Sản phẩm: Sổ tay Tọa độ & Thời khóa biểu số hóa",
+        ready: true,
+        slide: "buoi-01-lam-quen-google-sheets.html",
+        homework: "buoi-01-bai-tap.html",
+        homework2: "buoi-01-bai-tap-2.html"
+      },
+      {
+        num: "Buổi 02",
+        title: "Nhập liệu thông minh & Định dạng Bảng tính",
+        desc: "Kiểu dữ liệu Text / Number / Date; Wrap Text, Merge Cells; Định dạng tiền tệ VNĐ, %, Đường viền & Tô màu.",
+        product: "Sản phẩm: Bảng Kế hoạch Chi tiêu Tuần",
+        ready: true,
+        slide: "buoi-02-nhap-lieu-va-dinh-dang.html",
+        homework: "buoi-02-bai-tap.html"
+      },
+      {
+        num: "Buổi 03",
+        title: "Công thức đầu tiên & 4 Phép toán cơ bản",
+        desc: "Quy tắc dấu =; Cộng, Trừ, Nhân (*), Chia (/); Thứ tự ưu tiên phép tính; Kéo công thức hàng loạt bằng Fill Handle.",
+        product: "Sản phẩm: Hóa đơn Mua Dụng cụ Học tập tự động",
+        ready: false
+      },
+      {
+        num: "Buổi 04",
+        title: "Bộ 5 Hàm kinh điển (SUM, AVERAGE, MAX, MIN, COUNT)",
+        desc: "Cú pháp hàm chuẩn; Tổng, Trung bình, Lớn nhất, Nhỏ nhất, Đếm số ô dữ liệu và nút AutoSum Σ.",
+        product: "Sản phẩm: Bảng Tổng kết Điểm Học kỳ",
+        ready: false
+      },
+      {
+        num: "Buổi 05",
+        title: "Địa chỉ Tương đối & Tuyệt đối ($ và phím F4)",
+        desc: "Hiểu bản chất dịch chuyển công thức khi kéo Fill Handle; Cách khóa cố định ô bằng dấu $.",
+        product: "Sản phẩm: Bảng Quy đổi Ngoại tệ & Tính Giảm giá",
+        ready: false
+      },
+      {
+        num: "Buổi 06",
+        title: "Sắp xếp (Sort) & Bộ lọc dữ liệu (Filter)",
+        desc: "Sắp xếp tăng/giảm dần, sắp xếp nhiều tầng; Tạo bộ lọc thông minh & Filter Views.",
+        product: "Sản phẩm: Quản lý Bảng Xếp hạng Thành tích Lớp",
+        ready: false
+      },
+      {
+        num: "Buổi 07",
+        title: "Tư duy Logic với Hàm IF, AND, OR",
+        desc: "Phép so sánh điều kiện; Hàm IF đơn, IF lồng nhau phân loại mức điểm và kết hợp AND/OR.",
+        product: "Sản phẩm: Hệ thống Tự động Xếp loại Học lực",
+        ready: false
+      },
+      {
+        num: "Buổi 08",
+        title: "Thống kê có điều kiện (COUNTIF, SUMIF, AVERAGEIF)",
+        desc: "Đếm số lần xuất hiện và tính tổng có chọn lọc theo nhóm danh mục.",
+        product: "Sản phẩm: Bảng Phân tích Chi tiêu theo Danh mục",
+        ready: false
+      },
+      {
+        num: "Buổi 09",
+        title: "Định dạng có điều kiện & Data Validation",
+        desc: "Tự động tô màu cảnh báo theo giá trị; Tạo Dropdown List & Checkbox tương tác.",
+        product: "Sản phẩm: Bảng Theo dõi Thói quen & Ôn thi",
+        ready: false
+      },
+      {
+        num: "Buổi 10",
+        title: "Trực quan hóa dữ liệu với Biểu đồ (Charts)",
+        desc: "Chọn đúng loại biểu đồ (Column, Pie, Line); Tùy biến nhãn và dùng hàm SPARKLINE.",
+        product: "Sản phẩm: Báo cáo Trực quan Kết quả Học tập",
+        ready: false
+      },
+      {
+        num: "Buổi 11",
+        title: "Tra cứu dữ liệu (VLOOKUP) & Bảo vệ trang tính",
+        desc: "Tìm kiếm dữ liệu chéo giữa các bảng với VLOOKUP; Cố định dòng/cột (Freeze) & Protect Range.",
+        product: "Sản phẩm: Hệ thống Tra cứu Mã Sản phẩm / Điểm thi",
+        ready: false
+      },
+      {
+        num: "Buổi 12",
+        title: "Đồ án cuối khóa: Dashboard Quản lý Cá nhân",
+        desc: "Tổng hợp toàn bộ công thức, logic IF, SUMIF, Dropdown, Conditional Formatting và Biểu đồ.",
+        product: "Sản phẩm: Dashboard Quản lý Học tập & Tài chính 1:1",
+        ready: false
+      }
+    ];
+
+    const grid = document.getElementById('sessionsGrid');
+    grid.innerHTML = sessions.map(s => `
+      <article class="card ${s.ready ? 'ready' : 'planned'}">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-num">${s.num}</span>
+            <span class="badge ${s.ready ? 'badge-ready' : 'badge-soon'}">${s.ready ? '✓ Đã hoàn thành' : '🔜 Sắp ra mắt'}</span>
+          </div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+        </div>
+        <div>
+          <div class="product-tag">${s.product}</div>
+          <div class="card-actions">
+            ${s.ready ? `
+              <a class="btn-sm solid" href="${s.slide}">▶ Slide 3D</a>
+              <a class="btn-sm outline" href="${s.homework}">📝 Bài tập 1</a>
+              ${s.homework2 ? `<a class="btn-sm outline" href="${s.homework2}">🎯 Bài tập 2</a>` : ''}
+            ` : `
+              <span class="btn-sm disabled">Đang phát triển theo lộ trình</span>
+            `}
+          </div>
+        </div>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>

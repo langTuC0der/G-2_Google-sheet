@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ Bài Tập Thực Hành Buổi 02 (6 Chủ Đề) · Google Sheets THCS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46;
+    }
+    .progress-track { width: 110px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line);
+      background: white; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+    .btn.primary:hover { background: var(--emerald-dark); color: white; }
+
+    .container { max-width: 1020px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 85%); color: white;
+      padding: 32px 36px; border-radius: 24px; margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(6, 78, 59, .2);
+    }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .hero p { margin: 0 0 18px; color: #cbd5e1; max-width: 780px; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-chip {
+      padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); color: #e2e8f0; font-size: 0.78rem; font-weight: 700;
+    }
+    .quick-chip:hover { background: rgba(16,185,129,.3); color: white; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .section h2 { margin: 0; font-size: 1.25rem; color: var(--navy); }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; background: #d1fae5; color: #065f46; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    .task-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .task-item {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 15px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer; transition: 0.15s ease;
+    }
+    .task-item:hover { border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 3px; cursor: pointer; flex-shrink: 0; }
+    .task-item.done { background: var(--emerald-soft); border-color: #6ee7b7; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: middle; }
+    th { background: #d1fae5; color: #065f46; font-weight: 800; }
+    .banner-th { text-align: center !important; background: #059669 !important; color: #ffffff !important; font-size: 0.98rem; letter-spacing: 0.02em; }
+    .num { text-align: right; font-weight: 700; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
+    .tip-box {
+      margin-top: 12px; padding: 11px 15px; border-radius: 10px;
+      background: #fefce8; border: 1px solid #fde047; font-size: 0.86rem; color: #854d0e; font-weight: 600;
+    }
+
+    .drill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+    .drill-card { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #f8fafc; }
+    .drill-card p { margin: 0 0 10px; font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    .drill-row { display: flex; gap: 8px; align-items: center; }
+    .drill-input {
+      flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      font-family: monospace; font-weight: 700; font-size: 0.9rem;
+    }
+    .drill-status { margin-top: 8px; font-size: 0.82rem; font-weight: 700; min-height: 20px; }
+    .bug-row { cursor: pointer; transition: background 0.15s ease; }
+    .bug-row:hover { background: #fff1f2; }
+    .fix-cell { font-weight: 700; color: var(--emerald-dark); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>📝 Bộ Bài Tập Thực Hành Buổi 02 (6 Chủ Đề)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 12 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="buoi-02-nhap-lieu-va-dinh-dang.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">GIAI ĐOẠN 3 · BUỔI 02 · BỘ BÀI TẬP MỞ RỘNG</span>
+      <h1>Làm Chủ Định Dạng Bảng Tính: 6 Chủ Đề Thực Tế</h1>
+      <p>
+        Em hãy tạo 1 tệp Google Sheets tên <code>B02_Bo_Bai_Tap_TenEm</code> gồm <b>5 Sheet Tabs</b> bên dưới để luyện thành thạo: <b>Merge Cells</b> tiêu đề, định dạng tiền tệ <code>VNĐ (₫)</code>, Phần trăm <code>(%)</code>, Ngày tháng chuẩn, <b>Wrap Text</b>, kẻ viền <b>Borders</b> &amp; căn giữa dọc (<b>Middle</b>).
+      </p>
+      <div class="quick-nav">
+        <a class="quick-chip" href="#cd1">1. Chi tiêu tuần</a>
+        <a class="quick-chip" href="#cd2">2. Mục tiêu tiết kiệm (%)</a>
+        <a class="quick-chip" href="#cd3">3. Hóa đơn siêu thị</a>
+        <a class="quick-chip" href="#cd4">4. Lịch sự kiện lớp</a>
+        <a class="quick-chip" href="#cd5">5. Khảo sát sở thích</a>
+        <a class="quick-chip" href="#cd6">6. Luyện Định dạng &amp; Sửa lỗi</a>
+      </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 1 -->
+    <section class="section" id="cd1">
+      <div class="section-head">
+        <h2>💸 Chủ đề 1: Kế Hoạch Chi Tiêu Tuần</h2>
+        <span class="badge">Sheet 1: Chi_Tieu_Tuan · Tab Xanh lá</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Gộp ô <code>A1:E1</code> (<b>Merge cells</b>), nhập tiêu đề <b>KẾ HOẠCH CHI TIÊU TUẦN</b>, căn giữa, tô nền xanh ngọc chữ trắng.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập 5 khoản chi; cột <b>Số tiền</b> gõ số thuần rồi bật định dạng Tiền tệ VNĐ (<code>₫</code>); cột <b>Ghi chú</b> bật <b>Wrap Text</b>; kẻ toàn bộ đường viền.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="5" class="banner-th">KẾ HOẠCH CHI TIÊU TUẦN</th></tr>
+          <tr><th>Ngày</th><th>Danh mục</th><th>Khoản chi</th><th style="text-align:right">Số tiền</th><th>Ghi chú (Wrap Text)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num" style="color:var(--ink)">23/11/2026</td><td>Học tập</td><td>Bút bi &amp; Thước kẻ</td><td class="num">15.000 ₫</td><td>Mua chuẩn bị cho tiết Hình học</td></tr>
+          <tr><td class="num" style="color:var(--ink)">24/11/2026</td><td>Ăn uống</td><td>Bánh mì sáng</td><td class="num">20.000 ₫</td><td>Ăn nhanh trước giờ vào lớp</td></tr>
+          <tr><td class="num" style="color:var(--ink)">25/11/2026</td><td>Sách vở</td><td>Sách Toán nâng cao</td><td class="num">45.000 ₫</td><td>Sách bài tập nâng cao học kỳ 1</td></tr>
+          <tr><td class="num" style="color:var(--ink)">27/11/2026</td><td>Giải trí</td><td>Truyện tranh Doraemon</td><td class="num">25.000 ₫</td><td>Đọc thư giãn cuối tuần cùng em</td></tr>
+          <tr><td class="num" style="color:var(--ink)">29/11/2026</td><td>Quà tặng</td><td>Thiệp chúc mừng</td><td class="num">18.000 ₫</td><td>Quà sinh nhật bạn thân cùng bàn</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 2 -->
+    <section class="section" id="cd2">
+      <div class="section-head">
+        <h2>🐷 Chủ đề 2: Mục Tiêu Tiết Kiệm &amp; Tiến Độ (%)</h2>
+        <span class="badge badge-blue">Sheet 2: Muc_Tieu_Tiet_Kiem · Tab Xanh dương</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 2 <code>Muc_Tieu_Tiet_Kiem</code>, Merge dòng <code>A1:D1</code> làm tiêu đề.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Định dạng cột <b>Giá mục tiêu</b> là VNĐ (<code>₫</code>) và cột <b>Đã đạt (%)</b> bằng nút Phần trăm <code>%</code> (gõ <code>0.8</code> ➔ <code>80%</code>).</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="4" class="banner-th" style="background:#2563eb !important">MỤC TIÊU TIẾT KIỆM CÁ NHÂN</th></tr>
+          <tr><th>Món đồ mong muốn</th><th style="text-align:right">Giá mục tiêu</th><th style="text-align:right">Đã tiết kiệm</th><th style="text-align:right">Đã đạt (%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tai nghe học tiếng Anh</td><td class="num">250.000 ₫</td><td class="num">200.000 ₫</td><td class="num">80%</td></tr>
+          <tr><td>Bộ màu vẽ Acrylic 24 màu</td><td class="num">180.000 ₫</td><td class="num">90.000 ₫</td><td class="num">50%</td></tr>
+          <tr><td>Bình giữ nhiệt mang đi học</td><td class="num">160.000 ₫</td><td class="num">160.000 ₫</td><td class="num">100%</td></tr>
+          <tr><td>Giày thể thao đá bóng</td><td class="num">400.000 ₫</td><td class="num">100.000 ₫</td><td class="num">25%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 3 -->
+    <section class="section" id="cd3">
+      <div class="section-head">
+        <h2>🛒 Chủ đề 3: Hóa Đơn Mua Dụng Cụ Học Tập</h2>
+        <span class="badge badge-amber">Sheet 3: Hoa_Don_Sieu_Thi · Tab Vàng</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 3 <code>Hoa_Don_Sieu_Thi</code>, Merge tiêu đề <code>A1:E1</code>, dùng <b>Paint Format</b> (con lăn sơn) để chép nhanh định dạng từ Sheet 1!</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập bảng 5 món đồ dùng học tập, dùng <b>Auto-fit</b> (nháy đúp vạch chia cột) để không cột nào bị <code>###</code>.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="5" class="banner-th" style="background:#d97706 !important">HÓA ĐƠN NHÀ SÁCH ĐẦU NĂM</th></tr>
+          <tr><th style="text-align:center">STT</th><th>Tên sản phẩm</th><th style="text-align:right">Số lượng</th><th style="text-align:right">Đơn giá</th><th style="text-align:right">Giảm giá (%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="text-align:center">1</td><td>Vở 200 trang Campus</td><td class="num">10</td><td class="num">14.000 ₫</td><td class="num">10%</td></tr>
+          <tr><td style="text-align:center">2</td><td>Bút gel mực xanh</td><td class="num">5</td><td class="num">7.000 ₫</td><td class="num">0%</td></tr>
+          <tr><td style="text-align:center">3</td><td>Bút dạ quang Highlight</td><td class="num">3</td><td class="num">12.000 ₫</td><td class="num">5%</td></tr>
+          <tr><td style="text-align:center">4</td><td>Bìa kẹp tài liệu A4</td><td class="num">2</td><td class="num">15.000 ₫</td><td class="num">0%</td></tr>
+          <tr><td style="text-align:center">5</td><td>Compa hộp kim loại</td><td class="num">1</td><td class="num">45.000 ₫</td><td class="num">15%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 4 -->
+    <section class="section" id="cd4">
+      <div class="section-head">
+        <h2>🗓️ Chủ đề 4: Lịch Sự Kiện &amp; Hạn Nộp Bài Lớp 7</h2>
+        <span class="badge badge-purple">Sheet 4: Lich_Su_Kien · Tab Tím</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 4 <code>Lich_Su_Kien</code>. Nhập cột <b>Ngày diễn ra</b> chuẩn <code>DD/MM/YYYY</code>, sau đó nháy đúp vào 1 ô ngày để thử chọn ngày trên <b>Lịch mini</b>!</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Bật <b>Wrap Text</b> cho cột Mô tả chi tiết và căn giữa dọc (<b>Middle</b>) cho toàn bảng.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="4" class="banner-th" style="background:#7c3aed !important">LỊCH SỰ KIỆN THÁNG 12</th></tr>
+          <tr><th>Ngày diễn ra</th><th>Tên sự kiện</th><th>Địa điểm</th><th>Mô tả chi tiết (Wrap Text)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num" style="color:var(--ink)">02/12/2026</td><td>Nộp dự án Google Sheets</td><td>Phòng Tin học 2</td><td>Hoàn thành bài thực hành Buổi 02 và gửi link Drive</td></tr>
+          <tr><td class="num" style="color:var(--ink)">10/12/2026</td><td>Thi Tin học trẻ cấp trường</td><td>Hội trường A</td><td>Mang theo thẻ học sinh và bút nháp trước 15 phút</td></tr>
+          <tr><td class="num" style="color:var(--ink)">18/12/2026</td><td>Hội chợ Khoa học STEM</td><td>Sân trường</td><td>Trưng bày mô hình tái chế của tổ 2 và thuyết trình</td></tr>
+          <tr><td class="num" style="color:var(--ink)">24/12/2026</td><td>Liên hoan Giáng sinh lớp</td><td>Phòng 7A1</td><td>Chuẩn bị 1 món quà nhỏ giá trị dưới 30.000đ để đổi quà</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 5 -->
+    <section class="section" id="cd5">
+      <div class="section-head">
+        <h2>📊 Chủ đề 5: Khảo Sát Môn Học Yêu Thích Của Lớp</h2>
+        <span class="badge badge-rose">Sheet 5: Khao_Sat_Lop · Tab Đỏ hồng</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 5 <code>Khao_Sat_Lop</code>, Merge tiêu đề <code>A1:D1</code>, phối màu Pastel dịu mắt cho bảng.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập dữ liệu 5 môn học bên dưới, kiểm tra cột <b>Tỉ lệ (%)</b> hiển thị đúng 1 chữ số hoặc tròn phần trăm.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="4" class="banner-th" style="background:#e11d48 !important">KẾT QUẢ KHẢO SÁT MÔN HỌC YÊU THÍCH</th></tr>
+          <tr><th>Môn học</th><th style="text-align:right">Số bạn bình chọn</th><th style="text-align:right">Tỉ lệ (%)</th><th>Nhận xét ngắn</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tin học</td><td class="num">14</td><td class="num">35%</td><td>Thích thực hành máy tính</td></tr>
+          <tr><td>Toán học</td><td class="num">10</td><td class="num">25%</td><td>Hứng thú giải đố tư duy</td></tr>
+          <tr><td>Tiếng Anh</td><td class="num">8</td><td class="num">20%</td><td>Thích giao tiếp &amp; xem phim</td></tr>
+          <tr><td>Khoa học tự nhiên</td><td class="num">5</td><td class="num">12.5%</td><td>Thích làm thí nghiệm</td></tr>
+          <tr><td>Thể dục &amp; Âm nhạc</td><td class="num">3</td><td class="num">7.5%</td><td>Giải trí năng động</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 6: TƯƠNG TÁC ĐỊNH DẠNG & BẮT LỖI -->
+    <section class="section" id="cd6">
+      <div class="section-head">
+        <h2>🧩 Chủ đề 6: Luyện Đọc Giá Trị Thật &amp; Khám Bệnh Định Dạng (Làm Ngay Trên Web)</h2>
+        <span class="badge">Thực hành tương tác</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Phần 6A · Nhập chuẩn để ra định dạng đẹp:</b> Muốn bảng tính hiển thị như đề bài, em cần gõ <b>giá trị gốc</b> nào vào ô? (Gõ số thuần hoặc ký hiệu chuẩn rồi bấm Kiểm tra).</div></label>
+      </div>
+
+      <div class="drill-grid" id="fmtDrills">
+        <div class="drill-card" data-ans="45000">
+          <p>1. Muốn hiện <code>45.000 ₫</code> (sau khi bật Tiền tệ):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="Gõ số thuần...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="0.25|25%">
+          <p>2. Muốn hiện <code>25%</code> (khi dùng nút % hoặc gõ thẳng):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: 0.25 hoặc 25%">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="0.5|50%">
+          <p>3. Muốn hiện <code>50%</code> (một nửa):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: 0.5 hoặc 50%">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="120000">
+          <p>4. Muốn hiện <code>120.000 ₫</code> (sau khi bật Tiền tệ):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="Gõ số thuần...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+      </div>
+
+      <div class="task-list" style="margin-top:22px">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Phần 6B · Bác sĩ bảng tính:</b> Bấm vào từng "ca bệnh" định dạng bên dưới để xem nguyên nhân và cách chữa!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Triệu chứng gặp phải (Bấm để khám)</th><th>Nguyên nhân &amp; Cách chữa chuẩn</th></tr>
+        </thead>
+        <tbody>
+          <tr class="bug-row" data-fix="Cột quá hẹp! Đưa chuột vào vạch chia bên phải cột và nháy đúp chuột (Auto-fit) để mở rộng.">
+            <td>Ô tiền tệ hiện toàn dấu thăng <code>######</code></td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+          <tr class="bug-row" data-fix="Do gõ số 25 rồi mới bấm nút % (25 × 100% = 2500%). Phải gõ 0.25 rồi bấm % hoặc gõ thẳng 25%.">
+            <td>Gõ số <code>25</code> rồi bấm <code>%</code> bị biến thành <code>2500%</code></td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+          <tr class="bug-row" data-fix="Bôi đen cột Ghi chú rồi bấm nút Wrap Text (Xuống dòng tự động) trên thanh công cụ.">
+            <td>Ghi chú dài bị che mất nửa câu sau</td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+          <tr class="bug-row" data-fix="Bôi đen bảng ➔ Chọn Vertical Align (Căn dọc) ➔ Chọn Middle (Ở giữa).">
+            <td>Dòng cao lên làm chữ các ô bên cạnh bị dính xuống đáy</td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+
+    document.querySelectorAll('#fmtDrills .drill-card').forEach(card => {
+      const validAnswers = card.dataset.ans.split('|');
+      const input = card.querySelector('.drill-input');
+      const btn = card.querySelector('.check-btn');
+      const status = card.querySelector('.drill-status');
+
+      function check() {
+        const val = input.value.trim().replace(/\s+/g, '').replace(',', '.');
+        if (!val) {
+          status.textContent = '⚠️ Em hãy nhập giá trị trước nhé!';
+          status.style.color = '#d97706';
+          return;
+        }
+        if (validAnswers.includes(val)) {
+          status.textContent = `✅ Chính xác! (${validAnswers.join(' hoặc ')})`;
+          status.style.color = '#059669';
+          card.style.borderColor = '#10b981';
+          card.style.background = '#ecfdf5';
+        } else {
+          status.textContent = '❌ Chưa chuẩn rồi, nhớ gõ số thuần không dấu chấm nghìn và không dính chữ đ!';
+          status.style.color = '#e11d48';
+        }
+      }
+
+      btn.onclick = check;
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    });
+
+    document.querySelectorAll('.bug-row').forEach(row => {
+      row.onclick = () => {
+        row.querySelector('.fix-cell').textContent = '✅ ' + row.dataset.fix;
+        row.style.background = '#ecfdf5';
+      };
+    });
+  </script>
+</body>
+</html>

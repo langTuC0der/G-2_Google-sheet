@@ -1,0 +1,16 @@
+# Kỹ năng Google Sheets THCS (GĐ3) — Hệ Thống Bài Giảng Tương Tác
+
+Hệ thống học liệu & slide tương tác 3D Impress.js cho khóa học **Kỹ năng Google Sheets THCS (12 buổi)**, nối tiếp Giai đoạn 2 (Google Docs THCS).
+
+## 📚 Danh mục Học liệu
+
+| Buổi | Chủ đề | Học liệu tương tác | Trạng thái |
+| :---: | :--- | :--- | :---: |
+| **Buổi 01** | Làm quen Google Sheets & Giải phẫu Bảng tính | [Bài giảng 3D](buoi-01-lam-quen-google-sheets.html) · [Phiếu bài tập](buoi-01-bai-tap.html) | ✅ Sẵn sàng |
+| **Buổi 02** | Nhập liệu thông minh & Định dạng Bảng tính | [Bài giảng 3D](buoi-02-nhap-lieu-va-dinh-dang.html) · [Phiếu bài tập](buoi-02-bai-tap.html) | ✅ Sẵn sàng |
+| **Buổi 03 – 12** | Công thức, Hàm, Logic `IF`, `SUMIF`, Biểu đồ, `VLOOKUP`, Dashboard | Xem lộ trình trong [PM_Google_Sheets_THCS.md](PM_Google_Sheets_THCS.md) | 🔜 Sắp ra mắt |
+| **Cổng Trung Tâm** | Bảng điều khiển khóa học GĐ3 | [Cổng trung tâm GĐ3](index.html) | ✅ Sẵn sàng |
+
+## 🛠️ Công nghệ
+- **Zero-Dependency:** HTML5, CSS3, Vanilla JavaScript & `assets/js/impress.js` hoạt động 100% offline/GitHub Pages.
+- Tích hợp Interactive Sandbox mô phỏng lưới bảng tính trực tiếp ngay trong slide.

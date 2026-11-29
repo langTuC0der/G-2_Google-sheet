@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buổi 01: Làm quen Google Sheets &amp; Giải phẫu Bảng tính · GĐ3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --teal-600: #0d9488;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --amber-500: #f59e0b;
+      --rose-500: #f43f5e;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-dark-bg: rgba(15, 23, 42, 0.95);
+      --radius-step: 26px;
+      --shadow-step: 0 25px 70px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 32px 85px rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #064e3b 0%, #0f172a 55%, #020617 100%);
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald-500); outline-offset: 2px; }
+
+    /* Impress pointer-events fix */
+    .impress-enabled { pointer-events: none; }
+    .impress-enabled #impress,
+    .impress-enabled .step,
+    .impress-enabled .hud,
+    .impress-enabled button,
+    .impress-enabled a,
+    .impress-enabled input,
+    .impress-enabled select,
+    .impress-enabled .modal,
+    .impress-enabled .drawer,
+    .impress-enabled .interactive-box {
+      pointer-events: auto;
+    }
+
+    #zoomStage {
+      position: fixed; inset: 0; pointer-events: none;
+      transform-origin: center center; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .zoom-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+    .zoom-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #ffffff; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; display: grid; place-items: center; transition: background 0.15s ease;
+    }
+    .zoom-btn:hover { background: var(--emerald-600); }
+    .zoom-label {
+      min-width: 48px; text-align: center; font-size: 0.8rem; font-weight: 800; color: #6ee7b7;
+      cursor: pointer; padding: 4px 6px; border-radius: 99px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .zoom-label:hover { background: rgba(16, 185, 129, 0.28); }
+    #impress { width: 100vw; height: 100vh; }
+
+    .step {
+      position: relative;
+      width: 1100px;
+      min-height: 640px;
+      padding: 40px 48px;
+      margin: 0 auto;
+      border-radius: var(--radius-step);
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-step);
+      opacity: 0.16;
+      filter: blur(1.5px);
+      transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: default;
+    }
+    .step.active { opacity: 1; filter: none; box-shadow: var(--shadow-hover); }
+    .step.dark {
+      background: var(--card-dark-bg);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .step.dark h1, .step.dark h2, .step.dark h3 { color: #ffffff; }
+    .step.dark p { color: #cbd5e1; }
+
+    #impress.step-overview .step { opacity: 0.88 !important; filter: none !important; cursor: pointer !important; }
+    #impress.step-overview .step:hover { transform: scale(1.04); border-color: var(--emerald-500); }
+    #overview.step {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      min-height: auto !important; padding: 0 !important; opacity: 1 !important; filter: none !important;
+      pointer-events: none !important;
+    }
+    .overview-hero {
+      pointer-events: auto !important;
+      text-align: center; max-width: 900px; margin: 0 auto; padding: 36px 44px;
+      border-radius: 26px; background: rgba(15, 23, 42, 0.94);
+      border: 2px solid rgba(16, 185, 129, 0.4); color: white;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    h1, h2, h3, h4 { margin-top: 0; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: 2.6rem; font-weight: 900; }
+    h2 { font-size: 2rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy-800); }
+    p { margin-top: 0; line-height: 1.6; color: var(--ink-soft); font-size: 1.02rem; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.92em; }
+    .step.dark code { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    kbd {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      font-family: monospace; font-size: 0.85em; font-weight: 700; color: var(--navy-900);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--emerald-600); margin-bottom: 10px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 99px; background: var(--emerald-500); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    }
+    .step.dark .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+    .badge-emerald { background: var(--emerald-100); color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    .visual-guide { margin: 8px 0 0; text-align: center; }
+    .visual-guide img {
+      max-width: 100%; max-height: 390px; border-radius: 14px; border: 1px solid var(--line);
+      cursor: zoom-in; transition: transform 0.2s ease; background: #fff;
+    }
+    .visual-guide img:hover { transform: scale(1.01); }
+    .visual-guide figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* Substeps */
+    #impress .step .substep { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    #impress .step .substep.substep-visible { opacity: 1; transform: translateY(0); }
+
+    /* Fixed HUD */
+    .hud { position: fixed; z-index: 1000; pointer-events: auto; }
+    .hud-header {
+      top: 0; left: 0; right: 0; height: 62px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff;
+    }
+    .hud-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--emerald-600);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
+    }
+    .brand-title { font-size: 0.92rem; font-weight: 800; }
+    .brand-title span { display: block; font-size: 0.72rem; font-weight: 500; color: #6ee7b7; }
+    .hud-progress-wrap { flex: 1; max-width: 420px; margin: 0 24px; display: flex; flex-direction: column; gap: 5px; }
+    .hud-progress-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; }
+    .hud-progress-bar { height: 6px; background: rgba(255, 255, 255, 0.15); border-radius: 99px; overflow: hidden; }
+    .hud-progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.4s ease; }
+
+    .hud-top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-hud {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff; padding: 7px 13px; border-radius: 9px; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-hud:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-hud.active { background: var(--emerald-600); border-color: var(--emerald-500); }
+
+    .hud-bottom-bar {
+      bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .nav-arrow-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08); color: white; font-size: 1.2rem; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .nav-arrow-btn:hover { background: var(--emerald-600); }
+    .slide-badge-indicator { color: #e2e8f0; font-size: 0.84rem; font-weight: 800; min-width: 72px; text-align: center; }
+    .hud-select {
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 99px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; max-width: 240px;
+    }
+    .hud-select option { background: #0f172a; color: #ffffff; }
+
+    /* Interactive Sandbox */
+    .sandbox-shell {
+      background: #ffffff; border: 2px solid #cbd5e1; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    .sandbox-bar {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      background: #f8fafc; border-bottom: 1px solid #cbd5e1;
+    }
+    .name-box-live {
+      min-width: 90px; padding: 5px 10px; border-radius: 6px; background: var(--emerald-50);
+      border: 2px solid var(--emerald-500); font-family: monospace; font-weight: 800;
+      color: #047857; text-align: center; font-size: 0.95rem;
+    }
+    .formula-bar-live {
+      flex: 1; padding: 5px 12px; border-radius: 6px; background: #ffffff;
+      border: 1px solid #cbd5e1; font-family: monospace; font-size: 0.9rem; color: var(--navy-900);
+    }
+    .sheet-grid { width: 100%; border-collapse: collapse; table-layout: fixed; user-select: none; }
+    .sheet-grid th {
+      background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px; font-size: 0.82rem;
+      font-weight: 800; color: #475569; text-align: center;
+    }
+    .sheet-grid th.col-active, .sheet-grid th.row-active { background: #d1fae5; color: #047857; }
+    .sheet-grid td {
+      border: 1px solid #e2e8f0; padding: 9px 12px; font-size: 0.9rem; cursor: cell;
+      transition: background 0.12s ease; height: 40px;
+    }
+    .sheet-grid td.cell-active { background: #ecfdf5 !important; outline: 2.5px solid #059669; outline-offset: -2px; font-weight: 700; }
+    .sheet-grid td.cell-in-range { background: #dbeafe; }
+    .sheet-grid td.num-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #0f172a; }
+    .sheet-grid td.txt-val { text-align: left; color: #334155; }
+
+    /* Quiz */
+    .quiz-card { background: #ffffff; border-radius: 18px; border: 1px solid var(--line); padding: 22px 26px; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .quiz-dots { display: flex; gap: 6px; }
+    .quiz-dot {
+      width: 24px; height: 24px; border-radius: 6px; background: #e2e8f0; display: grid; place-items: center;
+      font-size: 0.74rem; font-weight: 800; color: var(--muted); transition: all 0.2s ease;
+    }
+    .quiz-dot.current { border: 2px solid var(--emerald-600); transform: scale(1.14); }
+    .quiz-dot.done { background: var(--emerald-500); color: white; }
+    .quiz-q-title { font-size: 1.18rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; line-height: 1.4; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-btn {
+      width: 100%; text-align: left; padding: 11px 16px; border-radius: 11px;
+      border: 1px solid var(--line); background: #f8fafc; font-size: 0.93rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.16s ease;
+    }
+    .quiz-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+    .quiz-btn.correct { background: #ecfdf5 !important; border-color: var(--emerald-500) !important; color: #065f46 !important; }
+    .quiz-btn.wrong { background: #fff1f2 !important; border-color: var(--rose-500) !important; color: #9f1239 !important; }
+    .letter-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: white; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 0.85rem; font-weight: 800; color: var(--emerald-600); flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 11px; font-size: 0.9rem; font-weight: 600;
+      display: none; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+
+    /* Drawer & Modal & Toast */
+    .drawer {
+      position: fixed; top: 62px; bottom: 0; right: 0; width: 420px; background: white;
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25); z-index: 1050; transform: translateX(100%);
+      transition: transform 0.35s ease; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; font-size: 0.92rem; line-height: 1.6; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; place-items: center; padding: 20px;
+    }
+    .modal.show { display: grid; }
+    .modal-box { background: white; border-radius: 22px; padding: 28px 32px; max-width: 620px; width: 100%; position: relative; }
+    .lightbox-modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 2100;
+      display: none; place-items: center; padding: 24px;
+    }
+    .lightbox-modal.show { display: grid; }
+    .lightbox-modal img { max-width: 92vw; max-height: 84vh; border-radius: 12px; background: white; }
+
+    .toast {
+      position: fixed; bottom: 82px; right: 26px; z-index: 1500;
+      background: rgba(15, 23, 42, 0.95); color: white; padding: 11px 20px;
+      border-radius: 11px; font-size: 0.88rem; font-weight: 700;
+      opacity: 0; transform: translateY(15px); transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="impress-not-supported">
+
+  <!-- TOP HUD -->
+  <header class="hud hud-header">
+    <div class="hud-brand">
+      <div class="brand-icon">01</div>
+      <div class="brand-title">
+        BUỔI 01 · LÀM QUEN GOOGLE SHEETS
+        <span>GĐ3 · Kỹ năng Bảng tính THCS</span>
+      </div>
+    </div>
+
+    <div class="hud-progress-wrap">
+      <div class="hud-progress-meta">
+        <span id="currentStationName">Trạm 1: Khởi động &amp; Giới thiệu</span>
+        <span id="progressPercent">5%</span>
+      </div>
+      <div class="hud-progress-bar">
+        <div id="progressFill" class="hud-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-top-actions">
+      <button type="button" class="btn-hud" id="overviewToggleBtn" title="Toàn cảnh 3D (Phím O)">🌌 Toàn cảnh</button>
+      <button type="button" class="btn-hud" id="teachingDrawerBtn">📋 Giáo án</button>
+      <button type="button" class="btn-hud" id="shortcutsBtn">⌨️ Phím tắt</button>
+      <a href="buoi-01-bai-tap.html" class="btn-hud" style="background:#059669;border-color:#10b981">📝 Phiếu bài tập</a>
+      <a href="index.html" class="btn-hud">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <!-- BOTTOM HUD -->
+  <footer class="hud hud-bottom-bar">
+    <button type="button" class="nav-arrow-btn" id="prevBtn" title="Slide trước">‹</button>
+    <div class="slide-badge-indicator" id="slideIndicator">1 / 20</div>
+    <button type="button" class="nav-arrow-btn" id="nextBtn" title="Slide tiếp theo">›</button>
+    <select class="hud-select" id="stationJumpSelect" aria-label="Nhảy nhanh tới trạm">
+      <option value="step-intro">Trạm 1: Khởi động</option>
+      <option value="step-goals">Trạm 2: Mục tiêu 100 phút</option>
+      <option value="step-situation">Trạm 3: Tình huống mở đầu</option>
+      <option value="step-docs-vs-sheets">Trạm 4: Docs Table vs Sheets</option>
+      <option value="step-create-sheets">Trạm 5: 3 Cách mở Sheets</option>
+      <option value="step-anatomy">Trạm 6: Giải phẫu Giao diện</option>
+      <option value="step-chessboard">Trạm 7: Tọa độ Bàn cờ Vua</option>
+      <option value="step-cell-vs-range">Trạm 8: Cell vs Range</option>
+      <option value="step-sandbox-grid">Trạm 9: Sandbox Tọa độ</option>
+      <option value="step-data-types">Trạm 10: Chữ vs Số</option>
+      <option value="step-sheet-tabs">Trạm 11: Quản lý Sheet Tabs</option>
+      <option value="step-navigation-keys">Trạm 12: Phím tắt Di chuyển</option>
+      <option value="step-common-mistakes">Trạm 13: 4 Sai lầm hay gặp</option>
+      <option value="step-challenge-1">Trạm 14: Thử thách Đọc Vùng</option>
+      <option value="step-challenge-2">Trạm 15: Thử thách Săn Lỗi</option>
+      <option value="step-class-project">Trạm 16: Dự án tại lớp</option>
+      <option value="step-homework">Trạm 17: Bài tập về nhà</option>
+      <option value="step-quiz">Trạm 18: Trắc nghiệm 10 câu</option>
+      <option value="step-summary">Trạm 19: Tổng kết bài học</option>
+      <option value="overview">Trạm 20: Toàn cảnh 3D</option>
+    </select>
+    <span class="zoom-divider"></span>
+    <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ slide (Phím -)">−</button>
+    <button type="button" class="zoom-label" id="zoomResetBtn" title="Đặt lại 100% (Phím 0)">100%</button>
+    <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to slide (Phím +)">+</button>
+  </footer>
+
+  <!-- 3D CANVAS -->
+  <div id="zoomStage">
+  <div id="impress" data-transition-duration="900">
+
+    <!-- STEP 1: INTRO -->
+    <div id="step-intro" class="step dark" data-x="0" data-y="0" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Giai đoạn 3 · Buổi 01 · Google Sheets</div>
+      <h1>Chào Mừng Đến Với Thế Giới Bảng Tính Thông Minh!</h1>
+      <p style="font-size:1.18rem;max-width:780px">
+        Ở GĐ2, em đã làm chủ <strong>Google Docs</strong> để viết báo cáo và chèn bảng trình bày đẹp mắt.
+        Hôm nay, chúng ta bước sang vũ khí mới: <strong>Google Sheets</strong> — chiếc "siêu máy tính" giúp tự động tính toán, quản lý dữ liệu và vẽ biểu đồ chỉ trong nháy mắt!
+      </p>
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <span class="badge badge-emerald">PHẦN 1</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Giải Phẫu Giao Diện</h4>
+          <p style="font-size:0.86rem;margin:0">Name Box, Formula Bar, Hàng, Cột, Ô và Sheet Tabs.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">PHẦN 2</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Tọa Độ &amp; Vùng Dữ Liệu</h4>
+          <p style="font-size:0.86rem;margin:0">Đọc chuẩn địa chỉ Ô (<code>B3</code>) và Vùng (<code>B2:D5</code>).</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">PHẦN 3</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Quy Tắc Nhập Liệu</h4>
+          <p style="font-size:0.86rem;margin:0">Phân biệt Chữ vs Số và di chuyển thần tốc bằng phím tắt.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: GOALS -->
+    <div id="step-goals" class="step" data-x="1400" data-y="0" data-z="0">
+      <div class="eyebrow">Mục tiêu 100 phút</div>
+      <h2>Hôm Nay Em Sẽ Làm Được Gì?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep">
+          <h3>🎯 Kiến thức nền tảng</h3>
+          <ul style="padding-left:20px;line-height:1.8;color:var(--ink-soft)">
+            <li>Phân biệt khi nào dùng <strong>Docs Table</strong> và khi nào dùng <strong>Google Sheets</strong>.</li>
+            <li>Chỉ đúng tên và chức năng của <strong>Name Box</strong>, <strong>Formula Bar</strong>, <strong>Active Cell</strong>, <strong>Sheet Tab</strong>.</li>
+            <li>Hiểu bản chất <strong>Cell</strong> (1 ô) và <strong>Range</strong> (vùng nhiều ô).</li>
+          </ul>
+        </div>
+        <div class="card substep">
+          <h3>⚡ Kỹ năng thực hành</h3>
+          <ul style="padding-left:20px;line-height:1.8;color:var(--ink-soft)">
+            <li>Mở nhanh trang tính mới bằng lệnh <code>sheets.new</code>.</li>
+            <li>Xác định chính xác tọa độ ô như bàn cờ vua (<code>C4</code>, <code>E12</code>).</li>
+            <li>Tạo được tệp <strong>Sổ tay Tọa độ &amp; Thời khóa biểu số hóa</strong> với nhiều Sheet Tab.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: SITUATION -->
+    <div id="step-situation" class="step" data-x="2800" data-y="0" data-z="-200" data-rotate-y="-15">
+      <div class="eyebrow">Tình huống mở đầu</div>
+      <h2>Chuyện Gì Xảy Ra Khi Bảng Điểm Có 40 Môn &amp; 100 Khoản Chi Tiêu?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="background:#fff1f2;border-color:#fecdd3">
+          <h3 style="color:#9f1239">😫 Cách làm cũ ở Google Docs</h3>
+          <p>Em kẻ một cái Table trong Google Docs để ghi lại tiền tiêu vặt cả tháng (Bánh mì 15.000đ, Bút 5.000đ, Truyện 25.000đ...).</p>
+          <p style="margin:0;font-weight:700;color:#be123c">
+            Nhưng mỗi lần mua thêm 1 món, em phải tự lấy máy tính bấm cộng lại từ đầu. Nếu gõ nhầm 1 số, lại phải tính lại toàn bộ!
+          </p>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h3 style="color:#065f46">😎 Giải pháp Google Sheets</h3>
+          <p>Trong Google Sheets, mỗi ô có một "địa chỉ nhà" riêng (ví dụ <code>B2</code>, <code>B3</code>).</p>
+          <p style="margin:0;font-weight:700;color:#047857">
+            Em chỉ cần gõ công thức 1 lần duy nhất. Khi sửa bất kỳ con số nào, tổng tiền, điểm trung bình và biểu đồ tự động cập nhật trong 0.1 giây!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: DOCS VS SHEETS SVG -->
+    <div id="step-docs-vs-sheets" class="step" data-x="4200" data-y="0" data-z="0" data-rotate="10">
+      <div class="eyebrow">So sánh trực quan</div>
+      <h2>Google Docs Table vs Google Sheets Grid</h2>
+      <figure class="visual-guide">
+        <img src="assets/buoi01/docs-vs-sheets.svg" alt="So sánh Google Docs Table và Google Sheets">
+        <figcaption>Nhấp vào hình để phóng to · Dùng Docs khi cần viết văn bản; dùng Sheets khi cần tính toán &amp; thống kê.</figcaption>
+      </figure>
+    </div>
+
+    <!-- STEP 5: CREATE SHEETS -->
+    <div id="step-create-sheets" class="step" data-x="5600" data-y="0" data-z="200" data-rotate-y="20">
+      <div class="eyebrow">Khởi tạo tài liệu</div>
+      <h2>3 Cách Mở Nhanh Một Bảng Tính Mới</h2>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card" style="border-top:4px solid var(--emerald-500)">
+          <span class="badge badge-emerald">CÁCH 1 · SIÊU TỐC</span>
+          <h3 style="margin-top:10px">Gõ <code>sheets.new</code></h3>
+          <p>Gõ thẳng <code>sheets.new</code> lên thanh địa chỉ trình duyệt rồi nhấn <kbd>Enter</kbd>. Một trang tính mới tinh xuất hiện ngay lập tức!</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--blue-500)">
+          <span class="badge badge-blue">CÁCH 2 · QUẢN LÝ FILE</span>
+          <h3 style="margin-top:10px">Từ Google Drive</h3>
+          <p>Mở đúng thư mục học tập trên Drive ➔ Bấm nút <strong>+ Mới (New)</strong> ➔ Chọn <strong>Google Trang tính (Google Sheets)</strong>.</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--amber-500)">
+          <span class="badge badge-amber">CÁCH 3 · TEMPLATE</span>
+          <h3 style="margin-top:10px">Từ <code>sheets.google.com</code></h3>
+          <p>Truy cập trang chủ Sheets để xem các tệp gần đây hoặc chọn mẫu có sẵn (Thời khóa biểu, Ngân sách...).</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;background:#fef3c7;border-color:#fde68a">
+        <b style="color:#92400e">💡 Thói quen vàng từ GĐ2:</b> Tạo xong bảng tính là <strong>Đổi tên file ngay lập tức</strong> (ví dụ: <code>B01_So_Tay_Sheets_TenEm</code>), tuyệt đối không để tên <em>"Bảng tính chưa có tiêu đề"</em>!
+      </div>
+    </div>
+
+    <!-- STEP 6: ANATOMY SVG -->
+    <div id="step-anatomy" class="step" data-x="5600" data-y="1300" data-z="0" data-rotate-x="-15">
+      <div class="eyebrow">Giải phẫu giao diện</div>
+      <h2>4 Bộ Phận Quan Trọng Nhất Của Google Sheets</h2>
+      <figure class="visual-guide">
+        <img src="assets/buoi01/sheets-anatomy.svg" alt="Giải phẫu giao diện Google Sheets">
+        <figcaption>Nhấp vào hình để phóng to · Ghi nhớ: 1. Name Box · 2. Formula Bar · 3. Active Cell · 4. Sheet Tabs</figcaption>
+      </figure>
+    </div>
+
+    <!-- STEP 7: CHESSBOARD COORDINATES -->
+    <div id="step-chessboard" class="step" data-x="4200" data-y="1300" data-z="-200" data-rotate-y="-20">
+      <div class="eyebrow">Tư duy tọa độ</div>
+      <h2>Quy Tắc Bàn Cờ Vua: Cột (Chữ) Trước — Hàng (Số) Sau</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h3>🧱 Cấu trúc lưới</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft)">
+            <li><strong>Cột (Column):</strong> Xếp dọc từ trên xuống, đặt tên bằng chữ cái: <code>A, B, C ... Z, AA, AB...</code></li>
+            <li><strong>Hàng (Row):</strong> Xếp ngang từ trái sang phải, đánh số: <code>1, 2, 3, 4...</code></li>
+            <li><strong>Ô (Cell):</strong> Giao điểm giữa 1 Cột và 1 Hàng.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h3>🧭 Cách đọc địa chỉ ô</h3>
+          <p>Luôn đọc <strong>Tên Cột (Chữ)</strong> trước, rồi ghép với <strong>Số Hàng</strong>:</p>
+          <div style="display:grid;gap:10px;margin-top:12px">
+            <div style="background:white;padding:10px 14px;border-radius:10px;border:1px solid #a7f3d0">
+              ✅ Cột <b>B</b> giao Hàng <b>3</b> ➔ Ô <code>B3</code>
+            </div>
+            <div style="background:white;padding:10px 14px;border-radius:10px;border:1px solid #a7f3d0">
+              ✅ Cột <b>D</b> giao Hàng <b>12</b> ➔ Ô <code>D12</code>
+            </div>
+            <div style="background:#fff1f2;padding:10px 14px;border-radius:10px;border:1px solid #fecdd3;color:#9f1239">
+              ❌ Sai: Không bao giờ viết <code>3B</code> hay <code>12D</code>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 8: CELL VS RANGE -->
+    <div id="step-cell-vs-range" class="step" data-x="2800" data-y="1300" data-z="150">
+      <div class="eyebrow">Khái niệm cốt lõi</div>
+      <h2>Phân Biệt Ô Đơn (Cell) &amp; Vùng Dữ Liệu (Range)</h2>
+      <figure class="visual-guide">
+        <img src="assets/buoi01/cell-vs-range.svg" alt="So sánh Cell và Range">
+        <figcaption>Nhấp vào hình để phóng to · Ký hiệu dấu hai chấm <code>:</code> nghĩa là "từ ô ... đến hết ô ..."</figcaption>
+      </figure>
+    </div>
+
+    <!-- STEP 9: INTERACTIVE SANDBOX -->
+    <div id="step-sandbox-grid" class="step" data-x="1400" data-y="1300" data-z="250" data-scale="1.05">
+      <div class="eyebrow">Phòng thí nghiệm tương tác</div>
+      <h2>Sandbox: Click Chọn Ô &amp; Thử Thách Tọa Độ</h2>
+      <p style="margin-bottom:10px;font-size:0.92rem">
+        Nhấp vào bất kỳ ô nào trên lưới bên dưới để quan sát <strong>Name Box</strong> và <strong>Formula Bar</strong> thay đổi, hoặc bấm nút để xem cách chọn vùng!
+      </p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <button type="button" class="btn-hud" id="sbChallengeBtn" style="background:var(--emerald-600);border:none">🎯 Thử thách tìm ô kho báu</button>
+        <button type="button" class="btn-hud" id="sbRangeB2D4Btn" style="background:var(--blue-600);border:none">🟦 Chọn vùng B2:D4</button>
+        <button type="button" class="btn-hud" id="sbRangeC2C5Btn" style="background:var(--teal-600);border:none">📊 Chọn cột số C2:C5</button>
+        <span id="sbMissionText" style="margin-left:auto;font-weight:800;font-size:0.9rem;color:#047857;align-self:center">
+          Trạng thái: Tự do khám phá lưới
+        </span>
+      </div>
+
+      <div class="sandbox-shell">
+        <div class="sandbox-bar">
+          <div class="name-box-live" id="sbNameBox">B3</div>
+          <span style="font-family:Georgia,serif;font-style:italic;font-weight:800;color:#64748b">fx</span>
+          <div class="formula-bar-live" id="sbFormulaBar">Toán học</div>
+        </div>
+        <table class="sheet-grid" id="sbTable">
+          <thead>
+            <tr>
+              <th style="width:50px"></th>
+              <th data-col="A">A</th>
+              <th data-col="B">B</th>
+              <th data-col="C">C</th>
+              <th data-col="D">D</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th data-row="1">1</th>
+              <td data-addr="A1" data-col="A" data-row="1" class="txt-val"><b>Thứ</b></td>
+              <td data-addr="B1" data-col="B" data-row="1" class="txt-val"><b>Môn học</b></td>
+              <td data-addr="C1" data-col="C" data-row="1" class="txt-val"><b>Số tiết</b></td>
+              <td data-addr="D1" data-col="D" data-row="1" class="txt-val"><b>Ghi chú</b></td>
+            </tr>
+            <tr>
+              <th data-row="2">2</th>
+              <td data-addr="A2" data-col="A" data-row="2" class="txt-val">Thứ Hai</td>
+              <td data-addr="B2" data-col="B" data-row="2" class="txt-val">Ngữ văn</td>
+              <td data-addr="C2" data-col="C" data-row="2" class="num-val">2</td>
+              <td data-addr="D2" data-col="D" data-row="2" class="txt-val">Soạn bài mới</td>
+            </tr>
+            <tr>
+              <th data-row="3">3</th>
+              <td data-addr="A3" data-col="A" data-row="3" class="txt-val">Thứ Ba</td>
+              <td data-addr="B3" data-col="B" data-row="3" class="txt-val cell-active">Toán học</td>
+              <td data-addr="C3" data-col="C" data-row="3" class="num-val">2</td>
+              <td data-addr="D3" data-col="D" data-row="3" class="txt-val">Mang thước kẻ</td>
+            </tr>
+            <tr>
+              <th data-row="4">4</th>
+              <td data-addr="A4" data-col="A" data-row="4" class="txt-val">Thứ Tư</td>
+              <td data-addr="B4" data-col="B" data-row="4" class="txt-val">Tin học</td>
+              <td data-addr="C4" data-col="C" data-row="4" class="num-val">1</td>
+              <td data-addr="D4" data-col="D" data-row="4" class="txt-val">Thực hành Sheets</td>
+            </tr>
+            <tr>
+              <th data-row="5">5</th>
+              <td data-addr="A5" data-col="A" data-row="5" class="txt-val">Thứ Năm</td>
+              <td data-addr="B5" data-col="B" data-row="5" class="txt-val">Tiếng Anh</td>
+              <td data-addr="C5" data-col="C" data-row="5" class="num-val">3</td>
+              <td data-addr="D5" data-col="D" data-row="5" class="txt-val">Kiểm tra từ vựng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STEP 10: DATA TYPES -->
+    <div id="step-data-types" class="step" data-x="0" data-y="1300" data-z="0" data-rotate-y="20">
+      <div class="eyebrow">Bí mật nhập liệu</div>
+      <h2>Mắt Thần Phân Biệt Chữ (Text) vs Số (Number)</h2>
+      <p>Chỉ cần nhìn vị trí căn lề tự động của Google Sheets, em biết ngay máy tính có hiểu đó là con số để tính toán hay không:</p>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:5px solid var(--blue-500)">
+          <h3>📝 Chữ (Text) ➔ Tự động căn TRÁI</h3>
+          <div style="background:white;border:1px solid #cbd5e1;padding:10px 14px;border-radius:8px;margin:10px 0;text-align:left;font-weight:700">
+            Toán học
+          </div>
+          <p style="font-size:0.88rem;margin:0">Tên môn học, ghi chú, tên học sinh luôn nằm sát mép trái.</p>
+        </div>
+        <div class="card" style="border-left:5px solid var(--emerald-500)">
+          <h3>🔢 Số (Number) ➔ Tự động căn PHẢI</h3>
+          <div style="background:white;border:1px solid #cbd5e1;padding:10px 14px;border-radius:8px;margin:10px 0;text-align:right;font-weight:800;color:#047857">
+            50000
+          </div>
+          <p style="font-size:0.88rem;margin:0">Số điểm, số tiền, số tiết luôn tự nhảy sang sát mép phải!</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;background:#fff1f2;border-color:#fecdd3">
+        <b style="color:#9f1239">⚠️ Cảnh báo bẫy chết người:</b> Nếu em gõ <code>50000đ</code> hoặc <code>50k</code> dính chữ vào số, chữ đó bị đẩy sang <strong>căn TRÁI</strong> ➔ Google Sheets coi đó là Chữ và <strong>KHÔNG THỂ CỘNG TRỪ ĐƯỢC</strong>!
+      </div>
+    </div>
+
+    <!-- STEP 11: SHEET TABS -->
+    <div id="step-sheet-tabs" class="step" data-x="0" data-y="2600" data-z="0">
+      <div class="eyebrow">Tổ chức nhiều trang</div>
+      <h2>Workbook &amp; Sheet Tabs: Một Cuốn Sổ Có Nhiều Trang</h2>
+      <p>Đừng tạo 10 file rời rạc! Một tệp Google Sheets (<strong>Workbook</strong>) có thể chứa hàng chục trang tính (<strong>Sheet</strong>) bên dưới:</p>
+      <div class="grid-4" style="margin-top:14px">
+        <div class="card">
+          <h4>1. Thêm trang <code>+</code></h4>
+          <p style="font-size:0.85rem;margin:0">Bấm dấu <code>+</code> góc dưới-trái để thêm Trang tính mới.</p>
+        </div>
+        <div class="card">
+          <h4>2. Đổi tên Sheet</h4>
+          <p style="font-size:0.85rem;margin:0">Nháy đúp (Double click) vào chữ <code>Trang tính1</code> để đặt tên rõ ràng.</p>
+        </div>
+        <div class="card">
+          <h4>3. Tô màu Tab</h4>
+          <p style="font-size:0.85rem;margin:0">Click mũi tên nhỏ trên Tab ➔ <strong>Thay đổi màu</strong> để phân loại.</p>
+        </div>
+        <div class="card">
+          <h4>4. Nhân bản (Duplicate)</h4>
+          <p style="font-size:0.85rem;margin:0">Sao chép nguyên xi 1 trang tính sang trang mới chỉ với 1 click.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 12: NAVIGATION SHORTCUTS -->
+    <div id="step-navigation-keys" class="step" data-x="1400" data-y="2600" data-z="-150" data-rotate-x="15">
+      <div class="eyebrow">Phím tắt thần tốc</div>
+      <h2>Di Chuyển Trong Bảng Tính Không Cần Chạm Chuột</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card">
+          <table style="width:100%;border-collapse:collapse;font-size:0.94rem;line-height:2.2">
+            <tr><td><kbd>Enter</kbd></td><td>Lưu ô &amp; nhảy <strong>xuống dưới 1 ô</strong></td></tr>
+            <tr><td><kbd>Tab</kbd></td><td>Lưu ô &amp; nhảy <strong>sang phải 1 ô</strong></td></tr>
+            <tr><td><kbd>Shift + Tab</kbd></td><td>Nhảy <strong>sang trái 1 ô</strong></td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Hủy thao tác đang gõ, giữ nguyên giá trị cũ</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <table style="width:100%;border-collapse:collapse;font-size:0.94rem;line-height:2.2">
+            <tr><td><kbd>F2</kbd> hoặc <b>Nháy đúp</b></td><td>Vào bên trong ô để <strong>sửa chữ</strong></td></tr>
+            <tr><td><kbd>Delete</kbd></td><td>Xóa nội dung ô đang chọn</td></tr>
+            <tr><td><kbd>Ctrl + Home</kbd></td><td>Bay về ô đầu tiên <code>A1</code></td></tr>
+            <tr><td><kbd>Ctrl + Z</kbd></td><td>Quay lại bước trước khi lỡ tay xóa nhầm</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 13: COMMON MISTAKES -->
+    <div id="step-common-mistakes" class="step" data-x="2800" data-y="2600" data-z="0" data-rotate-y="15">
+      <div class="eyebrow">Phòng tránh lỗi</div>
+      <h2>4 Sai Lầm Kinh Điển Của Người Mới Học Sheets</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>1. Đọc ngược Hàng trước Cột sau</h4>
+          <p style="font-size:0.88rem;margin:0">Viết nhầm <code>3B</code> thay vì <code>B3</code>. Luôn nhớ: <strong>Chữ trước, Số sau!</strong></p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>2. Gõ đè lên ô có dữ liệu</h4>
+          <p style="font-size:0.88rem;margin:0">Bấm chọn ô rồi gõ thẳng sẽ xóa mất chữ cũ. Muốn sửa tiếp phải bấm <kbd>F2</kbd> hoặc nháy đúp chuột.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>3. Nhập chữ dính vào số</h4>
+          <p style="font-size:0.88rem;margin:0">Gõ <code>10 điểm</code> hay <code>25k</code> khiến máy hiểu là Văn bản (căn trái), không thể dùng hàm tính toán.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>4. Gõ sai dấu vùng dữ liệu</h4>
+          <p style="font-size:0.88rem;margin:0">Viết <code>B2-D4</code> hoặc <code>B2;D4</code> thay vì dấu hai chấm <code>B2:D4</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 14: MINI CHALLENGE 1 -->
+    <div id="step-challenge-1" class="step" data-x="4200" data-y="2600" data-z="200">
+      <div class="eyebrow">Thực hành nhỏ 1</div>
+      <h2>Thử Thách Đọc Nhanh Tọa Độ &amp; Vùng Dữ Liệu</h2>
+      <p>Em hãy quan sát bảng Thời khóa biểu ở <strong>Trạm 9 (Sandbox)</strong> và trả lời nhanh với thầy/cô:</p>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card">
+          <ol style="line-height:2;font-weight:600;color:var(--navy-800)">
+            <li>Ô chứa chữ <b>"Tin học"</b> có địa chỉ là gì?</li>
+            <li>Ô <code>D5</code> đang chứa nội dung gì?</li>
+            <li>Vùng chứa toàn bộ cột <b>"Số tiết"</b> (không tính tiêu đề) là từ ô nào đến ô nào?</li>
+          </ol>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h4 style="color:#065f46">🔑 Đáp án kiểm tra nhanh</h4>
+          <ul style="line-height:2;color:#047857;font-weight:700">
+            <li>1. Ô <code>B4</code> (Cột B, Hàng 4)</li>
+            <li>2. <code>"Kiểm tra từ vựng"</code></li>
+            <li>3. Vùng <code>C2:C5</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 15: MINI CHALLENGE 2 -->
+    <div id="step-challenge-2" class="step" data-x="5600" data-y="2600" data-z="0" data-rotate-z="-10">
+      <div class="eyebrow">Thực hành nhỏ 2</div>
+      <h2>Thử Thách Săn Lỗi Nhập Liệu</h2>
+      <p>Một bạn học sinh nhập bảng chi tiêu dưới đây. Hãy chỉ ra <strong>3 lỗi sai</strong> khiến Google Sheets không tính tổng được:</p>
+      <div class="card" style="margin-top:12px">
+        <table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+          <tr style="background:#f1f5f9">
+            <th style="border:1px solid #cbd5e1;padding:10px;text-align:left">Món đồ (Cột A)</th>
+            <th style="border:1px solid #cbd5e1;padding:10px;text-align:left">Giá tiền (Cột B)</th>
+            <th style="border:1px solid #cbd5e1;padding:10px;text-align:left">Nhận xét lỗi</th>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px">Bút bi</td>
+            <td style="border:1px solid #e2e8f0;padding:10px;text-align:left;color:#be123c;font-weight:700">5000đ</td>
+            <td style="border:1px solid #e2e8f0;padding:10px">Dính chữ "đ" ➔ Bị căn trái, phải sửa thành <code>5000</code></td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px">Vở ô ly</td>
+            <td style="border:1px solid #e2e8f0;padding:10px;text-align:left;color:#be123c;font-weight:700">12k</td>
+            <td style="border:1px solid #e2e8f0;padding:10px">Viết tắt "k" ➔ Máy hiểu là Chữ, phải gõ <code>12000</code></td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px">Thước kẻ</td>
+            <td style="border:1px solid #e2e8f0;padding:10px;text-align:left;color:#be123c;font-weight:700">Chưa rõ (~8000)</td>
+            <td style="border:1px solid #e2e8f0;padding:10px">Trộn chữ với số ➔ Nên chỉ gõ <code>8000</code>, ghi chú để sang Cột C</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- STEP 16: CLASS PROJECT -->
+    <div id="step-class-project" class="step" data-x="4200" data-y="3800" data-z="0">
+      <div class="eyebrow">Dự án tại lớp</div>
+      <h2>Thực Hành: Sổ Tay Tọa Độ &amp; Thời Khóa Biểu Số Hóa</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h3>📋 Yêu cầu sản phẩm (15 phút)</h3>
+          <ol style="padding-left:20px;line-height:1.75;color:var(--ink-soft)">
+            <li>Mở bảng tính mới bằng <code>sheets.new</code>, đặt tên <code>B01_So_Tay_Sheets_TenEm</code>.</li>
+            <li>Ở <strong>Sheet 1</strong>: Đổi tên thành <code>Thoi_Khoa_Bieu</code> (tô màu Xanh lá). Nhập bảng 4 cột (Thứ, Môn học, Số tiết, Ghi chú) cho 5 ngày học.</li>
+            <li>Ở <strong>Sheet 2</strong>: Bấm dấu <code>+</code> tạo thêm trang, đặt tên <code>Muc_Tieu_Tuan</code> (tô màu Vàng).</li>
+            <li>Kiểm tra: Tất cả các ô ở cột <b>Số tiết</b> phải tự động <strong>căn phải</strong>!</li>
+          </ol>
+        </div>
+        <div class="card" style="background:#f8fafc">
+          <h3>🏆 Tiêu chí chấm điểm (30đ)</h3>
+          <ul style="padding-left:20px;line-height:1.85">
+            <li>Đặt tên file &amp; cấu trúc 2 Sheet Tabs tô màu chuẩn: <b>10đ</b></li>
+            <li>Nhập đầy đủ dữ liệu 5 ngày, dùng phím <kbd>Tab</kbd>/<kbd>Enter</kbd> thành thạo: <b>10đ</b></li>
+            <li>100% ô số căn phải chuẩn (không gõ chữ dính số): <b>10đ</b></li>
+          </ul>
+          <a href="buoi-01-bai-tap.html" class="btn-hud" style="background:var(--emerald-600);margin-top:8px">👉 Mở Phiếu Bài Tập Chi Tiết</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 17: HOMEWORK -->
+    <div id="step-homework" class="step" data-x="2800" data-y="3800" data-z="150" data-rotate-x="-15">
+      <div class="eyebrow">Về nhà rèn luyện</div>
+      <h2>Bài Tập Về Nhà &amp; Chuẩn Bị Buổi 02</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h3>🏠 Nhiệm vụ tại nhà</h3>
+          <p>Mở lại file <code>B01_So_Tay_Sheets_TenEm</code>, tạo thêm <strong>Sheet 3</strong> tên là <code>Tu_Sach_Ca_Nhan</code>.</p>
+          <p style="margin:0">Liệt kê ít nhất <b>6 cuốn sách / truyện</b> em yêu thích gồm các cột: Tên sách, Thể loại, Số trang (nhập số thuần), Trạng thái.</p>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h3>🚀 Hé lộ Buổi 02</h3>
+          <p style="margin:0;color:#065f46">
+            Buổi sau chúng ta sẽ học cách <strong>Trang trí bảng tính như chuyên gia</strong>: Wrap Text chống mất chữ, Merge Cells làm tiêu đề, định dạng tiền tệ <code>VNĐ</code> và tô màu Pastel!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 18: QUIZ (FIXED INDEPENDENT NEXT BUTTON ARCHITECTURE) -->
+    <div id="step-quiz" class="step" data-x="1400" data-y="3800" data-z="200">
+      <div class="eyebrow">Kiểm tra kiến thức</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2 style="margin:0">Trắc Nghiệm Tương Tác Buổi 01 (10 Câu)</h2>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span class="badge badge-emerald" id="quizCounterBadge">Câu hỏi 1 / 10</span>
+          <span class="badge badge-blue">Điểm: <b id="quizScoreNumber">0</b> / 10</span>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="quiz-dots" id="quizDotsWrap"></div>
+        </div>
+        <div class="quiz-q-title" id="quizQuestionText">Đang tải câu hỏi...</div>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+
+        <div class="quiz-feedback" id="quizFeedbackBox">
+          <span style="font-size:1.25rem;flex-shrink:0">💡</span>
+          <span id="quizFeedbackText" style="flex:1">Giải thích chi tiết</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+          <div style="font-size:0.86rem;color:var(--muted);font-weight:600" id="quizStatusHint">
+            Chọn một đáp án đúng nhất để tiếp tục.
+          </div>
+          <button type="button" class="btn-hud" id="quizNextBtn" style="display:none;background:var(--emerald-600);color:#ffffff;padding:10px 24px;font-size:0.95rem;font-weight:700;border-radius:10px;border:none;cursor:pointer;pointer-events:auto;position:relative;z-index:30;box-shadow:0 4px 12px rgba(5,150,105,0.35);white-space:nowrap">
+            Câu tiếp theo ➔
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 19: SUMMARY -->
+    <div id="step-summary" class="step dark" data-x="0" data-y="3800" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Tổng kết bài học</div>
+      <h1>Xuất Sắc Hoàn Thành Buổi 01 Google Sheets!</h1>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card">
+          <h4 style="color:#6ee7b7">1. Giao Diện Chuẩn</h4>
+          <p style="font-size:0.86rem;margin:0">Name Box xem địa chỉ, Formula Bar xem công thức, Sheet Tabs chuyển trang.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:#93c5fd">2. Tọa Độ Cột - Hàng</h4>
+          <p style="font-size:0.86rem;margin:0">Luôn đọc Cột (Chữ) trước, Hàng (Số) sau: <code>B3</code>, vùng <code>B2:D5</code>.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:#fcd34d">3. Quy Tắc Chữ - Số</h4>
+          <p style="font-size:0.86rem;margin:0">Chữ căn Trái, Số căn Phải. Không trộn chữ vào ô cần tính toán.</p>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px">
+        <a href="buoi-01-bai-tap.html" class="btn-hud" style="background:#059669;padding:11px 20px;font-size:0.92rem">📝 Mở Phiếu Bài Tập</a>
+        <button type="button" class="btn-hud" onclick="impress().goto('overview')" style="padding:11px 20px;font-size:0.92rem">🌌 Toàn Cảnh 3D</button>
+        <a href="index.html" class="btn-hud" style="padding:11px 20px;font-size:0.92rem">🏠 Về Cổng GĐ3</a>
+      </div>
+    </div>
+
+    <!-- STEP 20: OVERVIEW -->
+    <div id="overview" class="step" data-x="2800" data-y="1800" data-z="7200" data-scale="7.5">
+      <div class="overview-hero">
+        <span class="badge badge-emerald" style="margin-bottom:10px">SƠ ĐỒ 20 TRẠM KHÔNG GIAN 3D</span>
+        <h2 style="color:white;font-size:2rem;margin-bottom:8px">Toàn Cảnh Buổi 01 · Làm Quen Google Sheets</h2>
+        <p style="color:#94a3b8;margin-bottom:20px">Nhấp vào bất kỳ thẻ trạm nào trên không gian 3D hoặc chọn nút bên dưới để bay thẳng tới trạm đó!</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn-hud active" onclick="impress().goto('step-intro')">Trạm 1: Khởi động</button>
+          <button type="button" class="btn-hud" onclick="impress().goto('step-anatomy')">Trạm 6: Giải phẫu</button>
+          <button type="button" class="btn-hud" onclick="impress().goto('step-sandbox-grid')">Trạm 9: Sandbox</button>
+          <button type="button" class="btn-hud" onclick="impress().goto('step-quiz')">Trạm 18: Trắc nghiệm</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <!-- TEACHER DRAWER -->
+  <aside class="drawer" id="teachingDrawer">
+    <div class="drawer-head">
+      <h3 style="margin:0">📋 Giáo Án Sư Phạm (100 Phút)</h3>
+      <button type="button" id="drawerCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p><b>00–15p · Khởi động &amp; Tình huống:</b> Đặt câu hỏi gợi mở tại sao cộng tiền trong Google Docs bị thủ công. Mở bảng so sánh Docs Table vs Sheets Grid.</p>
+      <p><b>15–40p · Giải phẫu &amp; Tọa độ:</b> Gõ <code>sheets.new</code>. Cho học sinh chỉ Name Box, Formula Bar, Active Cell. Thực hành trực tiếp trên <b>Sandbox Trạm 9</b> với trò chơi tìm ô kho báu.</p>
+      <p><b>40–65p · Nhập liệu &amp; Phím tắt:</b> Giải thích mẹo mắt thần (Chữ căn trái, Số căn phải). Bắt lỗi gõ <code>50k</code>, <code>15.000đ</code>. Tập dùng <kbd>Tab</kbd> và <kbd>Enter</kbd>.</p>
+      <p><b>65–85p · Dự án tại lớp:</b> Học sinh tự tạo file <code>B01_So_Tay_Sheets_TenEm</code> gồm 2 Sheet Tabs có màu.</p>
+      <p><b>85–100p · Quiz &amp; Tổng kết:</b> Chạy 10 câu Quiz tương tác tại Trạm 18, giao bài tập về nhà.</p>
+    </div>
+  </aside>
+
+  <!-- SHORTCUTS MODAL -->
+  <div class="modal" id="shortcutsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="margin:0">⌨️ Phím Tắt Điều Khiển Slide</h3>
+        <button type="button" id="modalCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+      </div>
+      <table style="width:100%;line-height:2.1;font-size:0.95rem">
+        <tr><td><kbd>→</kbd> hoặc <kbd>Space</kbd></td><td>Chuyển sang trạm tiếp theo</td></tr>
+        <tr><td><kbd>←</kbd></td><td>Quay lại trạm trước</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Bật / Tắt chế độ Toàn cảnh 3D</td></tr>
+        <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Phóng to / Thu nhỏ / Đặt lại 100% (hoặc Ctrl + Cuộn chuột)</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Mở / Đóng bảng phím tắt</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-modal" id="zoomLightbox">
+    <img id="lightboxImg" src="" alt="Phóng to minh họa">
+  </div>
+
+  <div class="toast" id="toastBox">Thông báo</div>
+
+  <script src="assets/js/impress.js"></script>
+  <script>
+    // 1. TOAST
+    const toastBox = document.getElementById('toastBox');
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastBox.textContent = msg;
+      toastBox.classList.add('show');
+      toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
+    }
+
+    // 2. IMPRESS INIT
+    const impressApi = impress();
+    impressApi.init();
+
+    const stations = [
+      "Trạm 1: Khởi động & Giới thiệu",
+      "Trạm 2: Mục tiêu 100 phút",
+      "Trạm 3: Tình huống mở đầu",
+      "Trạm 4: Docs Table vs Sheets",
+      "Trạm 5: 3 Cách mở Sheets",
+      "Trạm 6: Giải phẫu Giao diện",
+      "Trạm 7: Tọa độ Bàn cờ Vua",
+      "Trạm 8: Cell vs Range",
+      "Trạm 9: Sandbox Tọa độ",
+      "Trạm 10: Quy tắc Chữ vs Số",
+      "Trạm 11: Quản lý Sheet Tabs",
+      "Trạm 12: Phím tắt Di chuyển",
+      "Trạm 13: 4 Sai lầm hay gặp",
+      "Trạm 14: Thử thách Đọc Vùng",
+      "Trạm 15: Thử thách Săn Lỗi",
+      "Trạm 16: Dự án tại lớp",
+      "Trạm 17: Bài tập về nhà",
+      "Trạm 18: Trắc nghiệm 10 câu",
+      "Trạm 19: Tổng kết bài học",
+      "Trạm 20: Toàn cảnh 3D"
+    ];
+
+    const jumpSelect = document.getElementById('stationJumpSelect');
+    document.addEventListener('impress:stepenter', (e) => {
+      const stepEl = e.target;
+      const allSteps = Array.from(document.querySelectorAll('#impress .step'));
+      const idx = allSteps.indexOf(stepEl);
+      if (stepEl.id === 'overview') {
+        document.getElementById('impress').classList.add('step-overview');
+        document.getElementById('overviewToggleBtn').classList.add('active');
+        document.getElementById('currentStationName').textContent = "🌌 Toàn cảnh không gian 3D";
+        document.getElementById('slideIndicator').textContent = "Overview";
+        document.getElementById('progressFill').style.width = "100%";
+        document.getElementById('progressPercent').textContent = "100%";
+      } else {
+        document.getElementById('impress').classList.remove('step-overview');
+        document.getElementById('overviewToggleBtn').classList.remove('active');
+        const num = idx + 1;
+        const pct = Math.round((num / allSteps.length) * 100);
+        document.getElementById('currentStationName').textContent = stations[idx] || `Trạm ${num}`;
+        document.getElementById('slideIndicator').textContent = `${num} / ${allSteps.length}`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+      }
+      if (jumpSelect && stepEl.id) jumpSelect.value = stepEl.id;
+    });
+
+    document.getElementById('prevBtn').onclick = () => impressApi.prev();
+    document.getElementById('nextBtn').onclick = () => impressApi.next();
+    jumpSelect.onchange = (e) => impressApi.goto(e.target.value);
+    document.getElementById('overviewToggleBtn').onclick = () => {
+      const isOv = document.getElementById('impress').classList.contains('step-overview');
+      impressApi.goto(isOv ? 'step-intro' : 'overview');
+    };
+
+    // Drawer & Modal & Lightbox
+    const drawer = document.getElementById('teachingDrawer');
+    document.getElementById('teachingDrawerBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('drawerCloseBtn').onclick = () => drawer.classList.remove('open');
+
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    document.getElementById('shortcutsBtn').onclick = () => shortcutsModal.classList.add('show');
+    document.getElementById('modalCloseBtn').onclick = () => shortcutsModal.classList.remove('show');
+    shortcutsModal.onclick = (e) => { if (e.target === shortcutsModal) shortcutsModal.classList.remove('show'); };
+
+    const zoomLightbox = document.getElementById('zoomLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.visual-guide img').forEach(img => {
+      img.onclick = () => {
+        lightboxImg.src = img.src;
+        zoomLightbox.classList.add('show');
+      };
+    });
+    zoomLightbox.onclick = () => zoomLightbox.classList.remove('show');
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === '?' || (e.key === '/' && e.shiftKey)) shortcutsModal.classList.toggle('show');
+      if (e.key === 'o' || e.key === 'O') {
+        const isOv = document.getElementById('impress').classList.contains('step-overview');
+        impressApi.goto(isOv ? 'step-intro' : 'overview');
+      }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); setSlideZoom(slideZoom + 0.1); }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); setSlideZoom(slideZoom - 0.1); }
+      if (e.key === '0') { e.preventDefault(); setSlideZoom(1); }
+    });
+
+    // SLIDE ZOOM IN / OUT
+    let slideZoom = 1;
+    const zoomStage = document.getElementById('zoomStage');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    function setSlideZoom(val) {
+      slideZoom = Math.min(1.6, Math.max(0.5, Math.round(val * 10) / 10));
+      zoomStage.style.transform = `scale(${slideZoom})`;
+      zoomResetBtn.textContent = `${Math.round(slideZoom * 100)}%`;
+    }
+    document.getElementById('zoomInBtn').onclick = () => setSlideZoom(slideZoom + 0.1);
+    document.getElementById('zoomOutBtn').onclick = () => setSlideZoom(slideZoom - 0.1);
+    zoomResetBtn.onclick = () => setSlideZoom(1);
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+        setSlideZoom(slideZoom + (e.deltaY < 0 ? 0.1 : -0.1));
+      }
+    }, { passive: false });
+
+    // 3. INTERACTIVE SANDBOX LOGIC
+    const sbTable = document.getElementById('sbTable');
+    const sbNameBox = document.getElementById('sbNameBox');
+    const sbFormulaBar = document.getElementById('sbFormulaBar');
+    const sbMissionText = document.getElementById('sbMissionText');
+    let targetTreasure = null;
+
+    function clearSandboxHighlights() {
+      sbTable.querySelectorAll('td').forEach(td => td.classList.remove('cell-active', 'cell-in-range'));
+      sbTable.querySelectorAll('th').forEach(th => th.classList.remove('col-active', 'row-active'));
+    }
+
+    sbTable.addEventListener('click', (e) => {
+      const td = e.target.closest('td');
+      if (!td) return;
+      e.stopPropagation();
+      clearSandboxHighlights();
+      td.classList.add('cell-active');
+      const col = td.getAttribute('data-col');
+      const row = td.getAttribute('data-row');
+      const addr = td.getAttribute('data-addr');
+      sbTable.querySelector(`th[data-col="${col}"]`)?.classList.add('col-active');
+      sbTable.querySelector(`th[data-row="${row}"]`)?.classList.add('row-active');
+      sbNameBox.textContent = addr;
+      sbFormulaBar.textContent = td.textContent;
+
+      if (targetTreasure) {
+        if (addr === targetTreasure) {
+          showToast(`🎉 Chuẩn xác! Em đã tìm thấy kho báu tại ô ${addr}!`);
+          sbMissionText.textContent = `✅ Đã tìm đúng ô ${addr}!`;
+          targetTreasure = null;
+        } else {
+          showToast(`Đây là ô ${addr}, hãy tìm ô ${targetTreasure} nhé!`);
+        }
+      }
+    });
+
+    document.getElementById('sbChallengeBtn').onclick = (e) => {
+      e.stopPropagation();
+      const pool = ['A4', 'B5', 'C2', 'D3', 'D5', 'C4', 'B2'];
+      targetTreasure = pool[Math.floor(Math.random() * pool.length)];
+      sbMissionText.textContent = `🎯 Nhiệm vụ: Hãy click đúng vào ô ${targetTreasure}!`;
+      showToast(`🎯 Hãy tìm và nhấp vào ô ${targetTreasure}!`);
+    };
+
+    document.getElementById('sbRangeB2D4Btn').onclick = (e) => {
+      e.stopPropagation();
+      targetTreasure = null;
+      clearSandboxHighlights();
+      const cols = ['B', 'C', 'D'];
+      const rows = ['2', '3', '4'];
+      sbTable.querySelectorAll('td').forEach(td => {
+        if (cols.includes(td.dataset.col) && rows.includes(td.dataset.row)) td.classList.add('cell-in-range');
+      });
+      sbNameBox.textContent = 'B2:D4';
+      sbFormulaBar.textContent = 'Đang chọn vùng 9 ô từ B2 đến D4';
+      sbMissionText.textContent = '🟦 Đang chọn vùng B2:D4';
+    };
+
+    document.getElementById('sbRangeC2C5Btn').onclick = (e) => {
+      e.stopPropagation();
+      targetTreasure = null;
+      clearSandboxHighlights();
+      const rows = ['2', '3', '4', '5'];
+      sbTable.querySelectorAll('td').forEach(td => {
+        if (td.dataset.col === 'C' && rows.includes(td.dataset.row)) td.classList.add('cell-in-range');
+      });
+      sbNameBox.textContent = 'C2:C5';
+      sbFormulaBar.textContent = 'Vùng số liệu Số tiết (2, 2, 1, 3)';
+      sbMissionText.textContent = '📊 Đang chọn cột số C2:C5';
+    };
+
+    // 4. QUIZ ENGINE (10 QUESTIONS - INDEPENDENT NEXT BUTTON)
+    const quizQuestions = [
+      {
+        question: "Khi nào em nên ưu tiên dùng Google Sheets thay vì Table trong Google Docs?",
+        options: [
+          "Khi viết bài văn nghị luận dài 3 trang",
+          "Khi cần tự động tính toán số liệu, quản lý điểm số và vẽ biểu đồ",
+          "Khi chỉ cần chèn hình ảnh minh họa",
+          "Khi muốn làm trang bìa sách"
+        ],
+        answer: 1,
+        explain: "Google Docs mạnh về trình bày văn bản, còn Google Sheets sinh ra để xử lý số liệu, tính công thức tự động và trực quan hóa dữ liệu."
+      },
+      {
+        question: "Cách nhanh nhất để tạo một bảng tính Google Sheets mới ngay trên thanh địa chỉ trình duyệt là gì?",
+        options: [
+          "Gõ docs.new",
+          "Gõ sheets.new",
+          "Gõ table.new",
+          "Gõ excel.open"
+        ],
+        answer: 1,
+        explain: "Lệnh tắt sheets.new giúp tạo ngay một tệp Google Trang tính mới mà không cần vào Google Drive."
+      },
+      {
+        question: "Trong Google Sheets, ô nằm ở giao điểm của Cột D và Hàng 7 có địa chỉ đúng là gì?",
+        options: [
+          "7D",
+          "D-7",
+          "D7",
+          "D:7"
+        ],
+        answer: 2,
+        explain: "Quy tắc bàn cờ vua của Google Sheets luôn là Tên Cột (Chữ cái) trước, Số Hàng sau ➔ D7."
+      },
+      {
+        question: "Ô màu trắng nằm ngay phía trên lưới bảng tính (hiển thị 'B3' khi em chọn ô B3) gọi là gì?",
+        options: [
+          "Formula Bar (Thanh công thức)",
+          "Name Box (Hộp tên)",
+          "Sheet Tab (Thẻ trang tính)",
+          "Status Bar (Thanh trạng thái)"
+        ],
+        answer: 1,
+        explain: "Name Box (Hộp tên) luôn hiển thị chính xác địa chỉ của ô hoặc vùng mà em đang chọn."
+      },
+      {
+        question: "Ký hiệu B2:D5 trong Google Sheets có ý nghĩa gì?",
+        options: [
+          "Phép chia giữa ô B2 và ô D5",
+          "Chỉ chọn riêng 2 ô B2 và D5",
+          "Một vùng dữ liệu hình chữ nhật từ ô B2 đến hết ô D5",
+          "Lỗi công thức bị sai chính tả"
+        ],
+        answer: 2,
+        explain: "Dấu hai chấm (:) đại diện cho một vùng liên tục (Range) bắt đầu từ ô góc trên-trái (B2) đến ô góc dưới-phải (D5)."
+      },
+      {
+        question: "Khi nhập số 50000 chuẩn vào ô tính (không gõ thêm chữ), dữ liệu sẽ tự động căn về phía nào của ô?",
+        options: [
+          "Căn lề Trái",
+          "Căn lề Phải",
+          "Căn Giữa",
+          "Không căn lề"
+        ],
+        answer: 1,
+        explain: "Mẹo mắt thần: Số (Number) luôn tự căn PHẢI, còn Chữ (Text) luôn tự căn TRÁI."
+      },
+      {
+        question: "Vì sao không nên gõ '25k' hoặc '25.000đ' bằng tay vào ô giá tiền?",
+        options: [
+          "Vì bàn phím không gõ được chữ k",
+          "Vì Google Sheets sẽ coi đó là Văn bản (Text) và không thể tính cộng trừ được",
+          "Vì làm file bị nặng hơn gấp 10 lần",
+          "Vì không đổi được màu chữ"
+        ],
+        answer: 1,
+        explain: "Trộn chữ vào số khiến ô biến thành Text (tự nhảy sang căn trái), mọi phép tính cộng trừ trên ô đó sẽ thất bại."
+      },
+      {
+        question: "Để sửa thêm chữ bên trong một ô đã có sẵn nội dung mà không làm mất chữ cũ, em làm thế nào?",
+        options: [
+          "Click 1 lần vào ô rồi gõ đè luôn",
+          "Nhấn Delete rồi gõ lại từ đầu",
+          "Nháy đúp chuột vào ô (hoặc nhấn phím F2)",
+          "Nhấn Ctrl + S"
+        ],
+        answer: 2,
+        explain: "Nháy đúp chuột hoặc nhấn F2 (hoặc bấm lên Formula Bar) sẽ đưa con trỏ vào bên trong ô để chỉnh sửa."
+      },
+      {
+        question: "Sau khi nhập xong dữ liệu ở ô A1, em muốn nhảy nhanh sang ô B1 bên phải thì nhấn phím nào?",
+        options: [
+          "Enter",
+          "Tab",
+          "Space",
+          "Backspace"
+        ],
+        answer: 1,
+        explain: "Phím Tab di chuyển con trỏ sang ô bên phải; phím Enter di chuyển xuống ô bên dưới."
+      },
+      {
+        question: "Một tệp Google Sheets (Workbook) có thể chứa nhiều trang tính (Sheet Tabs) ở phía dưới không?",
+        options: [
+          "Không, mỗi file chỉ có tối đa 1 trang duy nhất",
+          "Có, ta có thể bấm dấu + để thêm nhiều Sheet, đổi tên và tô màu phân loại",
+          "Chỉ thêm được khi trả phí",
+          "Chỉ thêm được tối đa 2 trang"
+        ],
+        answer: 1,
+        explain: "Một Workbook giống như cuốn sổ nhiều trang, em có thể thêm nhiều Sheet Tabs (Thời khóa biểu, Điểm số, Chi tiêu...) trong cùng 1 file."
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = Array(quizQuestions.length).fill(false);
+
+    const quizDotsWrap = document.getElementById('quizDotsWrap');
+    quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}">${i + 1}</div>`).join('');
+
+    function renderQuizStep() {
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quizCounterBadge').textContent = `Câu hỏi ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = `${quizIndex + 1}. ${q.question}`;
+
+      const optionsWrap = document.getElementById('quizOptionsWrap');
+      optionsWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-btn';
+        btn.innerHTML = `<span class="letter-badge">${letters[idx]}</span> <span>${opt}</span>`;
+        btn.onclick = (e) => {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          handleAnswer(idx);
+        };
+        optionsWrap.appendChild(btn);
+      });
+
+      document.getElementById('quizFeedbackBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      document.getElementById('quizStatusHint').textContent = 'Chọn một đáp án đúng nhất để tiếp tục.';
+      document.querySelectorAll('.quiz-dot').forEach((d, i) => d.classList.toggle('current', i === quizIndex));
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (quizAnswered[quizIndex]) return;
+      quizAnswered[quizIndex] = true;
+
+      const q = quizQuestions[quizIndex];
+      const buttons = document.querySelectorAll('#quizOptionsWrap .quiz-btn');
+
+      if (chosenIdx === q.answer) {
+        buttons[chosenIdx].classList.add('correct');
+        quizScore++;
+        document.getElementById('quizScoreNumber').textContent = quizScore;
+        document.getElementById(`qDot${quizIndex}`).classList.add('done');
+        showToast('🎉 Chính xác! Tuyệt vời!');
+      } else {
+        buttons[chosenIdx].classList.add('wrong');
+        buttons[q.answer].classList.add('correct');
+        const dot = document.getElementById(`qDot${quizIndex}`);
+        dot.style.background = '#f43f5e';
+        dot.style.color = '#ffffff';
+        showToast('Chưa chính xác, xem giải thích bên dưới nhé!');
+      }
+
+      buttons.forEach(b => { b.style.pointerEvents = 'none'; b.disabled = true; });
+
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      document.getElementById('quizFeedbackText').textContent = q.explain;
+      feedbackBox.style.display = 'flex';
+      feedbackBox.style.background = (chosenIdx === q.answer) ? '#ecfdf5' : '#fff1f2';
+      feedbackBox.style.color = (chosenIdx === q.answer) ? '#065f46' : '#9f1239';
+      feedbackBox.style.border = (chosenIdx === q.answer) ? '1px solid #a7f3d0' : '1px solid #fecdd3';
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (quizIndex === quizQuestions.length - 1) ? '🎉 Xem kết quả chung cuộc' : 'Câu tiếp theo ➔';
+      document.getElementById('quizStatusHint').textContent = 'Bấm nút bên phải để tiếp tục.';
+    }
+
+    const quizNextBtnEl = document.getElementById('quizNextBtn');
+    quizNextBtnEl.onclick = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (quizIndex < quizQuestions.length - 1) {
+        quizIndex++;
+        renderQuizStep();
+      } else {
+        showToast(`🎉 Hoàn thành xuất sắc với ${quizScore}/${quizQuestions.length} điểm!`);
+        const optionsWrap = document.getElementById('quizOptionsWrap');
+        optionsWrap.innerHTML = `
+          <div style="text-align:center;padding:24px;background:#ecfdf5;border-radius:16px;border:2px solid #6ee7b7">
+            <div style="font-size:2.8rem;margin-bottom:6px">🏆</div>
+            <h3 style="color:#065f46;margin:0 0 8px">Hoàn Thành Thử Thách Buổi 01!</h3>
+            <p style="color:#047857;font-size:1.08rem;margin:0 0 16px">
+              Kết quả: <b>${quizScore} / ${quizQuestions.length}</b> (${Math.round((quizScore / quizQuestions.length) * 100)}%)
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px">
+              <button type="button" class="btn-hud" id="btnRestartQuiz" style="background:#059669;border:none;padding:10px 20px">↺ Làm lại</button>
+              <button type="button" class="btn-hud" onclick="impress().goto('step-summary')" style="background:#0f172a;border:none;padding:10px 20px">Sang Tổng Kết ➔</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('quizFeedbackBox').style.display = 'none';
+        quizNextBtnEl.style.display = 'none';
+        document.getElementById('quizStatusHint').textContent = 'Đã hoàn thành 10/10 câu hỏi!';
+        document.getElementById('btnRestartQuiz').onclick = (re) => {
+          if (re) { re.preventDefault(); re.stopPropagation(); }
+          quizIndex = 0; quizScore = 0;
+          quizAnswered = Array(quizQuestions.length).fill(false);
+          document.getElementById('quizScoreNumber').textContent = '0';
+          quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}">${i + 1}</div>`).join('');
+          renderQuizStep();
+        };
+      }
+    };
+    renderQuizStep();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="100%" height="100%">
+  <!-- Left: Before -->
+  <rect x="18" y="16" width="398" height="298" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+  <rect x="38" y="34" width="136" height="26" rx="13" fill="#e11d48"/>
+  <text x="106" y="51" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#fff">BEFORE (BẢNG THÔ)</text>
+
+  <rect x="38" y="74" width="358" height="170" rx="8" fill="#fff" stroke="#cbd5e1"/>
+  <!-- Row 1 unmerged -->
+  <line x1="38" y1="112" x2="396" y2="112" stroke="#e2e8f0"/>
+  <line x1="158" y1="74" x2="158" y2="244" stroke="#e2e8f0"/>
+  <line x1="278" y1="74" x2="278" y2="244" stroke="#e2e8f0"/>
+  <text x="46" y="98" font-family="Inter, sans-serif" font-size="12" fill="#334155">KẾ HOẠCH CHI TI...</text>
+  <!-- Row 2 clipped text -->
+  <line x1="38" y1="152" x2="396" y2="152" stroke="#e2e8f0"/>
+  <text x="46" y="137" font-family="Inter, sans-serif" font-size="12" fill="#334155">Mua sách tham kh...</text>
+  <text x="268" y="137" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#334155">45000</text>
+  <text x="286" y="137" font-family="Inter, sans-serif" font-size="12" fill="#334155">Sách Toán nâng c...</text>
+
+  <text x="38" y="274" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#be123c">✗ Tiêu đề lệch sang 1 bên, chữ dài bị cắt cụt</text>
+  <text x="38" y="295" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#be123c">✗ Số 45000 khó đọc, không có viền phân tách</text>
+
+  <!-- Arrow -->
+  <circle cx="440" cy="165" r="22" fill="#0f172a"/>
+  <text x="440" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="900" fill="#fff">➔</text>
+
+  <!-- Right: After -->
+  <rect x="464" y="16" width="398" height="298" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <rect x="484" y="34" width="146" height="26" rx="13" fill="#059669"/>
+  <text x="557" y="51" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#fff">AFTER (CHUẨN ĐẸP)</text>
+
+  <rect x="484" y="74" width="358" height="170" rx="8" fill="#fff" stroke="#0f9d58" stroke-width="1.5"/>
+  <!-- Merged Banner -->
+  <rect x="484" y="74" width="358" height="38" rx="6" fill="#0f9d58"/>
+  <text x="663" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">KẾ HOẠCH CHI TIÊU TUẦN (MERGE)</text>
+  <!-- Header row -->
+  <rect x="484" y="112" width="358" height="32" fill="#d1fae5"/>
+  <line x1="610" y1="112" x2="610" y2="244" stroke="#a7f3d0"/>
+  <line x1="716" y1="112" x2="716" y2="244" stroke="#a7f3d0"/>
+  <text x="494" y="133" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#065f46">Khoản chi</text>
+  <text x="706" y="133" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#065f46">Số tiền</text>
+  <text x="726" y="133" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#065f46">Ghi chú (Wrap)</text>
+  <!-- Wrapped row -->
+  <text x="494" y="168" font-family="Inter, sans-serif" font-size="12" fill="#1e293b">Mua sách</text>
+  <text x="494" y="185" font-family="Inter, sans-serif" font-size="12" fill="#1e293b">tham khảo</text>
+  <text x="706" y="176" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#047857">45.000 ₫</text>
+  <text x="726" y="168" font-family="Inter, sans-serif" font-size="12" fill="#475569">Sách Toán</text>
+  <text x="726" y="185" font-family="Inter, sans-serif" font-size="12" fill="#475569">nâng cao lớp 7</text>
+
+  <text x="484" y="274" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#047857">✓ Merge Cells gộp tiêu đề giữa bảng cân đối</text>
+  <text x="484" y="295" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#047857">✓ Wrap Text tự xuống dòng + Định dạng 45.000 ₫</text>
+</svg>

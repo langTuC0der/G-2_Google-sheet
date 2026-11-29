@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ Bài Tập Thực Hành Buổi 01 (6 Chủ Đề) · Google Sheets THCS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+    kbd {
+      display: inline-block; padding: 2px 7px; border-radius: 5px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      font-family: monospace; font-size: 0.85em; font-weight: 700;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46;
+    }
+    .progress-track { width: 110px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line);
+      background: white; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+    .btn.primary:hover { background: var(--emerald-dark); color: white; }
+
+    .container { max-width: 1020px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 85%); color: white;
+      padding: 32px 36px; border-radius: 24px; margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(6, 78, 59, .2);
+    }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .hero p { margin: 0 0 18px; color: #cbd5e1; max-width: 760px; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-chip {
+      padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); color: #e2e8f0; font-size: 0.78rem; font-weight: 700;
+    }
+    .quick-chip:hover { background: rgba(16,185,129,.3); color: white; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .section h2 { margin: 0; font-size: 1.25rem; color: var(--navy); }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; background: #d1fae5; color: #065f46; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    .task-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .task-item {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 15px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer; transition: 0.15s ease;
+    }
+    .task-item:hover { border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 3px; cursor: pointer; flex-shrink: 0; }
+    .task-item.done { background: var(--emerald-soft); border-color: #6ee7b7; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 800; color: var(--navy); }
+    .num { text-align: right; font-weight: 700; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
+    .tip-box {
+      margin-top: 12px; padding: 11px 15px; border-radius: 10px;
+      background: #fefce8; border: 1px solid #fde047; font-size: 0.86rem; color: #854d0e; font-weight: 600;
+    }
+
+    /* Interactive Mini-drills */
+    .drill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+    .drill-card {
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #f8fafc;
+    }
+    .drill-card p { margin: 0 0 10px; font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    .drill-row { display: flex; gap: 8px; align-items: center; }
+    .drill-input {
+      flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      font-family: monospace; font-weight: 700; font-size: 0.9rem; text-transform: uppercase;
+    }
+    .drill-status { margin-top: 8px; font-size: 0.82rem; font-weight: 700; min-height: 20px; }
+    .bug-row { cursor: pointer; transition: background 0.15s ease; }
+    .bug-row:hover { background: #fff1f2; }
+    .fix-cell { font-weight: 700; color: var(--emerald-dark); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>📝 Bộ Bài Tập Thực Hành Buổi 01 (6 Chủ Đề)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 12 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="buoi-01-bai-tap-2.html">🎯 Bài tập 2</a>
+      <a class="btn" href="buoi-01-lam-quen-google-sheets.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">GIAI ĐOẠN 3 · BUỔI 01 · BỘ BÀI TẬP MỞ RỘNG</span>
+      <h1>Thực Hành Toàn Diện: 6 Chủ Đề Quen Thuộc</h1>
+      <p>
+        Em hãy mở 1 tệp Google Sheets duy nhất (<code>sheets.new</code>), đặt tên <code>B01_Bo_Bai_Tap_TenEm</code> và tạo lần lượt <b>5 Sheet Tabs</b> bên dưới để luyện gõ phím <kbd>Tab</kbd>, <kbd>Enter</kbd>, đặt tên Sheet, tô màu Tab và nhập chuẩn Chữ (căn trái) – Số (căn phải).
+      </p>
+      <div class="quick-nav">
+        <a class="quick-chip" href="#cd1">1. Thời khóa biểu</a>
+        <a class="quick-chip" href="#cd2">2. Danh sách Tổ</a>
+        <a class="quick-chip" href="#cd3">3. Tủ sách cá nhân</a>
+        <a class="quick-chip" href="#cd4">4. Menu Căn tin</a>
+        <a class="quick-chip" href="#cd5">5. Bảng điểm học kỳ</a>
+        <a class="quick-chip" href="#cd6">6. Luyện Tọa độ &amp; Bắt lỗi</a>
+      </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 1 -->
+    <section class="section" id="cd1">
+      <div class="section-head">
+        <h2>📚 Chủ đề 1: Thời Khóa Biểu Số Hóa</h2>
+        <span class="badge">Sheet 1: Thoi_Khoa_Bieu · Tab Xanh lá</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Mở <code>sheets.new</code>, đổi tên file thành <code>B01_Bo_Bai_Tap_TenEm</code>. Đổi tên Sheet 1 thành <code>Thoi_Khoa_Bieu</code> và tô màu Tab <b>Xanh lá</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập bảng 4 cột như mẫu bên dưới. Dùng phím <kbd>Tab</kbd> để nhảy sang phải và <kbd>Enter</kbd> để xuống dòng.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Thứ (A)</th><th>Môn học (B)</th><th style="text-align:right">Số tiết (C)</th><th>Ghi chú (D)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Thứ Hai</td><td>Ngữ văn</td><td class="num">2</td><td>Soạn bài mới</td></tr>
+          <tr><td>Thứ Ba</td><td>Toán học</td><td class="num">2</td><td>Mang thước kẻ</td></tr>
+          <tr><td>Thứ Tư</td><td>Tin học</td><td class="num">1</td><td>Thực hành Google Sheets</td></tr>
+          <tr><td>Thứ Năm</td><td>Tiếng Anh</td><td class="num">3</td><td>Kiểm tra từ vựng</td></tr>
+          <tr><td>Thứ Sáu</td><td>Khoa học tự nhiên</td><td class="num">2</td><td>Chuẩn bị thí nghiệm</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 2 -->
+    <section class="section" id="cd2">
+      <div class="section-head">
+        <h2>👥 Chủ đề 2: Danh Sách Tổ Học Tập Lớp 7</h2>
+        <span class="badge badge-blue">Sheet 2: Danh_Sach_To · Tab Xanh dương</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Bấm dấu <code>+</code> tạo thêm Sheet 2, đặt tên <code>Danh_Sach_To</code>, tô màu Tab <b>Xanh dương</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập thông tin 5 bạn trong tổ (hoặc theo bảng mẫu). Chú ý <b>STT, Năm sinh, Chiều cao, Cân nặng</b> đều là số thuần tự căn phải!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="text-align:right">STT (A)</th><th>Họ và tên (B)</th><th style="text-align:right">Năm sinh (C)</th><th style="text-align:right">Chiều cao cm (D)</th><th style="text-align:right">Cân nặng kg (E)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Nguyễn Minh Anh</td><td class="num">2013</td><td class="num">154</td><td class="num">43</td></tr>
+          <tr><td class="num">2</td><td>Trần Gia Bảo</td><td class="num">2013</td><td class="num">160</td><td class="num">49</td></tr>
+          <tr><td class="num">3</td><td>Lê Thảo Chi</td><td class="num">2013</td><td class="num">151</td><td class="num">41</td></tr>
+          <tr><td class="num">4</td><td>Phạm Đức Duy</td><td class="num">2013</td><td class="num">158</td><td class="num">47</td></tr>
+          <tr><td class="num">5</td><td>Hoàng Khánh Linh</td><td class="num">2013</td><td class="num">153</td><td class="num">44</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">💡 Mẹo kiểm tra: Đừng gõ <code>154cm</code> hay <code>43kg</code> vào ô! Hãy để đơn vị <code>(cm)</code>, <code>(kg)</code> ở dòng tiêu đề để các ô bên dưới luôn là số thuần.</div>
+    </section>
+
+    <!-- CHỦ ĐỀ 3 -->
+    <section class="section" id="cd3">
+      <div class="section-head">
+        <h2>📖 Chủ đề 3: Tủ Sách &amp; Truyện Yêu Thích</h2>
+        <span class="badge badge-amber">Sheet 3: Tu_Sach_Ca_Nhan · Tab Vàng</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Bấm dấu <code>+</code> tạo Sheet 3, đặt tên <code>Tu_Sach_Ca_Nhan</code>, tô màu Tab <b>Vàng</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập ít nhất 6 cuốn sách/truyện gồm 5 cột: <code>Tên sách</code>, <code>Thể loại</code>, <code>Số trang</code>, <code>Giá bìa</code>, <code>Trạng thái</code>.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Tên sách (A)</th><th>Thể loại (B)</th><th style="text-align:right">Số trang (C)</th><th style="text-align:right">Giá bìa VNĐ (D)</th><th>Trạng thái (E)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dế Mèn Phiêu Lưu Ký</td><td>Văn học</td><td class="num">144</td><td class="num">45000</td><td>Đã đọc xong</td></tr>
+          <tr><td>Doraemon Tập 1</td><td>Truyện tranh</td><td class="num">192</td><td class="num">22000</td><td>Đã đọc xong</td></tr>
+          <tr><td>Kính Vạn Hoa Tập 5</td><td>Thiếu nhi</td><td class="num">210</td><td class="num">38000</td><td>Đang đọc</td></tr>
+          <tr><td>Tôi Thấy Hoa Vàng Trên Cỏ Xanh</td><td>Văn học</td><td class="num">378</td><td class="num">85000</td><td>Chưa đọc</td></tr>
+          <tr><td>Thám Tử Lừng Danh Conan 10</td><td>Trinh thám</td><td class="num">184</td><td class="num">25000</td><td>Đã đọc xong</td></tr>
+          <tr><td>Bí Quyết Học Tốt Tin Học 7</td><td>Kỹ năng</td><td class="num">160</td><td class="num">52000</td><td>Đang đọc</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 4 -->
+    <section class="section" id="cd4">
+      <div class="section-head">
+        <h2>🍔 Chủ đề 4: Thực Đơn Quán Ăn Vặt / Căn Tin Trường</h2>
+        <span class="badge badge-purple">Sheet 4: Menu_Can_Tin · Tab Tím</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo thêm Sheet 4 tên <code>Menu_Can_Tin</code>, tô màu Tab <b>Tím</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập 6 món ăn/đồ uống quen thuộc với 4 cột: <code>Tên món</code>, <code>Nhóm</code>, <code>Đơn giá</code>, <code>Số phần còn</code>. Nhớ nhập số thuần không gõ chữ <code>đ</code> hay <code>k</code>!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Tên món (A)</th><th>Nhóm (B)</th><th style="text-align:right">Đơn giá (C)</th><th style="text-align:right">Số phần còn (D)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bánh mì trứng ốp la</td><td>Đồ ăn sáng</td><td class="num">15000</td><td class="num">20</td></tr>
+          <tr><td>Xôi xéo hành phi</td><td>Đồ ăn sáng</td><td class="num">12000</td><td class="num">15</td></tr>
+          <tr><td>Sữa tươi hộp 180ml</td><td>Đồ uống</td><td class="num">8000</td><td class="num">45</td></tr>
+          <tr><td>Trà đào cam sả</td><td>Đồ uống</td><td class="num">18000</td><td class="num">12</td></tr>
+          <tr><td>Bánh bao nhân thịt</td><td>Đồ ăn nhẹ</td><td class="num">14000</td><td class="num">18</td></tr>
+          <tr><td>Nước suối đóng chai</td><td>Đồ uống</td><td class="num">5000</td><td class="num">60</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 5 -->
+    <section class="section" id="cd5">
+      <div class="section-head">
+        <h2>🎓 Chủ đề 5: Bảng Điểm Cá Nhân Học Kỳ</h2>
+        <span class="badge badge-rose">Sheet 5: Bang_Diem_Cua_Em · Tab Đỏ hồng</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 5 tên <code>Bang_Diem_Cua_Em</code>, tô màu Tab <b>Đỏ hồng</b>. Bấm phím <kbd>Ctrl</kbd>+<kbd>Home</kbd> để kiểm tra nhảy nhanh về ô <code>A1</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập 6 môn học kèm các cột điểm. Sau khi nhập xong, thử dùng phím <kbd>F2</kbd> (hoặc nháy đúp) vào 1 ô tên môn để sửa thêm chữ <code>(Lớp 7)</code> mà không làm mất chữ cũ!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Môn học (A)</th><th style="text-align:right">Điểm Miệng (B)</th><th style="text-align:right">Điểm 15 phút (C)</th><th style="text-align:right">Điểm Giữa kỳ (D)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Toán học</td><td class="num">9</td><td class="num">8.5</td><td class="num">9</td></tr>
+          <tr><td>Ngữ văn</td><td class="num">8</td><td class="num">8</td><td class="num">8.5</td></tr>
+          <tr><td>Tiếng Anh</td><td class="num">9.5</td><td class="num">9</td><td class="num">9</td></tr>
+          <tr><td>Tin học</td><td class="num">10</td><td class="num">9.5</td><td class="num">10</td></tr>
+          <tr><td>Khoa học tự nhiên</td><td class="num">8.5</td><td class="num">8</td><td class="num">8.5</td></tr>
+          <tr><td>Lịch sử &amp; Địa lí</td><td class="num">8</td><td class="num">8.5</td><td class="num">8</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 6: TƯƠNG TÁC ĐỌC TỌA ĐỘ & BẮT LỖI -->
+    <section class="section" id="cd6">
+      <div class="section-head">
+        <h2>🧩 Chủ đề 6: Luyện Phản Xạ Tọa Độ &amp; Bắt Lỗi Nhập Liệu (Làm Ngay Trên Web)</h2>
+        <span class="badge">Thực hành tương tác</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Phần 6A · Điền đúng tọa độ Ô / Vùng:</b> Dựa vào bảng <b>Menu Căn Tin (Chủ đề 4)</b> ở trên (giả sử dòng tiêu đề là hàng <b>1</b>, 6 món ăn từ hàng <b>2</b> đến hàng <b>7</b>), hãy gõ địa chỉ chuẩn (ví dụ: <code>C3</code> hoặc <code>C2:C7</code>) và bấm Kiểm tra!</div></label>
+      </div>
+
+      <div class="drill-grid" id="coordDrills">
+        <div class="drill-card" data-ans="C2">
+          <p>1. Ô chứa giá tiền của "Bánh mì trứng ốp la" (15000):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: B4">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="A5">
+          <p>2. Ô chứa tên món "Trà đào cam sả":</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: A2">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="D7">
+          <p>3. Ô chứa số phần còn của "Nước suối đóng chai" (60):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: D4">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="C2:C7">
+          <p>4. Vùng chứa toàn bộ cột "Đơn giá" của 6 món ăn:</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: B2:B7">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="A2:D7">
+          <p>5. Vùng chứa toàn bộ 6 món ăn (không tính hàng tiêu đề 1):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: A1:D5">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="A1:D1">
+          <p>6. Vùng chứa toàn bộ hàng Tiêu đề (hàng 1):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: A1:C1">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+      </div>
+
+      <div class="task-list" style="margin-top:22px">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Phần 6B · Bắt lỗi nhập liệu:</b> Nhấp vào từng dòng dữ liệu bị lỗi bên dưới để mở khóa cách sửa chuẩn cho Google Sheets hiểu là SỐ!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Dữ liệu bị lỗi (Bấm vào để xem cách sửa)</th><th>Tình trạng</th><th>Cách nhập chuẩn (Căn phải)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="bug-row" data-fix="15000"><td><code>15.000đ</code></td><td>❌ Dính chữ "đ" (Căn trái)</td><td class="fix-cell">❓ Bấm để xem đáp án</td></tr>
+          <tr class="bug-row" data-fix="45"><td><code>45 phút</code></td><td>❌ Trộn chữ "phút" (Căn trái)</td><td class="fix-cell">❓ Bấm để xem đáp án</td></tr>
+          <tr class="bug-row" data-fix="200"><td><code>200 trang</code></td><td>❌ Trộn chữ "trang" (Căn trái)</td><td class="fix-cell">❓ Bấm để xem đáp án</td></tr>
+          <tr class="bug-row" data-fix="25000"><td><code>25k</code></td><td>❌ Viết tắt chữ "k" (Căn trái)</td><td class="fix-cell">❓ Bấm để xem đáp án</td></tr>
+          <tr class="bug-row" data-fix="8.5"><td><code>8,5 điểm</code></td><td>❌ Dính chữ "điểm" (Căn trái)</td><td class="fix-cell">❓ Bấm để xem đáp án</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // 1. Checklist Progress Tracker
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+
+    // 2. Coordinate Drill Checker
+    document.querySelectorAll('#coordDrills .drill-card').forEach(card => {
+      const expected = card.dataset.ans.toUpperCase();
+      const input = card.querySelector('.drill-input');
+      const btn = card.querySelector('.check-btn');
+      const status = card.querySelector('.drill-status');
+
+      function check() {
+        const val = input.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (!val) {
+          status.textContent = '⚠️ Em hãy nhập tọa độ trước nhé!';
+          status.style.color = '#d97706';
+          return;
+        }
+        if (val === expected) {
+          status.textContent = `✅ Chính xác! Đáp án là ${expected}`;
+          status.style.color = '#059669';
+          card.style.borderColor = '#10b981';
+          card.style.background = '#ecfdf5';
+        } else {
+          status.textContent = `❌ Chưa đúng (gợi ý: Cột chữ trước, Hàng số sau; Vùng dùng dấu :)`;
+          status.style.color = '#e11d48';
+        }
+      }
+
+      btn.onclick = check;
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    });
+
+    // 3. Bug Fix Reveal
+    document.querySelectorAll('.bug-row').forEach(row => {
+      row.onclick = () => {
+        const fixVal = row.dataset.fix;
+        const cell = row.querySelector('.fix-cell');
+        cell.innerHTML = `✅ Nhập số thuần: <code>${fixVal}</code>`;
+        row.style.background = '#ecfdf5';
+      };
+    });
+  </script>
+</body>
+</html>

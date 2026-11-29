@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%">
+  <!-- Left Card: Google Docs Table -->
+  <rect x="20" y="20" width="395" height="300" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="40" y="40" width="150" height="28" rx="14" fill="#2563eb"/>
+  <text x="115" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#ffffff">GOOGLE DOCS TABLE</text>
+  <text x="40" y="96" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#1e3a8a">Dàn Trang &amp; Trình Bày Tĩnh</text>
+
+  <rect x="40" y="118" width="355" height="122" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <line x1="40" y1="158" x2="395" y2="158" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="40" y1="198" x2="395" y2="198" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="230" y1="118" x2="230" y2="240" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="56" y="143" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Món đồ</text>
+  <text x="246" y="143" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Giá tiền</text>
+  <text x="56" y="183" font-family="Inter, sans-serif" font-size="13" fill="#475569">Bút bi xanh</text>
+  <text x="246" y="183" font-family="Inter, sans-serif" font-size="13" fill="#475569">5.000đ</text>
+  <text x="56" y="223" font-family="Inter, sans-serif" font-size="13" fill="#475569">Vở 200 trang</text>
+  <text x="246" y="223" font-family="Inter, sans-serif" font-size="13" fill="#475569">12.000đ</text>
+
+  <text x="40" y="272" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">✗ Phải tự bấm máy tính cộng bằng tay</text>
+  <text x="40" y="295" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">✗ Giới hạn trong khổ giấy A4 chật hẹp</text>
+
+  <!-- VS Badge -->
+  <circle cx="440" cy="170" r="24" fill="#0f172a"/>
+  <text x="440" y="176" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#ffffff">VS</text>
+
+  <!-- Right Card: Google Sheets -->
+  <rect x="465" y="20" width="395" height="300" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <rect x="485" y="40" width="160" height="28" rx="14" fill="#059669"/>
+  <text x="565" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#ffffff">GOOGLE SHEETS GRID</text>
+  <text x="485" y="96" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#065f46">Tính Toán &amp; Dữ Liệu Động</text>
+
+  <rect x="485" y="118" width="355" height="122" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="485" y="118" width="355" height="34" rx="8" fill="#d1fae5"/>
+  <text x="502" y="140" font-family="monospace" font-size="13" font-weight="800" fill="#047857">fx  =SUM(B2:B3)</text>
+  <line x1="485" y1="152" x2="840" y2="152" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="502" y="182" font-family="Inter, sans-serif" font-size="13" fill="#334155">Bút bi + Vở (Tự động cộng)</text>
+  <rect x="498" y="198" width="160" height="30" rx="6" fill="#0f9d58"/>
+  <text x="578" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Tổng: 17.000đ</text>
+
+  <text x="485" y="272" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#047857">✓ Sửa giá ➔ Tổng tiền tự cập nhật 0.1 giây</text>
+  <text x="485" y="295" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#047857">✓ Hỗ trợ tới 10 triệu ô &amp; vẽ biểu đồ</text>
+</svg>

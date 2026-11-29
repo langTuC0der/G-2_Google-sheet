@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%">
+  <rect x="16" y="16" width="848" height="308" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="54" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#0f172a">4 Kiểu Dữ Liệu &amp; Định Dạng Chuẩn Trong Google Sheets</text>
+
+  <!-- Card 1: Text -->
+  <rect x="40" y="76" width="185" height="220" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="56" y="92" width="90" height="24" rx="12" fill="#2563eb"/>
+  <text x="101" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">1. TEXT (CHỮ)</text>
+  <rect x="56" y="130" width="153" height="44" rx="8" fill="#fff" stroke="#bfdbfe"/>
+  <text x="66" y="157" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Bánh mì</text>
+  <text x="56" y="198" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">• Tự căn TRÁI</text>
+  <text x="56" y="220" font-family="Inter, sans-serif" font-size="12" fill="#475569">Tên món, danh mục,</text>
+  <text x="56" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">ghi chú văn bản.</text>
+
+  <!-- Card 2: Number & Currency -->
+  <rect x="245" y="76" width="185" height="220" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="261" y="92" width="126" height="24" rx="12" fill="#059669"/>
+  <text x="324" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">2. CURRENCY (TIỀN)</text>
+  <rect x="261" y="130" width="153" height="44" rx="8" fill="#fff" stroke="#a7f3d0"/>
+  <text x="404" y="157" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#047857">15.000 ₫</text>
+  <text x="261" y="198" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">• Tự căn PHẢI</text>
+  <text x="261" y="220" font-family="Inter, sans-serif" font-size="12" fill="#475569">Gõ số thuần 15000,</text>
+  <text x="261" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">bật Format Tiền tệ.</text>
+
+  <!-- Card 3: Percent -->
+  <rect x="450" y="76" width="185" height="220" rx="14" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+  <rect x="466" y="92" width="118" height="24" rx="12" fill="#d97706"/>
+  <text x="525" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">3. PERCENT (%)</text>
+  <rect x="466" y="130" width="153" height="44" rx="8" fill="#fff" stroke="#fde68a"/>
+  <text x="609" y="157" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#b45309">25,0%</text>
+  <text x="466" y="198" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">• Gõ 0.25 ➔ 25%</text>
+  <text x="466" y="220" font-family="Inter, sans-serif" font-size="12" fill="#475569">Hoặc gõ thẳng 25%</text>
+  <text x="466" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">(tính tỷ lệ chi tiêu).</text>
+
+  <!-- Card 4: Date -->
+  <rect x="655" y="76" width="185" height="220" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="671" y="92" width="108" height="24" rx="12" fill="#7c3aed"/>
+  <text x="725" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">4. DATE (NGÀY)</text>
+  <rect x="671" y="130" width="153" height="44" rx="8" fill="#fff" stroke="#ddd6fe"/>
+  <text x="814" y="157" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#5b21b6">29/11/2026</text>
+  <text x="671" y="198" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#5b21b6">• Tự căn PHẢI</text>
+  <text x="671" y="220" font-family="Inter, sans-serif" font-size="12" fill="#475569">Bản chất là số ngày,</text>
+  <text x="671" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">nháy đúp mở Lịch.</text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background Window -->
+  <rect x="20" y="16" width="840" height="428" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- Top App Bar -->
+  <rect x="20" y="16" width="840" height="52" rx="16" fill="#f8fafc"/>
+  <rect x="20" y="52" width="840" height="16" fill="#f8fafc"/>
+  <line x1="20" y1="68" x2="860" y2="68" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Sheets Icon -->
+  <rect x="40" y="28" width="28" height="28" rx="6" fill="#0f9d58"/>
+  <rect x="46" y="36" width="16" height="12" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <line x1="46" y1="42" x2="62" y2="42" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="54" y1="36" x2="54" y2="48" stroke="#ffffff" stroke-width="1.5"/>
+
+  <text x="80" y="47" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#0f172a">So_Tay_Hoc_Tap_Lop_7</text>
+  <rect x="275" y="31" width="76" height="22" rx="11" fill="#d1fae5"/>
+  <text x="313" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#047857">Đã lưu</text>
+
+  <!-- Formula Bar & Name Box Row -->
+  <rect x="20" y="68" width="840" height="40" fill="#ffffff"/>
+  <line x1="20" y1="108" x2="860" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Name Box -->
+  <rect x="34" y="75" width="94" height="26" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="81" y="93" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#047857">B3</text>
+
+  <!-- Divider -->
+  <line x1="142" y1="76" x2="142" y2="100" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- fx icon -->
+  <text x="158" y="94" font-family="Georgia, serif" font-style="italic" font-size="16" font-weight="700" fill="#64748b">fx</text>
+  <rect x="188" y="75" width="654" height="26" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="202" y="93" font-family="monospace" font-size="13.5" font-weight="600" fill="#0f172a">Toán học</text>
+
+  <!-- Grid Header: Columns -->
+  <rect x="20" y="108" width="52" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="72" y="108" width="197" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="170" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#475569">A</text>
+
+  <!-- Highlighted Col B -->
+  <rect x="269" y="108" width="197" height="30" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="367" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#047857">B</text>
+
+  <rect x="466" y="108" width="197" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="564" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#475569">C</text>
+
+  <rect x="663" y="108" width="197" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="761" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#475569">D</text>
+
+  <!-- Row 1 -->
+  <rect x="20" y="138" width="52" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#475569">1</text>
+  <rect x="72" y="138" width="197" height="44" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="165" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#1e293b">Thứ</text>
+  <rect x="269" y="138" width="197" height="44" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="283" y="165" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#1e293b">Môn học</text>
+  <rect x="466" y="138" width="197" height="44" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="165" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#1e293b">Số tiết</text>
+  <rect x="663" y="138" width="197" height="44" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="677" y="165" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#1e293b">Ghi chú</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="182" width="52" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="209" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#475569">2</text>
+  <rect x="72" y="182" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="209" font-family="Inter, sans-serif" font-size="13.5" fill="#334155">Thứ Hai</text>
+  <rect x="269" y="182" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="283" y="209" font-family="Inter, sans-serif" font-size="13.5" fill="#334155">Ngữ văn</text>
+  <rect x="466" y="182" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="649" y="209" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">2</text>
+  <rect x="663" y="182" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="677" y="209" font-family="Inter, sans-serif" font-size="13.5" fill="#64748b">Soạn bài mới</text>
+
+  <!-- Row 3 (Active Row) -->
+  <rect x="20" y="226" width="52" height="44" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="46" y="253" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#047857">3</text>
+  <rect x="72" y="226" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="253" font-family="Inter, sans-serif" font-size="13.5" fill="#334155">Thứ Ba</text>
+  <!-- Active Cell B3 -->
+  <rect x="269" y="226" width="197" height="44" fill="#ecfdf5" stroke="#0f9d58" stroke-width="3"/>
+  <text x="283" y="253" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#047857">Toán học</text>
+  <!-- Fill handle dot -->
+  <rect x="461" y="265" width="9" height="9" fill="#0f9d58" stroke="#ffffff" stroke-width="1.5"/>
+
+  <rect x="466" y="226" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="649" y="253" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">2</text>
+  <rect x="663" y="226" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="677" y="253" font-family="Inter, sans-serif" font-size="13.5" fill="#64748b">Mang thước kẻ</text>
+
+  <!-- Row 4 -->
+  <rect x="20" y="270" width="52" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#475569">4</text>
+  <rect x="72" y="270" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="297" font-family="Inter, sans-serif" font-size="13.5" fill="#334155">Thứ Tư</text>
+  <rect x="269" y="270" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="283" y="297" font-family="Inter, sans-serif" font-size="13.5" fill="#334155">Tin học</text>
+  <rect x="466" y="270" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="649" y="297" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">1</text>
+  <rect x="663" y="270" width="197" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="677" y="297" font-family="Inter, sans-serif" font-size="13.5" fill="#64748b">Thực hành Sheets</text>
+
+  <!-- Bottom Sheet Tab Bar -->
+  <rect x="20" y="388" width="840" height="56" rx="16" fill="#f1f5f9"/>
+  <rect x="20" y="388" width="840" height="16" fill="#f1f5f9"/>
+  <line x1="20" y1="388" x2="860" y2="388" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="48" y="422" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#475569">+</text>
+  <rect x="82" y="398" width="128" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="82" y="430" width="128" height="4" rx="2" fill="#0f9d58"/>
+  <text x="146" y="421" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#047857">Thời khóa biểu</text>
+
+  <rect x="220" y="398" width="110" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="275" y="421" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#475569">Điểm số</text>
+
+  <!-- Callout Badges -->
+  <!-- 1. Name Box -->
+  <rect x="34" y="328" width="180" height="36" rx="8" fill="#0f172a"/>
+  <text x="124" y="351" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1. Name Box (Hộp tên: B3)</text>
+
+  <!-- 2. Formula Bar -->
+  <rect x="226" y="328" width="216" height="36" rx="8" fill="#1d4ed8"/>
+  <text x="334" y="351" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2. Formula Bar (Thanh công thức)</text>
+
+  <!-- 3. Active Cell -->
+  <rect x="454" y="328" width="194" height="36" rx="8" fill="#047857"/>
+  <text x="551" y="351" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3. Active Cell (Ô hiện hành B3)</text>
+
+  <!-- 4. Sheet Tabs -->
+  <rect x="660" y="328" width="186" height="36" rx="8" fill="#7c3aed"/>
+  <text x="753" y="351" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4. Sheet Tabs (Thẻ trang tính)</text>
+</svg>
