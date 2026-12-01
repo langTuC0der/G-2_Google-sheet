@@ -6,8 +6,8 @@ Hệ thống học liệu & slide tương tác 3D Impress.js cho khóa học **K
 
 | Buổi | Chủ đề | Học liệu tương tác | Trạng thái |
 | :---: | :--- | :--- | :---: |
-| **Buổi 01** | Làm quen Google Sheets & Giải phẫu Bảng tính | [Bài giảng 3D](buoi-01-lam-quen-google-sheets.html) · [Phiếu bài tập](buoi-01-bai-tap.html) | ✅ Sẵn sàng |
-| **Buổi 02** | Nhập liệu thông minh & Định dạng Bảng tính | [Bài giảng 3D](buoi-02-nhap-lieu-va-dinh-dang.html) · [Phiếu bài tập](buoi-02-bai-tap.html) | ✅ Sẵn sàng |
+| **Buổi 01** | Làm quen Google Sheets & Giải phẫu Bảng tính | [Bài giảng 3D](buoi-01-lam-quen-google-sheets.html) · [Bài tập 1](buoi-01-bai-tap.html) · [Bài tập 2](buoi-01-bai-tap-2.html) | ✅ Sẵn sàng |
+| **Buổi 02** | Nhập liệu thông minh & Định dạng Bảng tính | [Bài giảng 3D](buoi-02-nhap-lieu-va-dinh-dang.html) · [Bài tập 1](buoi-02-bai-tap.html) · [Bài tập 2](buoi-02-bai-tap-2.html) · [Bài tập 3](buoi-02-bai-tap-3.html) | ✅ Sẵn sàng |
 | **Buổi 03 – 12** | Công thức, Hàm, Logic `IF`, `SUMIF`, Biểu đồ, `VLOOKUP`, Dashboard | Xem lộ trình trong [PM_Google_Sheets_THCS.md](PM_Google_Sheets_THCS.md) | 🔜 Sắp ra mắt |
 | **Cổng Trung Tâm** | Bảng điều khiển khóa học GĐ3 | [Cổng trung tâm GĐ3](index.html) | ✅ Sẵn sàng |
 

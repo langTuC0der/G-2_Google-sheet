@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 3 · Bảng Hồ Sơ Dọc &amp; Lịch Luyện Tập (Buổi 02)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%23f59e0b'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #fffcf7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46;
+    }
+    .progress-track { width: 100px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line);
+      background: white; cursor: pointer;
+    }
+    .btn.primary { background: #d97706; color: white; border-color: #d97706; }
+
+    .container { max-width: 1040px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #be123c 0%, #d97706 100%); color: white;
+      padding: 30px 36px; border-radius: 24px; margin-bottom: 24px;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(1.55rem, 3vw, 2.1rem); }
+    .hero p { margin: 0; color: #fff7ed; max-width: 780px; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .section h2 { margin-top: 0; font-size: 1.25rem; color: var(--navy); }
+    .task-list { display: grid; gap: 9px; }
+    .task-item {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 15px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item input { width: 18px; height: 18px; accent-color: var(--emerald); margin-top: 3px; cursor: pointer; flex-shrink: 0; }
+    .task-item.done { background: var(--emerald-soft); border-color: #6ee7b7; }
+
+    /* LAYOUT 1: VERTICAL KEY-VALUE PROFILE TABLE */
+    .profile-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; border: 2px solid #9f1239; }
+    .profile-tbl td, .profile-tbl th { border: 1px solid #fecdd3; padding: 10px 14px; vertical-align: middle; }
+    .profile-tbl .p-title { background: #9f1239; color: white; text-align: center; font-size: 1rem; }
+    .profile-tbl .p-key { width: 30%; background: #fff1f2; color: #881337; font-weight: 800; text-align: left; }
+    .profile-tbl .p-val { background: #ffffff; color: #0f172a; font-weight: 600; }
+
+    /* LAYOUT 2: CROSS-TAB WEEKLY TRAINING GRID */
+    .cross-tbl { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; border: 2px solid #1d4ed8; }
+    .cross-tbl th, .cross-tbl td { border: 1px solid #bfdbfe; padding: 10px 12px; vertical-align: middle; text-align: center; }
+    .cross-tbl .c-title { background: #1e40af; color: white; font-size: 1rem; }
+    .cross-tbl .c-hdr th { background: #dbeafe; color: #1e3a8a; font-weight: 800; }
+    .c-stage1 { background: #fef9c3; color: #854d0e; font-weight: 800; }
+    .c-stage2 { background: #dcfce7; color: #166534; font-weight: 800; }
+    .c-week { background: #f8fafc; font-weight: 800; color: #0f172a; }
+    .num { text-align: right; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>📝 Bài Tập 3 · Bảng Hồ Sơ Dọc &amp; Lịch Tuần (Buổi 02)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 5 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-02-bai-tap.html">📄 Bài tập 1</a>
+      <a class="btn" href="buoi-02-bai-tap-2.html">📊 Bài tập 2</a>
+      <a class="btn" href="buoi-02-nhap-lieu-va-dinh-dang.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(255,255,255,.22);padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">GIAI ĐOẠN 3 · BUỔI 02 · CHỦ ĐỀ DUY NHẤT</span>
+      <h1>Hồ Sơ Vận Động Viên Nhí &amp; Lịch Tập Chạy Bộ 4 Tuần</h1>
+      <p>
+        Bài này chỉ dùng <b>1 chủ đề duy nhất</b> trên 1 trang tính nhưng kết hợp <b>2 kiểu bố cục bảng trái ngược nhau</b>: Phần trên là <b>Bảng Hồ Sơ Dọc</b> (tiêu đề nằm ở Cột A bên trái), Phần dưới là <b>Bảng Ma Trận Tuần × Thứ</b> có gộp ô dọc Giai đoạn!
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>🎯 1. Hướng Dẫn Thực Hành (Tệp: <code>B02_Ho_So_Van_Dong_Vien_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Bảng Hồ Sơ Dọc (A1:B7):</b> Merge <code>A1:B1</code> làm tiêu đề. Ở các dòng 2–7, <b>Cột A</b> chứa tên mục (tô nền hồng nhạt, in đậm), <b>Cột B</b> chứa giá trị tương ứng.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Định dạng hỗn hợp trên cùng 1 cột B:</b> Ô Ngày sinh dùng chuẩn <code>DD/MM/YYYY</code>, ô Kinh phí tài trợ dùng <code>₫</code>, ô Tỉ lệ đạt dùng <code>%</code>, ô Mục tiêu dài bật <b>Wrap Text</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Cách 1 dòng trống (Dòng 8) rồi tạo Bảng Ma Trận Tuần (A9:F14):</b> Merge <code>A9:F9</code> làm tiêu đề bảng dưới (nền Xanh dương đậm).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Merge dọc Giai đoạn:</b> Gộp <code>A11:A12</code> ghi <b>Khởi động</b> (nền Vàng nhạt); gộp <code>A13:A14</code> ghi <b>Tăng tốc</b> (nền Xanh lá nhạt), căn giữa dọc <b>Middle</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Nhập số phút tập &amp; Tỉ lệ hoàn thành (%):</b> Điền đúng số phút chạy thuần (căn phải) ở các cột Thứ 2, Thứ 4, Thứ 6 và tỉ lệ % ở cột Tổng kết tuần.</div></label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Kết Quả Mong Đợi (Hai Kiểu Bố Cục Trong 1 Sheet)</h2>
+
+      <!-- PHẦN A: BẢNG HỒ SƠ DỌC (TIÊU ĐỀ NẰM Ở CỘT TRÁI) -->
+      <table class="profile-tbl">
+        <thead>
+          <tr><th colspan="2" class="p-title">PHẦN A · HỒ SƠ VẬN ĐỘNG VIÊN NHÍ (BẢNG DỌC)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="p-key">Họ và tên</td><td class="p-val">Nguyễn Gia Bảo (Lớp 7A1)</td></tr>
+          <tr><td class="p-key">Ngày sinh</td><td class="p-val" style="text-align:right">12/05/2013</td></tr>
+          <tr><td class="p-key">Môn thi đấu</td><td class="p-val">Chạy bền 1.500m cấp trường</td></tr>
+          <tr><td class="p-key">Kinh phí tài trợ giày &amp; đồ tập</td><td class="p-val num">850.000 ₫</td></tr>
+          <tr><td class="p-key">Tỉ lệ đạt thể lực hiện tại</td><td class="p-val num">85%</td></tr>
+          <tr><td class="p-key">Mục tiêu giải đấu (Wrap Text)</td><td class="p-val">Hoàn thành cự ly 1.500m dưới 7 phút và lọt vào Top 3 toàn khối 7</td></tr>
+        </tbody>
+      </table>
+
+      <!-- PHẦN B: BẢNG MA TRẬN TUẦN × THỨ -->
+      <table class="cross-tbl">
+        <thead>
+          <tr><th colspan="6" class="c-title">PHẦN B · LỊCH TẬP LUYỆN 4 TUẦN (MA TRẬN NGANG × DỌC)</th></tr>
+          <tr class="c-hdr">
+            <th>Giai đoạn</th>
+            <th>Tuần</th>
+            <th style="text-align:right">Thứ 2 (phút)</th>
+            <th style="text-align:right">Thứ 4 (phút)</th>
+            <th style="text-align:right">Thứ 6 (phút)</th>
+            <th style="text-align:right">Hoàn thành (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="c-stage1">Giai đoạn 1:<br>Khởi động</td>
+            <td class="c-week">Tuần 1</td>
+            <td class="num">15</td><td class="num">20</td><td class="num">20</td><td class="num">100%</td>
+          </tr>
+          <tr>
+            <td class="c-week">Tuần 2</td>
+            <td class="num">20</td><td class="num">25</td><td class="num">25</td><td class="num">100%</td>
+          </tr>
+          <tr>
+            <td rowspan="2" class="c-stage2">Giai đoạn 2:<br>Tăng tốc</td>
+            <td class="c-week">Tuần 3</td>
+            <td class="num">30</td><td class="num">30</td><td class="num">35</td><td class="num">90%</td>
+          </tr>
+          <tr>
+            <td class="c-week">Tuần 4</td>
+            <td class="num">35</td><td class="num">40</td><td class="num">45</td><td class="num">85%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const pct = Math.round((done / checkboxes.length) * 100);
+      progressText.textContent = `${done} / ${checkboxes.length} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+    checkboxes.forEach(cb => cb.addEventListener('change', () => {
+      cb.closest('.task-item').classList.toggle('done', cb.checked);
+      updateProgress();
+    }));
+  </script>
+</body>
+</html>
