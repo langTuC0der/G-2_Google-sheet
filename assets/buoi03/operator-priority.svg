@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="100%">
+  <rect x="16" y="16" width="848" height="318" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="54" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#0f172a">Thứ Tự Ưu Tiên Phép Tính (Nhân Chia Trước · Cộng Trừ Sau · Ngoặc Số 1)</text>
+
+  <!-- Priority Pyramid / Steps Left -->
+  <rect x="40" y="76" width="380" height="72" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="76" cy="112" r="20" fill="#d97706"/>
+  <text x="76" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="900" fill="#fff">1</text>
+  <text x="110" y="106" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#92400e">Dấu ngoặc tròn ( )</text>
+  <text x="110" y="128" font-family="Inter, sans-serif" font-size="12.5" fill="#78350f">Ưu tiên cao nhất — Tính trong ngoặc trước!</text>
+
+  <rect x="40" y="160" width="380" height="72" rx="14" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="76" cy="196" r="20" fill="#2563eb"/>
+  <text x="76" y="203" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="900" fill="#fff">2</text>
+  <text x="110" y="190" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#1e40af">Nhân ( * ) và Chia ( / )</text>
+  <text x="110" y="212" font-family="Inter, sans-serif" font-size="12.5" fill="#1e3a8a">Tính từ trái sang phải trước cộng trừ.</text>
+
+  <rect x="40" y="244" width="380" height="72" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <circle cx="76" cy="280" r="20" fill="#059669"/>
+  <text x="76" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="900" fill="#fff">3</text>
+  <text x="110" y="274" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#065f46">Cộng ( + ) và Trừ ( - )</text>
+  <text x="110" y="296" font-family="Inter, sans-serif" font-size="12.5" fill="#047857">Tính sau cùng từ trái sang phải.</text>
+
+  <!-- Right Comparison Box -->
+  <rect x="446" y="76" width="394" height="240" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="106" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">⚡ Ví dụ kinh điển: Tính trung bình 8 và 10</text>
+
+  <!-- Wrong Way -->
+  <rect x="470" y="122" width="346" height="82" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="486" y="146" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#be123c">❌ KHÔNG CÓ NGOẶC (BỊ SAI!)</text>
+  <text x="486" y="172" font-family="monospace" font-size="16" font-weight="800" fill="#9f1239">=8 + 10 / 2</text>
+  <text x="640" y="172" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#e11d48">➔ Kết quả: 13</text>
+  <text x="486" y="194" font-family="Inter, sans-serif" font-size="11.5" fill="#881337">Máy chia 10/2 = 5 trước, rồi cộng 8 = 13!</text>
+
+  <!-- Right Way -->
+  <rect x="470" y="218" width="346" height="82" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="486" y="242" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#047857">✅ CÓ DẤU NGOẶC (CHUẨN XÁC!)</text>
+  <text x="486" y="268" font-family="monospace" font-size="16" font-weight="800" fill="#065f46">=(8 + 10) / 2</text>
+  <text x="640" y="268" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#059669">➔ Kết quả: 9</text>
+  <text x="486" y="290" font-family="Inter, sans-serif" font-size="11.5" fill="#065f46">Máy cộng (8+10) = 18 trước, rồi chia 2 = 9!</text>
+</svg>

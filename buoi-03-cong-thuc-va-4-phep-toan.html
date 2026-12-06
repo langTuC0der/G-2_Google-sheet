@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buổi 03: Công thức đầu tiên &amp; 4 Phép toán cơ bản · GĐ3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --teal-600: #0d9488;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --amber-500: #f59e0b;
+      --rose-500: #f43f5e;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-dark-bg: rgba(15, 23, 42, 0.95);
+      --radius-step: 26px;
+      --shadow-step: 0 25px 70px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 32px 85px rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #064e3b 0%, #0f172a 55%, #020617 100%);
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald-500); outline-offset: 2px; }
+
+    .impress-enabled { pointer-events: none; }
+    .impress-enabled #impress,
+    .impress-enabled .step,
+    .impress-enabled .hud,
+    .impress-enabled button,
+    .impress-enabled a,
+    .impress-enabled input,
+    .impress-enabled select,
+    .impress-enabled .modal,
+    .impress-enabled .drawer,
+    .impress-enabled .interactive-box { pointer-events: auto; }
+
+    #zoomStage {
+      position: fixed; inset: 0; pointer-events: none;
+      transform-origin: center center; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .zoom-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+    .zoom-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #ffffff; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; display: grid; place-items: center; transition: background 0.15s ease;
+    }
+    .zoom-btn:hover { background: var(--emerald-600); }
+    .zoom-label {
+      min-width: 48px; text-align: center; font-size: 0.8rem; font-weight: 800; color: #6ee7b7;
+      cursor: pointer; padding: 4px 6px; border-radius: 99px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .zoom-label:hover { background: rgba(16, 185, 129, 0.28); }
+    #impress { width: 100vw; height: 100vh; }
+
+    .step {
+      position: relative; width: 1100px; min-height: 640px; padding: 40px 48px; margin: 0 auto;
+      border-radius: var(--radius-step); background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: var(--shadow-step);
+      opacity: 0.16; filter: blur(1.5px);
+      transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+      display: flex; flex-direction: column; justify-content: center; cursor: default;
+    }
+    .step.active { opacity: 1; filter: none; box-shadow: var(--shadow-hover); }
+    .step.dark { background: var(--card-dark-bg); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .step.dark h1, .step.dark h2, .step.dark h3 { color: #ffffff; }
+    .step.dark p { color: #cbd5e1; }
+
+    #impress.step-overview .step { opacity: 0.88 !important; filter: none !important; cursor: pointer !important; }
+    #impress.step-overview .step:hover { transform: scale(1.04); border-color: var(--emerald-500); }
+    #overview.step {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      min-height: auto !important; padding: 0 !important; opacity: 1 !important; filter: none !important;
+      pointer-events: none !important;
+    }
+    .overview-hero {
+      pointer-events: auto !important; text-align: center; max-width: 900px; margin: 0 auto; padding: 36px 44px;
+      border-radius: 26px; background: rgba(15, 23, 42, 0.94);
+      border: 2px solid rgba(16, 185, 129, 0.4); color: white; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    h1, h2, h3, h4 { margin-top: 0; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: 2.55rem; font-weight: 900; }
+    h2 { font-size: 1.95rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    h3 { font-size: 1.28rem; font-weight: 700; color: var(--navy-800); }
+    p { margin-top: 0; line-height: 1.6; color: var(--ink-soft); font-size: 1.02rem; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.92em; }
+    .step.dark code { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    kbd {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      font-family: monospace; font-size: 0.85em; font-weight: 700; color: var(--navy-900);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--emerald-600); margin-bottom: 10px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 99px; background: var(--emerald-500); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .step.dark .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+    .badge-emerald { background: var(--emerald-100); color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    .visual-guide { margin: 8px 0 0; text-align: center; }
+    .visual-guide img {
+      max-width: 100%; max-height: 390px; border-radius: 14px; border: 1px solid var(--line);
+      cursor: zoom-in; transition: transform 0.2s ease; background: #fff;
+    }
+    .visual-guide img:hover { transform: scale(1.01); }
+    .visual-guide figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    #impress .step .substep { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    #impress .step .substep.substep-visible { opacity: 1; transform: translateY(0); }
+
+    /* Fixed HUD */
+    .hud { position: fixed; z-index: 1000; pointer-events: auto; }
+    .hud-header {
+      top: 0; left: 0; right: 0; height: 62px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff;
+    }
+    .hud-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--emerald-600);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
+    }
+    .brand-title { font-size: 0.92rem; font-weight: 800; }
+    .brand-title span { display: block; font-size: 0.72rem; font-weight: 500; color: #6ee7b7; }
+    .hud-progress-wrap { flex: 1; max-width: 420px; margin: 0 24px; display: flex; flex-direction: column; gap: 5px; }
+    .hud-progress-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; }
+    .hud-progress-bar { height: 6px; background: rgba(255, 255, 255, 0.15); border-radius: 99px; overflow: hidden; }
+    .hud-progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.4s ease; }
+
+    .hud-top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-hud {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff; padding: 7px 13px; border-radius: 9px; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-hud:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-hud.active { background: var(--emerald-600); border-color: var(--emerald-500); }
+
+    .hud-bottom-bar {
+      bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .nav-arrow-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08); color: white; font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .nav-arrow-btn:hover { background: var(--emerald-600); }
+    .slide-badge-indicator { color: #e2e8f0; font-size: 0.84rem; font-weight: 800; min-width: 72px; text-align: center; }
+    .hud-select {
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 99px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; max-width: 240px;
+    }
+    .hud-select option { background: #0f172a; color: #ffffff; }
+
+    /* Formula Sandbox */
+    .fx-bar {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; margin-bottom: 10px;
+    }
+    .fx-namebox {
+      padding: 5px 12px; border-radius: 7px; background: #e2e8f0; font-family: monospace;
+      font-weight: 800; font-size: 0.9rem; color: var(--navy-900);
+    }
+    .fx-symbol { font-family: Georgia, serif; font-style: italic; font-weight: 800; color: var(--muted); font-size: 1.05rem; }
+    .fx-input {
+      flex: 1; padding: 7px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+      font-family: monospace; font-size: 0.95rem; font-weight: 800; color: #1d4ed8; background: #fff;
+    }
+    .fx-input:focus { border-color: var(--emerald-600); outline: none; }
+    .sb-toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .btn-sb {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff;
+      color: var(--navy-900); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-sb:hover { border-color: var(--emerald-500); background: var(--emerald-50); }
+    .btn-sb.primary { background: var(--emerald-600); color: #ffffff; border-color: var(--emerald-600); }
+    .btn-sb.primary:hover { background: #047857; }
+    .btn-sb.on { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+    .sb-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; }
+    .sb-table th, .sb-table td { border: 1px solid #cbd5e1; padding: 8px 11px; }
+    .sb-table th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+    .sb-table .col-hdr { background: #d1fae5; color: #065f46; }
+    .sb-table .row-num { background: #f1f5f9; color: #64748b; font-weight: 800; text-align: center; width: 42px; }
+    .sb-table .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sb-table .calc-cell { text-align: right; font-weight: 800; color: #047857; background: #f0fdf4; transition: background 0.3s ease; }
+    .sb-table .calc-cell.flash { background: #fde68a !important; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc;
+      font-weight: 900; cursor: pointer; color: var(--navy-900); display: inline-grid; place-items: center;
+    }
+    .qty-btn:hover { background: var(--emerald-100); border-color: var(--emerald-500); }
+
+    .reveal-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+      font-size: 0.82rem; font-weight: 700; color: var(--emerald-600); cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+
+    /* Quiz */
+    .quiz-card { background: #ffffff; border-radius: 18px; border: 1px solid var(--line); padding: 22px 26px; }
+    .quiz-dots { display: flex; gap: 6px; }
+    .quiz-dot {
+      width: 24px; height: 24px; border-radius: 6px; background: #e2e8f0; display: grid; place-items: center;
+      font-size: 0.74rem; font-weight: 800; color: var(--muted); transition: all 0.2s ease;
+    }
+    .quiz-dot.current { border: 2px solid var(--emerald-600); transform: scale(1.14); }
+    .quiz-dot.done { background: var(--emerald-500); color: white; }
+    .quiz-q-title { font-size: 1.15rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; line-height: 1.4; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-btn {
+      width: 100%; text-align: left; padding: 11px 16px; border-radius: 11px;
+      border: 1px solid var(--line); background: #f8fafc; font-size: 0.93rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.16s ease;
+    }
+    .quiz-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+    .quiz-btn.correct { background: #ecfdf5 !important; border-color: var(--emerald-500) !important; color: #065f46 !important; }
+    .quiz-btn.wrong { background: #fff1f2 !important; border-color: var(--rose-500) !important; color: #9f1239 !important; }
+    .letter-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: white; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 0.85rem; font-weight: 800; color: var(--emerald-600); flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 11px; font-size: 0.9rem; font-weight: 600;
+      display: none; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+
+    /* Drawer & Modal & Toast */
+    .drawer {
+      position: fixed; top: 62px; bottom: 0; right: 0; width: 420px; background: white;
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25); z-index: 1050; transform: translateX(100%);
+      transition: transform 0.35s ease; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; font-size: 0.92rem; line-height: 1.6; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; place-items: center; padding: 20px;
+    }
+    .modal.show { display: grid; }
+    .modal-box { background: white; border-radius: 22px; padding: 28px 32px; max-width: 620px; width: 100%; position: relative; }
+    .lightbox-modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 2100;
+      display: none; place-items: center; padding: 24px;
+    }
+    .lightbox-modal.show { display: grid; }
+    .lightbox-modal img { max-width: 92vw; max-height: 84vh; border-radius: 12px; background: white; }
+
+    .toast {
+      position: fixed; bottom: 82px; right: 26px; z-index: 1500;
+      background: rgba(15, 23, 42, 0.95); color: white; padding: 11px 20px;
+      border-radius: 11px; font-size: 0.88rem; font-weight: 700;
+      opacity: 0; transform: translateY(15px); transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="impress-not-supported">
+
+  <!-- TOP HUD -->
+  <header class="hud hud-header">
+    <div class="hud-brand">
+      <div class="brand-icon">03</div>
+      <div class="brand-title">
+        BUỔI 03 · CÔNG THỨC ĐẦU TIÊN &amp; 4 PHÉP TOÁN
+        <span>GĐ3 · Kỹ năng Google Sheets THCS</span>
+      </div>
+    </div>
+
+    <div class="hud-progress-wrap">
+      <div class="hud-progress-meta">
+        <span id="currentStationName">Trạm 1: Khởi động &amp; Ôn tập</span>
+        <span id="progressPercent">5%</span>
+      </div>
+      <div class="hud-progress-bar">
+        <div id="progressFill" class="hud-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-top-actions">
+      <button type="button" class="btn-hud" id="overviewToggleBtn">🌌 Toàn cảnh</button>
+      <button type="button" class="btn-hud" id="teachingDrawerBtn">📋 Giáo án</button>
+      <button type="button" class="btn-hud" id="shortcutsBtn">⌨️ Phím tắt</button>
+      <a href="buoi-03-bai-tap.html" class="btn-hud" style="background:#059669;border-color:#10b981">📝 Phiếu bài tập</a>
+      <a href="index.html" class="btn-hud">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <!-- BOTTOM HUD -->
+  <footer class="hud hud-bottom-bar">
+    <button type="button" class="nav-arrow-btn" id="prevBtn">‹</button>
+    <div class="slide-badge-indicator" id="slideIndicator">1 / 20</div>
+    <button type="button" class="nav-arrow-btn" id="nextBtn">›</button>
+    <select class="hud-select" id="stationJumpSelect" aria-label="Nhảy nhanh tới trạm">
+      <option value="step-intro">Trạm 1: Khởi động</option>
+      <option value="step-goals">Trạm 2: Mục tiêu 100 phút</option>
+      <option value="step-situation">Trạm 3: Vì sao cần công thức?</option>
+      <option value="step-formula-svg">Trạm 4: Giải phẫu công thức (=)</option>
+      <option value="step-4-operators">Trạm 5: 4 Phép toán (+ - * /)</option>
+      <option value="step-cell-ref">Trạm 6: Địa chỉ ô vs Số cứng</option>
+      <option value="step-priority-svg">Trạm 7: Thứ tự ưu tiên &amp; Ngoặc ()</option>
+      <option value="step-click-to-build">Trạm 8: Mẹo nhấp chuột chọn ô</option>
+      <option value="step-fill-handle-svg">Trạm 9: Phép màu Fill Handle</option>
+      <option value="step-formula-sandbox">Trạm 10: Sandbox Công thức</option>
+      <option value="step-formula-modes">Trạm 11: Soi &amp; Sửa công thức</option>
+      <option value="step-discount-math">Trạm 12: Công thức Giảm giá %</option>
+      <option value="step-common-errors">Trạm 13: 4 Lỗi công thức hay gặp</option>
+      <option value="step-challenge-1">Trạm 14: Thử thách Thứ tự ưu tiên</option>
+      <option value="step-challenge-2">Trạm 15: Bác sĩ Công thức</option>
+      <option value="step-class-project">Trạm 16: Dự án tại lớp</option>
+      <option value="step-homework">Trạm 17: Bài tập về nhà</option>
+      <option value="step-quiz">Trạm 18: Trắc nghiệm 10 câu</option>
+      <option value="step-summary">Trạm 19: Tổng kết bài học</option>
+      <option value="overview">Trạm 20: Toàn cảnh 3D</option>
+    </select>
+    <span class="zoom-divider"></span>
+    <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ slide (Phím -)">−</button>
+    <button type="button" class="zoom-label" id="zoomResetBtn" title="Đặt lại 100% (Phím 0)">100%</button>
+    <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to slide (Phím +)">+</button>
+  </footer>
+
+  <!-- 3D CANVAS -->
+  <div id="zoomStage">
+  <div id="impress" data-transition-duration="900">
+
+    <!-- STEP 1: INTRO -->
+    <div id="step-intro" class="step dark" data-x="0" data-y="0" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Giai đoạn 3 · Buổi 03 · Google Sheets</div>
+      <h1>Công Thức Đầu Tiên &amp; 4 Phép Toán Cơ Bản</h1>
+      <p style="font-size:1.15rem;max-width:790px">
+        Ở Buổi 02, em đã trang trí bảng tính cực kỳ đẹp mắt. Nhưng sức mạnh thật sự của Google Sheets nằm ở khả năng <b>TỰ ĐỘNG TÍNH TOÁN</b>!
+        Hôm nay em sẽ dạy bảng tính biết cộng, trừ, nhân, chia và tạo ra một <b>Hóa đơn Mua Dụng cụ Học tập tự động</b>!
+      </p>
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <span class="badge badge-emerald">PHẦN 1</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Quy Tắc Dấu Bằng (=)</h4>
+          <p style="font-size:0.86rem;margin:0">Giải phẫu công thức &amp; 4 toán tử <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">PHẦN 2</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Địa Chỉ Ô &amp; Dấu Ngoặc ()</h4>
+          <p style="font-size:0.86rem;margin:0">Công thức động tự cập nhật &amp; thứ tự ưu tiên phép tính.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">PHẦN 3</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Phép Màu Fill Handle</h4>
+          <p style="font-size:0.86rem;margin:0">Viết 1 công thức duy nhất, kéo 1 giây xong cả 100 dòng!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: GOALS -->
+    <div id="step-goals" class="step" data-x="1400" data-y="0" data-z="0">
+      <div class="eyebrow">Mục tiêu 100 phút</div>
+      <h2>Hôm Nay Em Sẽ Làm Chủ Những Gì?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep">
+          <h3>🧠 Tư duy công thức động</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft)">
+            <li>Nhớ quy tắc bất di bất dịch: <b>Mọi công thức đều bắt đầu bằng dấu <code>=</code></b>.</li>
+            <li>Hiểu vì sao dùng địa chỉ ô (<code>=C3*D3</code>) thông minh hơn gõ số cứng (<code>=10*14000</code>).</li>
+            <li>Nắm chắc thứ tự ưu tiên: <b>Trong ngoặc <code>()</code> ➔ Nhân/Chia ➔ Cộng/Trừ</b>.</li>
+          </ul>
+        </div>
+        <div class="card substep">
+          <h3>🛠️ Kỹ năng thao tác siêu tốc</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft)">
+            <li>Nhấp chuột chọn ô để ghép công thức nhanh, không gõ nhầm tọa độ.</li>
+            <li>Dùng <b>Fill Handle</b> kéo công thức cho hàng loạt dòng sản phẩm.</li>
+            <li>Hoàn thiện <b>Hóa đơn Mua Dụng cụ Học tập tự động</b> tính Thành tiền, Tổng &amp; Tiền thừa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: SITUATION -->
+    <div id="step-situation" class="step" data-x="2800" data-y="0" data-z="-200" data-rotate-y="-15">
+      <div class="eyebrow">Tình huống thực tế</div>
+      <h2>Tại Sao Không Bấm Máy Tính Cầm Tay Rồi Gõ Kết Quả?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="background:#fff1f2;border-color:#fecdd3">
+          <h3 style="color:#9f1239">😫 Cách làm thủ công</h3>
+          <ul style="padding-left:20px;line-height:1.8;color:#881337">
+            <li>Mua 10 quyển vở × 14.000₫ ➔ bấm máy tính cầm tay ra <code>140000</code> rồi gõ vào ô.</li>
+            <li>Lỡ đổi ý mua <b>12 quyển</b>? Phải bấm lại Thành tiền, rồi bấm lại Tổng hóa đơn, rồi tính lại Tiền thừa!</li>
+            <li>Hóa đơn 50 món? Mất nửa tiếng và rất dễ cộng nhầm!</li>
+          </ul>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h3 style="color:#065f46">⚡ Cách làm của chuyên gia Sheets</h3>
+          <p>Chỉ cần viết công thức <code>=C3*D3</code> một lần duy nhất:</p>
+          <p style="margin:0;font-weight:700;color:#047857">
+            Đổi số lượng từ 10 lên 12? Ngay lập tức Thành tiền nhảy thành <code>168.000 ₫</code>, Tổng hóa đơn và Tiền thừa tự cập nhật trong 0,01 giây!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: FORMULA ANATOMY SVG -->
+    <div id="step-formula-svg" class="step" data-x="4200" data-y="0" data-z="0" data-rotate="10">
+      <div class="eyebrow">Giải phẫu công thức</div>
+      <h2>Quy Tắc Vàng: Mọi Công Thức Đều Bắt Đầu Bằng Dấu <code>=</code></h2>
+      <figure class="visual-guide">
+        <img src="assets/buoi03/formula-anatomy.svg" alt="Giải phẫu một công thức chuẩn trong Google Sheets">
+        <figcaption>Nhấp vào hình để phóng to · Ô tính hiện KẾT QUẢ (140.000 ₫), còn thanh Formula Bar (fx) hiện CÔNG THỨC (=C3*D3).</figcaption>
+      </figure>
+    </div>
+
+    <!-- STEP 5: 4 OPERATORS -->
+    <div id="step-4-operators" class="step" data-x="5600" data-y="0" data-z="200" data-rotate-y="20">
+      <div class="eyebrow">4 Phép toán cơ bản</div>
+      <h2>Bảng Tra Cứu 4 Toán Tử Trên Bàn Phím</h2>
+      <p style="margin-bottom:14px">Trên máy tính không có phím <code>×</code> hay <code>÷</code> như vở Toán. Hãy nhớ đúng 4 ký hiệu sau:</p>
+      <div class="grid-4">
+        <div class="card" style="border-top:4px solid var(--emerald-500);text-align:center">
+          <div style="font-size:2.4rem;font-weight:900;color:var(--emerald-600)">+</div>
+          <h4 style="margin:6px 0">Phép Cộng</h4>
+          <p style="font-size:0.86rem;margin:0">VD: <code>=B3+C3</code><br>Tính tổng 2 khoản chi</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--rose-500);text-align:center">
+          <div style="font-size:2.4rem;font-weight:900;color:var(--rose-500)">-</div>
+          <h4 style="margin:6px 0">Phép Trừ</h4>
+          <p style="font-size:0.86rem;margin:0">VD: <code>=200000-E8</code><br>Tính tiền thừa trả lại</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--amber-500);text-align:center">
+          <div style="font-size:2.4rem;font-weight:900;color:var(--amber-500)">*</div>
+          <h4 style="margin:6px 0">Phép Nhân (Dấu sao)</h4>
+          <p style="font-size:0.86rem;margin:0">VD: <code>=C3*D3</code><br><b style="color:#b45309">Cấm dùng chữ x!</b></p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--blue-600);text-align:center">
+          <div style="font-size:2.4rem;font-weight:900;color:var(--blue-600)">/</div>
+          <h4 style="margin:6px 0">Phép Chia (Gạch chéo)</h4>
+          <p style="font-size:0.86rem;margin:0">VD: <code>=E8/4</code><br><b style="color:#1e40af">Cấm dùng dấu : !</b></p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;background:#fefce8;border-color:#fde047">
+        <p style="margin:0;font-size:0.9rem;color:#854d0e;font-weight:700">
+          💡 Mẹo gõ nhanh trên bàn phím Laptop: Nhấn <kbd>Shift</kbd> + <kbd>8</kbd> ra dấu <code>*</code>; phím <code>/</code> nằm ngay cạnh phím Shift phải (hoặc dùng cụm phím số Numpad bên phải).
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 6: CELL REF VS HARDCODED -->
+    <div id="step-cell-ref" class="step" data-x="5600" data-y="1300" data-z="0" data-rotate-x="-15">
+      <div class="eyebrow">Tư duy công thức động</div>
+      <h2>Địa Chỉ Ô (<code>=C3*D3</code>) vs Gõ Số Cứng (<code>=10*14000</code>)</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:4px solid var(--rose-500);background:#fff1f2">
+          <h3 style="color:#9f1239">❌ Gõ số cứng: <code>=10*14000</code></h3>
+          <ul style="padding-left:20px;line-height:1.8;color:#881337">
+            <li>Kết quả vẫn ra <code>140.000 ₫</code> lúc đầu.</li>
+            <li><b>Nhược điểm chí mạng:</b> Khi sửa ô <code>C3</code> thành <code>12</code>, ô kết quả vẫn đứng im là <code>140.000 ₫</code>!</li>
+            <li>Không thể kéo công thức sang các dòng sản phẩm khác được.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:4px solid var(--emerald-500);background:#ecfdf5">
+          <h3 style="color:#065f46">✅ Dùng địa chỉ ô: <code>=C3*D3</code></h3>
+          <ul style="padding-left:20px;line-height:1.8;color:#065f46">
+            <li>Sheets tự đọc giá trị đang nằm trong <code>C3</code> nhân với <code>D3</code>.</li>
+            <li><b>Siêu năng lực:</b> Sửa bất kỳ số nào ở <code>C3</code> hay <code>D3</code>, kết quả tự nhảy theo lập tức!</li>
+            <li>Kéo Fill Handle xuống là dùng được cho cả 100 món hàng!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7: OPERATOR PRIORITY SVG -->
+    <div id="step-priority-svg" class="step" data-x="4200" data-y="1300" data-z="-200" data-rotate-y="-20">
+      <div class="eyebrow">Thứ tự ưu tiên phép tính</div>
+      <h2>Nhân Chia Trước · Cộng Trừ Sau · Dấu Ngoặc <code>()</code> Số 1!</h2>
+      <figure class="visual-guide">
+        <img src="assets/buoi03/operator-priority.svg" alt="Thứ tự ưu tiên phép tính và sức mạnh dấu ngoặc tròn">
+        <figcaption>Nhấp vào hình để phóng to · Muốn cộng trước rồi mới chia hoặc nhân, BẮT BUỘC bọc phép cộng trong ngoặc tròn ( ).</figcaption>
+      </figure>
+    </div>
+
+    <!-- STEP 8: CLICK TO BUILD -->
+    <div id="step-click-to-build" class="step" data-x="2800" data-y="1300" data-z="150">
+      <div class="eyebrow">Kỹ thuật thao tác chuẩn</div>
+      <h2>Tuyệt Chiêu "Nhấp Chuột Chọn Ô" Khi Viết Công Thức</h2>
+      <p>Đừng nhìn mắt rồi tự gõ tay <code>C3</code> hay <code>D3</code> vì rất dễ gõ nhầm dòng! Hãy làm theo 4 nhịp sau:</p>
+      <div class="grid-4" style="margin-top:12px">
+        <div class="card">
+          <span class="badge badge-emerald">NHỊP 1</span>
+          <h4 style="margin:8px 0 4px">Gõ dấu <code>=</code></h4>
+          <p style="font-size:0.86rem;margin:0">Chọn ô <code>E3</code> và gõ dấu <code>=</code> để mở chế độ công thức.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">NHỊP 2</span>
+          <h4 style="margin:8px 0 4px">Click ô <code>C3</code></h4>
+          <p style="font-size:0.86rem;margin:0">Bấm chuột vào ô <code>C3</code> — Sheets tự điền chữ <code>C3</code> màu cam/xanh.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">NHỊP 3</span>
+          <h4 style="margin:8px 0 4px">Gõ <code>*</code> rồi Click <code>D3</code></h4>
+          <p style="font-size:0.86rem;margin:0">Gõ dấu sao <code>*</code>, bấm chuột vào ô <code>D3</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-rose">NHỊP 4</span>
+          <h4 style="margin:8px 0 4px">Nhấn <kbd>Enter</kbd></h4>
+          <p style="font-size:0.86rem;margin:0">Không bấm chuột lung tung trước khi Enter! Nhấn <kbd>Esc</kbd> nếu muốn hủy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 9: FILL HANDLE SVG -->
+    <div id="step-fill-handle-svg" class="step" data-x="1400" data-y="1300" data-z="200">
+      <div class="eyebrow">Tăng tốc x100 lần</div>
+      <h2>Phép Màu Fill Handle (Ô Vuông Nhỏ Góc Dưới-Phải)</h2>
+      <figure class="visual-guide">
+        <img src="assets/buoi03/fill-handle-magic.svg" alt="Cơ chế kéo Fill Handle tự động cập nhật công thức">
+        <figcaption>Nhấp vào hình để phóng to · Khi kéo xuống, Google Sheets tự thông minh tăng số dòng: C3*D3 ➔ C4*D4 ➔ C5*D5!</figcaption>
+      </figure>
+    </div>
+
+    <!-- STEP 10: INTERACTIVE FORMULA SANDBOX -->
+    <div id="step-formula-sandbox" class="step" data-x="0" data-y="1300" data-z="250" data-scale="1.05">
+      <div class="eyebrow">Phòng thí nghiệm công thức</div>
+      <h2>Sandbox: Hóa Đơn Mua Dụng Cụ Học Tập Tự Động</h2>
+
+      <div class="fx-bar">
+        <span class="fx-namebox" id="sbActiveCell">E3</span>
+        <span class="fx-symbol">fx</span>
+        <input type="text" class="fx-input" id="sbFormulaInput" placeholder="Gõ =C3*D3 rồi nhấn Enter (hoặc bấm nút gợi ý bên dưới)">
+        <button type="button" class="btn-sb primary" id="sbApplyBtn">✓ Enter</button>
+      </div>
+
+      <div class="sb-toolbar">
+        <button type="button" class="btn-sb" id="sbHintBtn">💡 Điền mẫu =C3*D3</button>
+        <button type="button" class="btn-sb" id="sbFillBtn">⬇️ Kéo Fill Handle (E4:E6)</button>
+        <button type="button" class="btn-sb" id="sbSumBtn">➕ Tính Tổng (=E3+E4+E5+E6)</button>
+        <button type="button" class="btn-sb" id="sbToggleFormulaBtn">👁️ Soi công thức (Ctrl+~)</button>
+        <button type="button" class="btn-sb" id="sbResetBtn" style="margin-left:auto;color:#be123c">↺ Reset</button>
+      </div>
+
+      <table class="sb-table" id="sbTable">
+        <thead>
+          <tr>
+            <th class="row-num"></th>
+            <th>B · Tên dụng cụ học tập</th>
+            <th style="width:155px">C · Số lượng (Thử +/-)</th>
+            <th style="width:140px">D · Đơn giá</th>
+            <th class="col-hdr" style="width:190px">E · Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody id="sbBody"></tbody>
+      </table>
+      <p style="margin:8px 0 0;font-size:0.84rem;color:var(--muted);font-weight:600" id="sbFeedback">
+        👉 Bước 1: Gõ <code>=C3*D3</code> vào thanh Formula Bar rồi nhấn Enter, sau đó thử bấm nút <b>+ / −</b> ở cột Số lượng để thấy tiền tự nhảy!
+      </p>
+    </div>
+
+    <!-- STEP 11: FORMULA MODES -->
+    <div id="step-formula-modes" class="step" data-x="0" data-y="2600" data-z="0">
+      <div class="eyebrow">Kiểm tra &amp; Chỉnh sửa</div>
+      <h2>3 Cách Soi Và Sửa Công Thức Như Chuyên Gia</h2>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card">
+          <span class="badge badge-emerald">CÁCH 1</span>
+          <h4 style="margin:8px 0 6px">Nháy đúp ô hoặc phím <kbd>F2</kbd></h4>
+          <p style="font-size:0.88rem;margin:0">Mở ngay công thức tại ô đang chọn, đồng thời tô viền màu các ô đang được tham chiếu để dễ kiểm tra xem có chọn nhầm ô không.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">CÁCH 2</span>
+          <h4 style="margin:8px 0 6px">Thanh Formula Bar (<code>fx</code>)</h4>
+          <p style="font-size:0.88rem;margin:0">Bấm 1 lần vào ô kết quả rồi nhìn lên thanh <code>fx</code> phía trên. Rất tiện khi công thức dài cần thêm dấu ngoặc <code>()</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">CÁCH 3</span>
+          <h4 style="margin:8px 0 6px">Phím tắt <kbd>Ctrl</kbd> + <kbd>~</kbd></h4>
+          <p style="font-size:0.88rem;margin:0">Bật chế độ <b>Show Formulas</b> (phím <code>~</code> ngay dưới Esc): toàn bộ bảng đồng loạt hiện công thức thay vì kết quả!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 12: DISCOUNT MATH -->
+    <div id="step-discount-math" class="step" data-x="1400" data-y="2600" data-z="-150" data-rotate-x="15">
+      <div class="eyebrow">Ứng dụng đời sống</div>
+      <h2>Áp Dụng Thực Tế: Tính Tiền Giảm Giá (%) &amp; Thực Trả</h2>
+      <p>Khi nhà sách giảm giá <b>10%</b> cho 10 quyển vở trị giá <code>140.000 ₫</code> (ô <code>E3</code>, tỷ lệ giảm ở ô <code>F3</code>):</p>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="background:#eff6ff;border-color:#bfdbfe">
+          <h3 style="color:#1e40af">Cách 1: Tách 2 bước rõ ràng</h3>
+          <ul style="padding-left:20px;line-height:1.9;color:var(--ink)">
+            <li><b>Tiền được giảm (ô G3):</b> <code>=E3*F3</code> ➔ <code>14.000 ₫</code></li>
+            <li><b>Số tiền thực trả (ô H3):</b> <code>=E3-G3</code> ➔ <code>126.000 ₫</code></li>
+          </ul>
+          <p style="margin:0;font-size:0.86rem;color:#1e40af"><b>Ưu điểm:</b> Rất dễ nhìn xem mình tiết kiệm được bao nhiêu tiền.</p>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h3 style="color:#065f46">Cách 2: Gộp 1 công thức siêu gọn</h3>
+          <p style="font-size:1.05rem">Dùng dấu ngoặc <code>()</code> đã học ở Trạm 7:</p>
+          <div style="background:white;padding:12px 16px;border-radius:10px;border:1px solid #6ee7b7;font-family:monospace;font-size:1.1rem;font-weight:900;color:#047857;text-align:center">
+            =E3 * (1 - F3)
+          </div>
+          <p style="margin:10px 0 0;font-size:0.86rem;color:#065f46">
+            Vì <code>1 = 100%</code>, giảm <code>10%</code> nghĩa là em chỉ cần trả <code>1 - 10% = 90%</code> giá gốc!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 13: COMMON ERRORS -->
+    <div id="step-common-errors" class="step" data-x="2800" data-y="2600" data-z="0" data-rotate-y="15">
+      <div class="eyebrow">Phòng tránh lỗi</div>
+      <h2>4 Lỗi Kinh Điển Khi Mới Viết Công Thức</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>1. Quên dấu <code>=</code> ở đầu</h4>
+          <p style="font-size:0.88rem;margin:0">Gõ <code>C3*D3</code> không có dấu <code>=</code> ➔ Sheets tưởng em đang gõ chữ bình thường và hiện nguyên văn chữ <code>C3*D3</code> căn trái!</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>2. Lỗi <code>#ERROR!</code> (Sai cú pháp)</h4>
+          <p style="font-size:0.88rem;margin:0">Thường do gõ chữ <code>x</code> thay cho <code>*</code>, dùng dấu <code>:</code> thay cho <code>/</code>, hoặc mở ngoặc <code>(</code> mà quên đóng ngoặc <code>)</code>.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>3. Lỗi <code>#VALUE!</code> (Sai kiểu dữ liệu)</h4>
+          <p style="font-size:0.88rem;margin:0">Cố tình lấy Số nhân với Chữ! VD: ô <code>D3</code> gõ tay <code>14.000 đ</code> dính chữ <code>đ</code> ➔ khi nhân <code>=C3*D3</code> sẽ báo ngay <code>#VALUE!</code>.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4>4. Lỗi <code>#DIV/0!</code> (Chia cho 0)</h4>
+          <p style="font-size:0.88rem;margin:0">Lấy một số chia cho <code>0</code> hoặc chia cho một ô đang trống (VD <code>=E8/F8</code> khi <code>F8</code> chưa nhập số bạn chia quỹ).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 14: CHALLENGE 1 -->
+    <div id="step-challenge-1" class="step" data-x="4200" data-y="2600" data-z="200">
+      <div class="eyebrow">Thực hành nhỏ 1</div>
+      <h2>Thử Thách Nhẩm Nhanh Thứ Tự Ưu Tiên Phép Tính</h2>
+      <p>Em hãy nhẩm kết quả Google Sheets sẽ trả về cho 4 công thức sau, rồi bấm <b>Xem đáp án</b> để đối chiếu:</p>
+      <div class="card" style="margin-top:10px">
+        <table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+          <tr style="background:#f1f5f9">
+            <th style="border:1px solid #cbd5e1;padding:10px;text-align:left">Công thức nhập vào ô</th>
+            <th style="border:1px solid #cbd5e1;padding:10px;text-align:left">Kết quả &amp; Giải thích</th>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px"><code>=10 + 5 * 2</code></td>
+            <td style="border:1px solid #e2e8f0;padding:10px">
+              <button type="button" class="reveal-btn" data-ans="= 20 (Nhân 5*2=10 trước, rồi cộng 10)">👁️ Xem đáp án</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px"><code>=(10 + 5) * 2</code></td>
+            <td style="border:1px solid #e2e8f0;padding:10px">
+              <button type="button" class="reveal-btn" data-ans="= 30 (Cộng trong ngoặc 10+5=15 trước, rồi nhân 2)">👁️ Xem đáp án</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px"><code>=20 - 12 / 4</code></td>
+            <td style="border:1px solid #e2e8f0;padding:10px">
+              <button type="button" class="reveal-btn" data-ans="= 17 (Chia 12/4=3 trước, rồi lấy 20-3=17)">👁️ Xem đáp án</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e2e8f0;padding:10px"><code>=(7 + 8 + 9) / 3</code></td>
+            <td style="border:1px solid #e2e8f0;padding:10px">
+              <button type="button" class="reveal-btn" data-ans="= 8 (Cộng tổng 24 trong ngoặc trước, rồi chia 3)">👁️ Xem đáp án</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- STEP 15: CHALLENGE 2 -->
+    <div id="step-challenge-2" class="step" data-x="5600" data-y="2600" data-z="0" data-rotate-z="-10">
+      <div class="eyebrow">Thực hành nhỏ 2</div>
+      <h2>Bác Sĩ Công Thức: Tìm Và Sửa 3 Ca Bệnh</h2>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card">
+          <span class="badge badge-rose">CA BỆNH 1</span>
+          <h4 style="margin-top:8px">Ô hiện nguyên chữ <code>C3*D3</code></h4>
+          <p style="font-size:0.88rem;margin:0"><b>Cách chữa:</b> Quên dấu <code>=</code> ở đầu! Nháy đúp ô rồi thêm dấu <code>=</code> thành <code>=C3*D3</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-rose">CA BỆNH 2</span>
+          <h4 style="margin-top:8px">Ô hiện <code>#VALUE!</code> khi nhân</h4>
+          <p style="font-size:0.88rem;margin:0"><b>Cách chữa:</b> Ô Đơn giá đang bị gõ dính chữ <code>đ</code> (VD <code>14000đ</code>). Xóa chữ <code>đ</code> đi, chỉ giữ số thuần rồi bật Format Tiền tệ!</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-rose">CA BỆNH 3</span>
+          <h4 style="margin-top:8px">Điểm TB 8 và 10 ra tận <code>13</code></h4>
+          <p style="font-size:0.88rem;margin:0"><b>Cách chữa:</b> Viết thiếu ngoặc <code>=B3+C3/2</code>. Sửa lại thành <code>=(B3+C3)/2</code> để cộng trước khi chia!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 16: CLASS PROJECT -->
+    <div id="step-class-project" class="step" data-x="4200" data-y="3800" data-z="0">
+      <div class="eyebrow">Dự án tại lớp</div>
+      <h2>Thực Hành: Hóa Đơn Mua Dụng Cụ Học Tập Tự Động</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h3>📋 Yêu cầu sản phẩm (20 phút)</h3>
+          <ol style="padding-left:20px;line-height:1.72;color:var(--ink-soft)">
+            <li>Tạo tệp <code>B03_Hoa_Don_Hoc_Tap_TenEm</code>, Merge tiêu đề <code>A1:E1</code>.</li>
+            <li>Dòng 2 tạo 5 cột: <code>STT</code>, <code>Tên dụng cụ</code>, <code>Số lượng</code>, <code>Đơn giá</code>, <code>Thành tiền</code>.</li>
+            <li>Nhập 5 món đồ (dòng 3–7). Tại ô <code>E3</code> viết <code>=C3*D3</code> rồi kéo <b>Fill Handle</b> xuống <code>E7</code>.</li>
+            <li>Dòng 8: Tính <b>TỔNG HÓA ĐƠN</b> bằng phép cộng <code>=E3+E4+E5+E6+E7</code>.</li>
+            <li>Dòng 9–10: Nhập <b>Tiền đưa thu ngân</b> (<code>250000</code>) và dùng phép trừ tính <b>Tiền thừa trả lại</b> (<code>=E9-E8</code>).</li>
+          </ol>
+        </div>
+        <div class="card" style="background:#f8fafc">
+          <h3>🏆 Tiêu chí chấm điểm (30đ)</h3>
+          <ul style="padding-left:20px;line-height:1.85">
+            <li>Công thức <code>=C3*D3</code> dùng địa chỉ ô &amp; kéo Fill Handle chuẩn: <b>12đ</b></li>
+            <li>Tính đúng Tổng hóa đơn &amp; Tiền thừa (đổi số lượng là tự nhảy): <b>10đ</b></li>
+            <li>Định dạng Tiền tệ VNĐ (<code>₫</code>), Merge tiêu đề, kẻ viền sạch đẹp: <b>8đ</b></li>
+          </ul>
+          <a href="buoi-03-bai-tap.html" class="btn-hud" style="background:var(--emerald-600);margin-top:8px">👉 Mở Phiếu Bài Tập Chi Tiết</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 17: HOMEWORK -->
+    <div id="step-homework" class="step" data-x="2800" data-y="3800" data-z="150" data-rotate-x="-15">
+      <div class="eyebrow">Về nhà rèn luyện</div>
+      <h2>Bài Tập Về Nhà &amp; Hé Lộ Buổi 04</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h3>🏠 Nhiệm vụ tại nhà</h3>
+          <p>Hoàn thành các Sheet còn lại trong <b>Phiếu Bài Tập Buổi 03</b> (Giảm giá Siêu thị, Điểm trung bình dùng dấu ngoặc <code>()</code>, Chia quỹ dã ngoại) và thử sức với <b>Bài tập 2: Tiệm Trà Sữa Học Đường</b>.</p>
+          <a href="buoi-03-bai-tap-2.html" class="btn-hud" style="background:#0f172a;margin-top:6px">🧋 Xem Bài Tập 2 Nâng Cao</a>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0">
+          <h3>🚀 Hé lộ Buổi 04</h3>
+          <p style="margin:0;color:#065f46">
+            Hôm nay cộng 5 dòng <code>=E3+E4+E5+E6+E7</code> còn nhanh, nhưng nếu hóa đơn có <b>100 dòng</b> thì sao?
+            Buổi 04 chúng ta sẽ mở khóa <b>Bộ 5 Hàm kinh điển</b>: <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code> để tính 1000 dòng chỉ trong 1 nốt nhạc!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 18: QUIZ -->
+    <div id="step-quiz" class="step" data-x="1400" data-y="3800" data-z="200">
+      <div class="eyebrow">Kiểm tra kiến thức</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2 style="margin:0">Trắc Nghiệm Tương Tác Buổi 03 (10 Câu)</h2>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span class="badge badge-emerald" id="quizCounterBadge">Câu hỏi 1 / 10</span>
+          <span class="badge badge-blue">Điểm: <b id="quizScoreNumber">0</b> / 10</span>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="quiz-dots" id="quizDotsWrap"></div>
+        </div>
+        <div class="quiz-q-title" id="quizQuestionText">Đang tải câu hỏi...</div>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+
+        <div class="quiz-feedback" id="quizFeedbackBox">
+          <span style="font-size:1.25rem;flex-shrink:0">💡</span>
+          <span id="quizFeedbackText" style="flex:1">Giải thích chi tiết</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+          <div style="font-size:0.86rem;color:var(--muted);font-weight:600" id="quizStatusHint">
+            Chọn một đáp án đúng nhất để tiếp tục.
+          </div>
+          <button type="button" class="btn-hud" id="quizNextBtn" style="display:none;background:var(--emerald-600);color:#ffffff;padding:10px 24px;font-size:0.95rem;font-weight:700;border-radius:10px;border:none;cursor:pointer;pointer-events:auto;position:relative;z-index:30;box-shadow:0 4px 12px rgba(5,150,105,0.35);white-space:nowrap">
+            Câu tiếp theo ➔
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 19: SUMMARY -->
+    <div id="step-summary" class="step dark" data-x="0" data-y="3800" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Tổng kết bài học</div>
+      <h1>Chúc Mừng Em Đã Viết Được Công Thức Tự Động!</h1>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card">
+          <h4 style="color:#6ee7b7">1. Quy tắc dấu = &amp; 4 Toán tử</h4>
+          <p style="font-size:0.86rem;margin:0">Luôn mở đầu bằng <code>=</code>, dùng <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> và địa chỉ ô thay vì số cứng.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:#93c5fd">2. Thứ tự ưu tiên ()</h4>
+          <p style="font-size:0.86rem;margin:0">Trong ngoặc tròn <code>()</code> ưu tiên số 1, sau đó đến <code>* /</code> và cuối cùng là <code>+ -</code>.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:#fcd34d">3. Phép màu Fill Handle</h4>
+          <p style="font-size:0.86rem;margin:0">Viết chuẩn 1 dòng đầu rồi kéo chấm xanh góc dưới-phải để sao chép cho toàn bảng.</p>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px">
+        <a href="buoi-03-bai-tap.html" class="btn-hud" style="background:#059669;padding:11px 20px;font-size:0.92rem">📝 Mở Phiếu Bài Tập</a>
+        <button type="button" class="btn-hud" onclick="impress().goto('overview')" style="padding:11px 20px;font-size:0.92rem">🌌 Toàn Cảnh 3D</button>
+        <a href="index.html" class="btn-hud" style="padding:11px 20px;font-size:0.92rem">🏠 Về Cổng GĐ3</a>
+      </div>
+    </div>
+
+    <!-- STEP 20: OVERVIEW -->
+    <div id="overview" class="step" data-x="2800" data-y="1800" data-z="7200" data-scale="7.5">
+      <div class="overview-hero">
+        <span class="badge badge-emerald" style="margin-bottom:10px">SƠ ĐỒ 20 TRẠM KHÔNG GIAN 3D</span>
+        <h2 style="color:white;font-size:2rem;margin-bottom:8px">Toàn Cảnh Buổi 03 · Công Thức &amp; 4 Phép Toán</h2>
+        <p style="color:#94a3b8;margin-bottom:20px">Nhấp vào bất kỳ thẻ trạm nào trên không gian 3D hoặc chọn nút bên dưới!</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn-hud active" onclick="impress().goto('step-intro')">Trạm 1: Khởi động</button>
+          <button type="button" class="btn-hud" onclick="impress().goto('step-formula-svg')">Trạm 4: Giải phẫu (=)</button>
+          <button type="button" class="btn-hud" onclick="impress().goto('step-formula-sandbox')">Trạm 10: Sandbox</button>
+          <button type="button" class="btn-hud" onclick="impress().goto('step-quiz')">Trạm 18: Trắc nghiệm</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <!-- TEACHER DRAWER -->
+  <aside class="drawer" id="teachingDrawer">
+    <div class="drawer-head">
+      <h3 style="margin:0">📋 Giáo Án Sư Phạm Buổi 03</h3>
+      <button type="button" id="drawerCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p><b>00–12p · Ôn tập &amp; Tình huống:</b> Hỏi lại cách nhập số thuần + định dạng <code>₫</code> của Buổi 02. Đặt bài toán Trạm 3: nếu đổi số lượng vở thì bấm máy tính tay vất vả thế nào.</p>
+      <p><b>12–35p · Dấu =, 4 Toán tử &amp; Địa chỉ ô:</b> Nhấn mạnh dùng <code>*</code> và <code>/</code>. Cho HS thử so sánh <code>=10*14000</code> vs <code>=C3*D3</code> rồi sửa ô <code>C3</code> để thấy khác biệt.</p>
+      <p><b>35–60p · Thứ tự ưu tiên () &amp; Fill Handle + Sandbox:</b> Cho HS tự gõ <code>=C3*D3</code>, kéo Fill Handle và bấm tăng/giảm số lượng ngay tại <b>Trạm 10 (Sandbox)</b>. Thử nút <i>Soi công thức</i>.</p>
+      <p><b>60–85p · Dự án tại lớp:</b> HS tạo tệp <i>Hóa đơn Mua Dụng cụ Học tập tự động</i> gồm 5 món + Tổng hóa đơn + Tiền thừa. GV kiểm tra bằng cách thử sửa 1 số lượng xem cả bảng có tự nhảy không.</p>
+      <p><b>85–100p · Quiz &amp; Tổng kết:</b> Hoàn thành 10 câu Quiz tại Trạm 18 và giao Bài tập 1 &amp; 2 về nhà.</p>
+    </div>
+  </aside>
+
+  <!-- SHORTCUTS MODAL -->
+  <div class="modal" id="shortcutsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="margin:0">⌨️ Phím Tắt Điều Khiển Slide</h3>
+        <button type="button" id="modalCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+      </div>
+      <table style="width:100%;line-height:2.1;font-size:0.95rem">
+        <tr><td><kbd>→</kbd> hoặc <kbd>Space</kbd></td><td>Chuyển sang trạm tiếp theo</td></tr>
+        <tr><td><kbd>←</kbd></td><td>Quay lại trạm trước</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Bật / Tắt Toàn cảnh 3D</td></tr>
+        <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Phóng to / Thu nhỏ / Đặt lại 100% (hoặc Ctrl + Cuộn chuột)</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Mở / Đóng bảng phím tắt</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-modal" id="zoomLightbox">
+    <img id="lightboxImg" src="" alt="Phóng to minh họa">
+  </div>
+
+  <div class="toast" id="toastBox">Thông báo</div>
+
+  <script src="assets/js/impress.js"></script>
+  <script>
+    const toastBox = document.getElementById('toastBox');
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastBox.textContent = msg;
+      toastBox.classList.add('show');
+      toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
+    }
+
+    const impressApi = impress();
+    impressApi.init();
+
+    const stations = [
+      "Trạm 1: Khởi động & Ôn tập",
+      "Trạm 2: Mục tiêu 100 phút",
+      "Trạm 3: Vì sao cần công thức?",
+      "Trạm 4: Giải phẫu công thức (=)",
+      "Trạm 5: 4 Phép toán (+ - * /)",
+      "Trạm 6: Địa chỉ ô vs Số cứng",
+      "Trạm 7: Thứ tự ưu tiên & Ngoặc ()",
+      "Trạm 8: Mẹo nhấp chuột chọn ô",
+      "Trạm 9: Phép màu Fill Handle",
+      "Trạm 10: Sandbox Công thức",
+      "Trạm 11: Soi & Sửa công thức",
+      "Trạm 12: Công thức Giảm giá %",
+      "Trạm 13: 4 Lỗi công thức hay gặp",
+      "Trạm 14: Thử thách Thứ tự ưu tiên",
+      "Trạm 15: Bác sĩ Công thức",
+      "Trạm 16: Dự án tại lớp",
+      "Trạm 17: Bài tập về nhà",
+      "Trạm 18: Trắc nghiệm 10 câu",
+      "Trạm 19: Tổng kết bài học",
+      "Trạm 20: Toàn cảnh 3D"
+    ];
+
+    const jumpSelect = document.getElementById('stationJumpSelect');
+    document.addEventListener('impress:stepenter', (e) => {
+      const stepEl = e.target;
+      const allSteps = Array.from(document.querySelectorAll('#impress .step'));
+      const idx = allSteps.indexOf(stepEl);
+      if (stepEl.id === 'overview') {
+        document.getElementById('impress').classList.add('step-overview');
+        document.getElementById('overviewToggleBtn').classList.add('active');
+        document.getElementById('currentStationName').textContent = "🌌 Toàn cảnh không gian 3D";
+        document.getElementById('slideIndicator').textContent = "Overview";
+        document.getElementById('progressFill').style.width = "100%";
+        document.getElementById('progressPercent').textContent = "100%";
+      } else {
+        document.getElementById('impress').classList.remove('step-overview');
+        document.getElementById('overviewToggleBtn').classList.remove('active');
+        const num = idx + 1;
+        const pct = Math.round((num / allSteps.length) * 100);
+        document.getElementById('currentStationName').textContent = stations[idx] || `Trạm ${num}`;
+        document.getElementById('slideIndicator').textContent = `${num} / ${allSteps.length}`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+      }
+      if (jumpSelect && stepEl.id) jumpSelect.value = stepEl.id;
+    });
+
+    document.getElementById('prevBtn').onclick = () => impressApi.prev();
+    document.getElementById('nextBtn').onclick = () => impressApi.next();
+    jumpSelect.onchange = (e) => impressApi.goto(e.target.value);
+    document.getElementById('overviewToggleBtn').onclick = () => {
+      const isOv = document.getElementById('impress').classList.contains('step-overview');
+      impressApi.goto(isOv ? 'step-intro' : 'overview');
+    };
+
+    const drawer = document.getElementById('teachingDrawer');
+    document.getElementById('teachingDrawerBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('drawerCloseBtn').onclick = () => drawer.classList.remove('open');
+
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    document.getElementById('shortcutsBtn').onclick = () => shortcutsModal.classList.add('show');
+    document.getElementById('modalCloseBtn').onclick = () => shortcutsModal.classList.remove('show');
+    shortcutsModal.onclick = (e) => { if (e.target === shortcutsModal) shortcutsModal.classList.remove('show'); };
+
+    const zoomLightbox = document.getElementById('zoomLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.visual-guide img').forEach(img => {
+      img.onclick = () => { lightboxImg.src = img.src; zoomLightbox.classList.add('show'); };
+    });
+    zoomLightbox.onclick = () => zoomLightbox.classList.remove('show');
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === '?' || (e.key === '/' && e.shiftKey)) shortcutsModal.classList.toggle('show');
+      if (e.key === 'o' || e.key === 'O') {
+        const isOv = document.getElementById('impress').classList.contains('step-overview');
+        impressApi.goto(isOv ? 'step-intro' : 'overview');
+      }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); setSlideZoom(slideZoom + 0.1); }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); setSlideZoom(slideZoom - 0.1); }
+      if (e.key === '0') { e.preventDefault(); setSlideZoom(1); }
+    });
+
+    // SLIDE ZOOM IN / OUT
+    let slideZoom = 1;
+    const zoomStage = document.getElementById('zoomStage');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    function setSlideZoom(val) {
+      slideZoom = Math.min(1.6, Math.max(0.5, Math.round(val * 10) / 10));
+      zoomStage.style.transform = `scale(${slideZoom})`;
+      zoomResetBtn.textContent = `${Math.round(slideZoom * 100)}%`;
+    }
+    document.getElementById('zoomInBtn').onclick = () => setSlideZoom(slideZoom + 0.1);
+    document.getElementById('zoomOutBtn').onclick = () => setSlideZoom(slideZoom - 0.1);
+    zoomResetBtn.onclick = () => setSlideZoom(1);
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+        setSlideZoom(slideZoom + (e.deltaY < 0 ? 0.1 : -0.1));
+      }
+    }, { passive: false });
+
+    // REVEAL ANSWERS (STEP 14)
+    document.querySelectorAll('.reveal-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        btn.outerHTML = `<b style="color:#047857">✅ ${btn.dataset.ans}</b>`;
+      };
+    });
+
+    // INTERACTIVE FORMULA SANDBOX (STEP 10)
+    const sbInitial = [
+      { row: 3, name: 'Vở 200 trang Campus', qty: 10, price: 14000 },
+      { row: 4, name: 'Bút gel mực xanh', qty: 5, price: 7000 },
+      { row: 5, name: 'Bút dạ quang Highlight', qty: 3, price: 12000 },
+      { row: 6, name: 'Compa hộp kim loại', qty: 1, price: 45000 }
+    ];
+    let sbItems = sbInitial.map(i => ({ ...i }));
+    let sbRow3Active = false;
+    let sbFilledAll = false;
+    let sbSumActive = false;
+    let sbShowFormulas = false;
+
+    const sbBody = document.getElementById('sbBody');
+    const sbInput = document.getElementById('sbFormulaInput');
+    const sbFeedback = document.getElementById('sbFeedback');
+    const fmtVnd = (n) => n.toLocaleString('vi-VN') + ' ₫';
+
+    function renderSandbox(flashRow = null) {
+      let total = 0;
+      const rowsHtml = sbItems.map((item, idx) => {
+        const hasFormula = (idx === 0 && sbRow3Active) || (idx > 0 && sbFilledAll);
+        const subtotal = item.qty * item.price;
+        if (hasFormula) total += subtotal;
+        const cellContent = hasFormula
+          ? (sbShowFormulas ? `<code style="color:#1d4ed8">=C${item.row}*D${item.row}</code>` : fmtVnd(subtotal))
+          : `<span style="color:#94a3b8;font-weight:500">${idx === 0 ? '(Chưa nhập công thức)' : '—'}</span>`;
+        const flashCls = (flashRow === item.row || flashRow === 'all') ? ' flash' : '';
+        return `
+          <tr>
+            <td class="row-num">${item.row}</td>
+            <td><b>${item.name}</b></td>
+            <td style="text-align:center">
+              <button type="button" class="qty-btn" data-idx="${idx}" data-delta="-1">−</button>
+              <span style="display:inline-block;min-width:34px;font-weight:800">${item.qty}</span>
+              <button type="button" class="qty-btn" data-idx="${idx}" data-delta="1">+</button>
+            </td>
+            <td class="num">${fmtVnd(item.price)}</td>
+            <td class="calc-cell${flashCls}">${cellContent}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const sumContent = sbSumActive
+        ? (sbShowFormulas ? `<code style="color:#1d4ed8">=E3+E4+E5+E6</code>` : fmtVnd(total))
+        : `<span style="color:#94a3b8;font-weight:500">(Chưa tính tổng)</span>`;
+
+      sbBody.innerHTML = rowsHtml + `
+        <tr style="background:#ecfdf5">
+          <td class="row-num">7</td>
+          <td colspan="3" style="text-align:right;font-weight:900;color:#065f46">TỔNG HÓA ĐƠN (Ô E7):</td>
+          <td class="calc-cell${flashRow ? ' flash' : ''}" style="font-size:1rem;color:#065f46">${sumContent}</td>
+        </tr>
+      `;
+
+      sbBody.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.dataset.idx);
+          const delta = Number(btn.dataset.delta);
+          sbItems[idx].qty = Math.max(1, sbItems[idx].qty + delta);
+          renderSandbox(sbItems[idx].row);
+          if (sbRow3Active) showToast('⚡ Số lượng đổi ➔ Thành tiền & Tổng tự cập nhật!');
+        };
+      });
+    }
+
+    function applyE3Formula() {
+      const raw = sbInput.value.trim().toUpperCase().replace(/\s+/g, '');
+      if (raw === '=C3*D3' || raw === '=D3*C3') {
+        sbRow3Active = true;
+        renderSandbox(3);
+        sbFeedback.innerHTML = '✅ <b>Tuyệt vời!</b> Ô <code>E3</code> đã tự tính ra <b>' + fmtVnd(sbItems[0].qty * sbItems[0].price) + '</b>. Giờ hãy bấm nút <b>⬇️ Kéo Fill Handle (E4:E6)</b>!';
+        showToast('✓ Công thức =C3*D3 chính xác!');
+      } else if (!raw.startsWith('=')) {
+        sbFeedback.innerHTML = '❌ <b>Thiếu dấu = ở đầu!</b> Google Sheets cần dấu <code>=</code> để biết đây là công thức. Thử gõ <code>=C3*D3</code> nhé!';
+        showToast('⚠️ Quên dấu = ở đầu công thức!');
+      } else if (raw.includes('X')) {
+        sbFeedback.innerHTML = '❌ <b>Không dùng chữ X cho phép nhân!</b> Hãy dùng dấu sao <code>*</code> (<code>=C3*D3</code>).';
+        showToast('⚠️ Phép nhân phải dùng dấu *!');
+      } else {
+        sbFeedback.innerHTML = '❌ Chưa chuẩn rồi! Gợi ý: Lấy Số lượng (<code>C3</code>) nhân Đơn giá (<code>D3</code>) ➔ gõ <code>=C3*D3</code>.';
+      }
+    }
+
+    document.getElementById('sbApplyBtn').onclick = (e) => { e.stopPropagation(); applyE3Formula(); };
+    sbInput.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') applyE3Formula(); });
+
+    document.getElementById('sbHintBtn').onclick = (e) => {
+      e.stopPropagation();
+      sbInput.value = '=C3*D3';
+      applyE3Formula();
+    };
+
+    document.getElementById('sbFillBtn').onclick = (e) => {
+      e.stopPropagation();
+      if (!sbRow3Active) { sbInput.value = '=C3*D3'; sbRow3Active = true; }
+      sbFilledAll = true;
+      renderSandbox('all');
+      sbFeedback.innerHTML = '✨ <b>Phép màu Fill Handle!</b> Các ô <code>E4:E6</code> đã tự nhận <code>=C4*D4</code>, <code>=C5*D5</code>, <code>=C6*D6</code>. Bấm tiếp <b>➕ Tính Tổng</b> hoặc thử đổi Số lượng <b>+ / −</b>!';
+      showToast('⬇️ Đã kéo Fill Handle xong E4:E6!');
+    };
+
+    document.getElementById('sbSumBtn').onclick = (e) => {
+      e.stopPropagation();
+      if (!sbFilledAll) { sbRow3Active = true; sbFilledAll = true; sbInput.value = '=C3*D3'; }
+      sbSumActive = true;
+      document.getElementById('sbActiveCell').textContent = 'E7';
+      sbInput.value = '=E3+E4+E5+E6';
+      renderSandbox('all');
+      sbFeedback.innerHTML = '🎉 <b>Hoàn chỉnh hóa đơn tự động!</b> Hãy bấm nút <b>+ / −</b> ở bất kỳ món hàng nào để chứng kiến cả Thành tiền lẫn Tổng hóa đơn nhảy số tức thì!';
+      showToast('✓ Đã tính Tổng hóa đơn tại ô E7!');
+    };
+
+    const sbToggleBtn = document.getElementById('sbToggleFormulaBtn');
+    sbToggleBtn.onclick = (e) => {
+      e.stopPropagation();
+      sbShowFormulas = !sbShowFormulas;
+      sbToggleBtn.classList.toggle('on', sbShowFormulas);
+      sbToggleBtn.textContent = sbShowFormulas ? '🔢 Hiện lại Kết quả' : '👁️ Soi công thức (Ctrl+~)';
+      renderSandbox();
+    };
+
+    document.getElementById('sbResetBtn').onclick = (e) => {
+      e.stopPropagation();
+      sbItems = sbInitial.map(i => ({ ...i }));
+      sbRow3Active = false; sbFilledAll = false; sbSumActive = false; sbShowFormulas = false;
+      sbToggleBtn.classList.remove('on');
+      sbToggleBtn.textContent = '👁️ Soi công thức (Ctrl+~)';
+      document.getElementById('sbActiveCell').textContent = 'E3';
+      sbInput.value = '';
+      renderSandbox();
+      sbFeedback.innerHTML = '👉 Bước 1: Gõ <code>=C3*D3</code> vào thanh Formula Bar rồi nhấn Enter!';
+      showToast('↺ Đã đặt lại Sandbox!');
+    };
+    renderSandbox();
+
+    // QUIZ ENGINE (10 QUESTIONS)
+    const quizQuestions = [
+      {
+        question: "Mọi công thức trong Google Sheets BẮT BUỘC phải bắt đầu bằng ký tự nào?",
+        options: [
+          "Dấu cộng (+)",
+          "Dấu bằng (=)",
+          "Dấu thăng (#)",
+          "Dấu đô la ($)"
+        ],
+        answer: 1,
+        explain: "Dấu bằng (=) ở đầu báo cho Google Sheets biết nội dung phía sau là công thức cần tính toán, không phải chữ văn bản."
+      },
+      {
+        question: "Trong Google Sheets, để thực hiện phép NHÂN và phép CHIA, em dùng cặp ký hiệu nào trên bàn phím?",
+        options: [
+          "x và :",
+          "* và /",
+          "× và ÷",
+          "+ và -"
+        ],
+        answer: 1,
+        explain: "Trên bảng tính, phép nhân dùng dấu sao (*) và phép chia dùng dấu gạch chéo (/). Dùng chữ x hoặc dấu : sẽ gây lỗi #ERROR!."
+      },
+      {
+        question: "Tại sao viết =C3*D3 lại thông minh hơn viết =10*14000?",
+        options: [
+          "Vì gõ ngắn hơn 1 ký tự",
+          "Vì khi sửa số lượng ở C3 hoặc đơn giá ở D3, kết quả tự động cập nhật ngay",
+          "Vì Google Sheets không tính được =10*14000",
+          "Vì =C3*D3 sẽ tự động tô màu xanh cho ô"
+        ],
+        answer: 1,
+        explain: "Dùng địa chỉ ô tạo ra công thức động: thay đổi dữ liệu gốc thì mọi kết quả liên quan tự cập nhật tức thì, và kéo được bằng Fill Handle."
+      },
+      {
+        question: "Khi gõ công thức =10 + 5 * 2 vào một ô rồi nhấn Enter, Google Sheets trả về kết quả nào?",
+        options: [
+          "30",
+          "20",
+          "17",
+          "#ERROR!"
+        ],
+        answer: 1,
+        explain: "Theo thứ tự ưu tiên, phép nhân (5 * 2 = 10) được tính trước, sau đó mới cộng 10, kết quả là 20."
+      },
+      {
+        question: "Để tính điểm trung bình của 3 ô B3, C3, D3 bằng 4 phép toán cơ bản, công thức nào ĐÚNG?",
+        options: [
+          "=B3+C3+D3/3",
+          "=(B3+C3+D3)/3",
+          "B3+C3+D3/3",
+          "=(B3+C3+D3):3"
+        ],
+        answer: 1,
+        explain: "Phải bọc tổng trong dấu ngoặc tròn (B3+C3+D3) để máy cộng cả 3 điểm trước, sau đó mới chia (/) cho 3."
+      },
+      {
+        question: "Ô E3 đang có công thức =C3*D3. Khi em dùng Fill Handle kéo từ E3 xuống ô E4, công thức ở E4 sẽ tự động trở thành gì?",
+        options: [
+          "=C3*D3 (giữ nguyên)",
+          "=C4*D4",
+          "=C3*D4",
+          "=D4*E4"
+        ],
+        answer: 1,
+        explain: "Fill Handle tự động điều chỉnh địa chỉ dòng tương ứng khi kéo xuống: dòng 3 tăng thành dòng 4 → =C4*D4."
+      },
+      {
+        question: "Nếu em gõ C3*D3 (quên dấu =) rồi nhấn Enter, chuyện gì sẽ xảy ra?",
+        options: [
+          "Máy vẫn tự hiểu và ra kết quả đúng",
+          "Ô hiển thị nguyên văn dòng chữ C3*D3 (căn trái) chứ không tính toán",
+          "Ô báo lỗi #DIV/0!",
+          "Bảng tính tự động đóng lại"
+        ],
+        answer: 1,
+        explain: "Không có dấu = ở đầu, Google Sheets coi C3*D3 là một chuỗi văn bản (Text) thông thường."
+      },
+      {
+        question: "Ô Thành tiền báo lỗi #VALUE! khi tính =C3*D3. Nguyên nhân phổ biến nhất là gì?",
+        options: [
+          "Cột quá hẹp",
+          "Một trong hai ô C3 hoặc D3 đang chứa chữ (ví dụ gõ 14000đ dính chữ đ)",
+          "Chưa kẻ đường viền cho bảng",
+          "Do kéo Fill Handle quá nhanh"
+        ],
+        answer: 1,
+        explain: "#VALUE! xuất hiện khi công thức toán học gặp phải dữ liệu dạng chữ (như số tiền bị gõ dính chữ 'đ' hoặc dấu chấm sai)."
+      },
+      {
+        question: "Lỗi #DIV/0! trong Google Sheets có ý nghĩa là gì?",
+        options: [
+          "Công thức bị sai tên cột",
+          "Công thức đang thực hiện phép chia cho số 0 hoặc chia cho ô trống",
+          "Số tiền quá lớn vượt quá độ rộng cột",
+          "Quên đóng dấu ngoặc tròn"
+        ],
+        answer: 1,
+        explain: "Trong toán học không thể chia cho 0. Lỗi #DIV/0! báo hiệu mẫu số đang bằng 0 hoặc đang tham chiếu tới một ô chưa nhập số."
+      },
+      {
+        question: "Món hàng có Thành tiền ở ô E3 và tỷ lệ giảm giá (%) ở ô F3. Công thức nào tính đúng số tiền THỰC TRẢ sau khi giảm?",
+        options: [
+          "=E3 - F3",
+          "=E3 * (1 - F3)",
+          "=E3 * F3",
+          "=E3 / F3"
+        ],
+        answer: 1,
+        explain: "Vì 1 tương ứng 100%, giảm F3% nghĩa là phần còn phải trả là (1 - F3). Nhân với giá gốc E3 ta có =E3*(1-F3)."
+      }
+    ];
+
+    let quizIndex = 0, quizScore = 0;
+    let quizAnswered = Array(quizQuestions.length).fill(false);
+    const quizDotsWrap = document.getElementById('quizDotsWrap');
+    quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}">${i + 1}</div>`).join('');
+
+    function renderQuizStep() {
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quizCounterBadge').textContent = `Câu hỏi ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = `${quizIndex + 1}. ${q.question}`;
+      const optionsWrap = document.getElementById('quizOptionsWrap');
+      optionsWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'quiz-btn';
+        btn.innerHTML = `<span class="letter-badge">${letters[idx]}</span> <span>${opt}</span>`;
+        btn.onclick = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } handleAnswer(idx); };
+        optionsWrap.appendChild(btn);
+      });
+      document.getElementById('quizFeedbackBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      document.getElementById('quizStatusHint').textContent = 'Chọn một đáp án đúng nhất để tiếp tục.';
+      document.querySelectorAll('.quiz-dot').forEach((d, i) => d.classList.toggle('current', i === quizIndex));
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (quizAnswered[quizIndex]) return;
+      quizAnswered[quizIndex] = true;
+      const q = quizQuestions[quizIndex];
+      const buttons = document.querySelectorAll('#quizOptionsWrap .quiz-btn');
+      if (chosenIdx === q.answer) {
+        buttons[chosenIdx].classList.add('correct');
+        quizScore++;
+        document.getElementById('quizScoreNumber').textContent = quizScore;
+        document.getElementById(`qDot${quizIndex}`).classList.add('done');
+        showToast('🎉 Chính xác! Tuyệt vời!');
+      } else {
+        buttons[chosenIdx].classList.add('wrong');
+        buttons[q.answer].classList.add('correct');
+        const dot = document.getElementById(`qDot${quizIndex}`);
+        dot.style.background = '#f43f5e'; dot.style.color = '#ffffff';
+        showToast('Chưa chính xác, xem giải thích bên dưới nhé!');
+      }
+      buttons.forEach(b => { b.style.pointerEvents = 'none'; b.disabled = true; });
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      document.getElementById('quizFeedbackText').textContent = q.explain;
+      feedbackBox.style.display = 'flex';
+      feedbackBox.style.background = (chosenIdx === q.answer) ? '#ecfdf5' : '#fff1f2';
+      feedbackBox.style.color = (chosenIdx === q.answer) ? '#065f46' : '#9f1239';
+      feedbackBox.style.border = (chosenIdx === q.answer) ? '1px solid #a7f3d0' : '1px solid #fecdd3';
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (quizIndex === quizQuestions.length - 1) ? '🎉 Xem kết quả chung cuộc' : 'Câu tiếp theo ➔';
+      document.getElementById('quizStatusHint').textContent = 'Bấm nút bên phải để tiếp tục.';
+    }
+
+    const quizNextBtnEl = document.getElementById('quizNextBtn');
+    quizNextBtnEl.onclick = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (quizIndex < quizQuestions.length - 1) { quizIndex++; renderQuizStep(); }
+      else {
+        showToast(`🎉 Hoàn thành xuất sắc với ${quizScore}/${quizQuestions.length} điểm!`);
+        document.getElementById('quizOptionsWrap').innerHTML = `
+          <div style="text-align:center;padding:24px;background:#ecfdf5;border-radius:16px;border:2px solid #6ee7b7">
+            <div style="font-size:2.8rem;margin-bottom:6px">🏆</div>
+            <h3 style="color:#065f46;margin:0 0 8px">Hoàn Thành Thử Thách Buổi 03!</h3>
+            <p style="color:#047857;font-size:1.08rem;margin:0 0 16px">
+              Kết quả: <b>${quizScore} / ${quizQuestions.length}</b> (${Math.round((quizScore / quizQuestions.length) * 100)}%)
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px">
+              <button type="button" class="btn-hud" id="btnRestartQuiz" style="background:#059669;border:none;padding:10px 20px">↺ Làm lại</button>
+              <button type="button" class="btn-hud" onclick="impress().goto('step-summary')" style="background:#0f172a;border:none;padding:10px 20px">Sang Tổng Kết ➔</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('quizFeedbackBox').style.display = 'none';
+        quizNextBtnEl.style.display = 'none';
+        document.getElementById('quizStatusHint').textContent = 'Đã hoàn thành 10/10 câu hỏi!';
+        document.getElementById('btnRestartQuiz').onclick = (re) => {
+          if (re) { re.preventDefault(); re.stopPropagation(); }
+          quizIndex = 0; quizScore = 0; quizAnswered = Array(quizQuestions.length).fill(false);
+          document.getElementById('quizScoreNumber').textContent = '0';
+          quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}">${i + 1}</div>`).join('');
+          renderQuizStep();
+        };
+      }
+    };
+    renderQuizStep();
+  </script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ Bài Tập Thực Hành Buổi 03 (5 Chủ Đề) · Google Sheets THCS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46;
+    }
+    .progress-track { width: 110px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line);
+      background: white; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+    .btn.primary:hover { background: var(--emerald-dark); color: white; }
+
+    .container { max-width: 1020px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 85%); color: white;
+      padding: 32px 36px; border-radius: 24px; margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(6, 78, 59, .2);
+    }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .hero p { margin: 0 0 18px; color: #cbd5e1; max-width: 780px; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-chip {
+      padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); color: #e2e8f0; font-size: 0.78rem; font-weight: 700;
+    }
+    .quick-chip:hover { background: rgba(16,185,129,.3); color: white; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .section h2 { margin: 0; font-size: 1.25rem; color: var(--navy); }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; background: #d1fae5; color: #065f46; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    .task-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .task-item {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 15px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer; transition: 0.15s ease;
+    }
+    .task-item:hover { border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 3px; cursor: pointer; flex-shrink: 0; }
+    .task-item.done { background: var(--emerald-soft); border-color: #6ee7b7; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: middle; }
+    th { background: #d1fae5; color: #065f46; font-weight: 800; }
+    .banner-th { text-align: center !important; background: #059669 !important; color: #ffffff !important; font-size: 0.98rem; letter-spacing: 0.02em; }
+    .num { text-align: right; font-weight: 700; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
+    .fx-cell { text-align: right; font-weight: 800; color: #1d4ed8; background: #eff6ff; font-family: monospace; }
+    .sum-row td { background: #ecfdf5; font-weight: 800; color: #065f46; }
+    .tip-box {
+      margin-top: 12px; padding: 11px 15px; border-radius: 10px;
+      background: #fefce8; border: 1px solid #fde047; font-size: 0.86rem; color: #854d0e; font-weight: 600;
+    }
+
+    .drill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+    .drill-card { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #f8fafc; }
+    .drill-card p { margin: 0 0 10px; font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    .drill-row { display: flex; gap: 8px; align-items: center; }
+    .drill-input {
+      flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      font-family: monospace; font-weight: 700; font-size: 0.9rem;
+    }
+    .drill-status { margin-top: 8px; font-size: 0.82rem; font-weight: 700; min-height: 20px; }
+    .bug-row { cursor: pointer; transition: background 0.15s ease; }
+    .bug-row:hover { background: #fff1f2; }
+    .fix-cell { font-weight: 700; color: var(--emerald-dark); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>📝 Bộ Bài Tập Thực Hành Buổi 03 (5 Chủ Đề)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 10 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-03-bai-tap-2.html">🧋 BT2: Tiệm Trà Sữa</a>
+      <a class="btn" href="buoi-03-cong-thuc-va-4-phep-toan.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">GIAI ĐOẠN 3 · BUỔI 03 · CÔNG THỨC &amp; 4 PHÉP TOÁN</span>
+      <h1>Thực Hành Viết Công Thức Tự Động: 5 Chủ Đề Đời Sống</h1>
+      <p>
+        Em hãy tạo 1 tệp Google Sheets tên <code>B03_Hoa_Don_Va_Cong_Thuc_TenEm</code> gồm <b>4 Sheet Tabs</b> bên dưới để luyện nhuần nhuyễn: quy tắc dấu <code>=</code>, 4 toán tử <code>+ - * /</code>, dấu ngoặc <code>()</code>, kéo <b>Fill Handle</b> và kiểm chứng bảng tính tự nhảy số!
+      </p>
+      <div class="quick-nav">
+        <a class="quick-chip" href="#cd1">1. Hóa đơn Dụng cụ Học tập</a>
+        <a class="quick-chip" href="#cd2">2. Siêu thị Giảm giá (%)</a>
+        <a class="quick-chip" href="#cd3">3. Điểm Trung bình (Dấu ngoặc)</a>
+        <a class="quick-chip" href="#cd4">4. Chia Quỹ Dã ngoại</a>
+        <a class="quick-chip" href="#cd5">5. Luyện Công thức &amp; Sửa lỗi</a>
+      </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 1 -->
+    <section class="section" id="cd1">
+      <div class="section-head">
+        <h2>🛒 Chủ đề 1: Hóa Đơn Mua Dụng Cụ Học Tập Tự Động (Dự án trọng tâm)</h2>
+        <span class="badge">Sheet 1: Hoa_Don_Hoc_Tap · Tab Xanh lá</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Gộp ô <code>A1:E1</code> làm tiêu đề, nhập bảng 5 món đồ (dòng 3–7). Nhớ gõ số thuần ở cột <b>Đơn giá</b> rồi bật định dạng Tiền tệ VNĐ (<code>₫</code>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Tại ô <code>E3</code>, nhập công thức <code>=C3*D3</code> rồi kéo <b>Fill Handle</b> xuống <code>E7</code>. Tính <b>TỔNG HÓA ĐƠN</b> tại <code>E8</code> bằng <code>=E3+E4+E5+E6+E7</code>, nhập <code>250000</code> ở <code>E9</code> và tính <b>Tiền thừa</b> ở <code>E10</code> bằng <code>=E9-E8</code>.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="5" class="banner-th">HÓA ĐƠN MUA DỤNG CỤ HỌC TẬP TỰ ĐỘNG</th></tr>
+          <tr><th style="text-align:center">A · STT</th><th>B · Tên dụng cụ</th><th style="text-align:right">C · Số lượng</th><th style="text-align:right">D · Đơn giá</th><th style="text-align:right">E · Thành tiền (Công thức)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="text-align:center">1</td><td>Vở 200 trang Campus</td><td class="num">10</td><td class="num">14.000 ₫</td><td class="fx-cell">=C3*D3 ➔ 140.000 ₫</td></tr>
+          <tr><td style="text-align:center">2</td><td>Bút gel mực xanh</td><td class="num">5</td><td class="num">7.000 ₫</td><td class="fx-cell">=C4*D4 ➔ 35.000 ₫</td></tr>
+          <tr><td style="text-align:center">3</td><td>Bút dạ quang Highlight</td><td class="num">3</td><td class="num">12.000 ₫</td><td class="fx-cell">=C5*D5 ➔ 36.000 ₫</td></tr>
+          <tr><td style="text-align:center">4</td><td>Bìa kẹp tài liệu A4</td><td class="num">2</td><td class="num">15.000 ₫</td><td class="fx-cell">=C6*D6 ➔ 30.000 ₫</td></tr>
+          <tr><td style="text-align:center">5</td><td>Tẩy bút chì Pentel</td><td class="num">1</td><td class="num">8.000 ₫</td><td class="fx-cell">=C7*D7 ➔ 8.000 ₫</td></tr>
+          <tr class="sum-row"><td colspan="4" style="text-align:right">TỔNG HÓA ĐƠN (Ô E8)</td><td class="fx-cell">=E3+E4+E5+E6+E7 ➔ 249.000 ₫</td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Tiền đưa thu ngân (Ô E9)</td><td class="num">250.000 ₫</td></tr>
+          <tr class="sum-row"><td colspan="4" style="text-align:right">TIỀN THỪA TRẢ LẠI (Ô E10)</td><td class="fx-cell">=E9-E8 ➔ 1.000 ₫</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        🧪 <b>Bài kiểm tra tự động:</b> Sau khi làm xong, em thử sửa Số lượng Vở (ô <code>C3</code>) từ <code>10</code> xuống <code>8</code>. Nếu Tổng hóa đơn tự nhảy thành <code>221.000 ₫</code> và Tiền thừa thành <code>29.000 ₫</code> là em đã thành công 100%!
+      </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 2 -->
+    <section class="section" id="cd2">
+      <div class="section-head">
+        <h2>🏷️ Chủ đề 2: Hóa Đơn Siêu Thị Có Giảm Giá (%)</h2>
+        <span class="badge badge-blue">Sheet 2: Sieu_Thi_Giam_Gia · Tab Xanh dương</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 2 <code>Sieu_Thi_Giam_Gia</code>, nhập 4 sản phẩm (dòng 3–6), định dạng cột <b>Giảm giá</b> theo kiểu Phần trăm (<code>%</code>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Viết 3 cột công thức cho dòng 3 rồi kéo <b>Fill Handle</b> xuống dòng 6: <b>Tạm tính</b> (<code>=B3*C3</code>), <b>Tiền giảm</b> (<code>=D3*E3</code>) và <b>Thực trả</b> (<code>=D3-F3</code> — hoặc thử thách viết gộp <code>=D3*(1-E3)</code>!).</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="7" class="banner-th" style="background:#2563eb !important">SIÊU THỊ MINI · TÍNH GIẢM GIÁ TỰ ĐỘNG</th></tr>
+          <tr><th>A · Sản phẩm</th><th style="text-align:right">B · SL</th><th style="text-align:right">C · Đơn giá</th><th style="text-align:right">D · Tạm tính</th><th style="text-align:right">E · Giảm %</th><th style="text-align:right">F · Tiền giảm</th><th style="text-align:right">G · Thực trả</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sữa tươi lốc 4 hộp</td><td class="num">2</td><td class="num">35.000 ₫</td><td class="fx-cell">70.000 ₫</td><td class="num">10%</td><td class="fx-cell">7.000 ₫</td><td class="fx-cell">63.000 ₫</td></tr>
+          <tr><td>Bánh quy bơ hộp thiếc</td><td class="num">1</td><td class="num">80.000 ₫</td><td class="fx-cell">80.000 ₫</td><td class="num">15%</td><td class="fx-cell">12.000 ₫</td><td class="fx-cell">68.000 ₫</td></tr>
+          <tr><td>Nước ép cam 1 lít</td><td class="num">3</td><td class="num">40.000 ₫</td><td class="fx-cell">120.000 ₫</td><td class="num">5%</td><td class="fx-cell">6.000 ₫</td><td class="fx-cell">114.000 ₫</td></tr>
+          <tr><td>Balo học sinh chống gù</td><td class="num">1</td><td class="num">300.000 ₫</td><td class="fx-cell">300.000 ₫</td><td class="num">20%</td><td class="fx-cell">60.000 ₫</td><td class="fx-cell">240.000 ₫</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 3 -->
+    <section class="section" id="cd3">
+      <div class="section-head">
+        <h2>🎓 Chủ đề 3: Bảng Tính Điểm Trung Bình Môn (Luyện Dấu Ngoặc <code>()</code>)</h2>
+        <span class="badge badge-amber">Sheet 3: Diem_Trung_Binh · Tab Vàng</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 3 <code>Diem_Trung_Binh</code>. Biết quy tắc tính điểm: <b>Điểm Miệng (hệ số 1)</b>, <b>15 phút (hệ số 1)</b>, <b>Giữa kỳ (hệ số 2)</b> ➔ tổng số hệ số là <b>4</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Tại ô <code>E3</code>, viết đúng công thức có ngoặc tròn: <code>=(B3+C3+D3*2)/4</code> rồi kéo Fill Handle xuống <code>E6</code>. Dùng nút <b>Giảm/Tăng chữ số thập phân</b> để hiện 1 chữ số sau dấu phẩy (VD <code>8,8</code>).</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="5" class="banner-th" style="background:#d97706 !important">BẢNG TÍNH ĐIỂM TRUNG BÌNH GIỮA KỲ</th></tr>
+          <tr><th>A · Môn học</th><th style="text-align:right">B · Miệng (HS1)</th><th style="text-align:right">C · 15p (HS1)</th><th style="text-align:right">D · Giữa kỳ (HS2)</th><th style="text-align:right">E · Điểm TB (Công thức)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Toán học</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="fx-cell">=(B3+C3+D3*2)/4 ➔ 8,8</td></tr>
+          <tr><td>Tin học</td><td class="num">10</td><td class="num">9</td><td class="num">10</td><td class="fx-cell">=(B4+C4+D4*2)/4 ➔ 9,8</td></tr>
+          <tr><td>Tiếng Anh</td><td class="num">9</td><td class="num">8</td><td class="num">8,5</td><td class="fx-cell">=(B5+C5+D5*2)/4 ➔ 8,5</td></tr>
+          <tr><td>Ngữ văn</td><td class="num">8</td><td class="num">7,5</td><td class="num">8</td><td class="fx-cell">=(B6+C6+D6*2)/4 ➔ 7,9</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 4 -->
+    <section class="section" id="cd4">
+      <div class="section-head">
+        <h2>🏕️ Chủ đề 4: Chia Tiền Quỹ Dã Ngoại Của Tổ (Luyện Phép Chia <code>/</code>)</h2>
+        <span class="badge badge-purple">Sheet 4: Quy_Da_Ngoai · Tab Tím</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo Sheet 4 <code>Quy_Da_Ngoai</code>. Tổ 1 có <b>8 bạn</b> cùng đi dã ngoại công viên. Nhập 4 khoản chi chung bên dưới.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Tính <b>Tổng chi phí</b> (ô <code>B7</code>) bằng <code>=B3+B4+B5+B6</code>. Sau đó tính <b>Mỗi bạn đóng bao nhiêu tiền</b> tại ô <code>B9</code> bằng phép chia <code>=B7/B8</code>!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="3" class="banner-th" style="background:#7c3aed !important">CHIA CHI PHÍ DÃ NGOẠI TỔ 1</th></tr>
+          <tr><th>A · Khoản chi</th><th style="text-align:right">B · Số tiền / Số lượng</th><th>C · Ghi chú</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vé vào cổng công viên</td><td class="num">240.000 ₫</td><td>30.000 ₫ × 8 bạn</td></tr>
+          <tr><td>Đồ ăn trưa &amp; trái cây</td><td class="num">320.000 ₫</td><td>Mua chung tại siêu thị</td></tr>
+          <tr><td>Nước uống giải khát</td><td class="num">80.000 ₫</td><td>1 thùng nước suối + trà chanh</td></tr>
+          <tr><td>Thuê bạt &amp; dụng cụ trò chơi</td><td class="num">160.000 ₫</td><td>Thuê cả ngày tại quầy</td></tr>
+          <tr class="sum-row"><td>TỔNG CHI PHÍ (Ô B7)</td><td class="fx-cell">=B3+B4+B5+B6 ➔ 800.000 ₫</td><td>Cộng 4 khoản trên</td></tr>
+          <tr><td>Số thành viên tham gia (Ô B8)</td><td class="num">8</td><td>Thử đổi thành 10 bạn xem sao!</td></tr>
+          <tr class="sum-row"><td>MỖI BẠN ĐÓNG (Ô B9)</td><td class="fx-cell">=B7/B8 ➔ 100.000 ₫</td><td>Chia đều tổng chi phí</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHỦ ĐỀ 5: TƯƠNG TÁC -->
+    <section class="section" id="cd5">
+      <div class="section-head">
+        <h2>🧩 Chủ đề 5: Luyện Viết Công Thức &amp; Bác Sĩ Sửa Lỗi (Làm Ngay Trên Web)</h2>
+        <span class="badge">Thực hành tương tác</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Phần 5A · Viết công thức chuẩn:</b> Gõ chính xác công thức Google Sheets cho 6 yêu cầu bên dưới rồi bấm <b>Kiểm tra</b> (không phân biệt chữ hoa/thường).</div></label>
+      </div>
+
+      <div class="drill-grid" id="formulaDrills">
+        <div class="drill-card" data-ans="=C3*D3|=D3*C3">
+          <p>1. Nhân Số lượng (<code>C3</code>) với Đơn giá (<code>D3</code>):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: =...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="=E9-E8">
+          <p>2. Tính tiền thừa: Tiền đưa (<code>E9</code>) trừ Tổng (<code>E8</code>):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: =...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="=(B3+C3)/2|=(C3+B3)/2">
+          <p>3. Tính trung bình cộng của 2 ô <code>B3</code> và <code>C3</code>:</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="Nhớ dấu ngoặc ()...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="=E3*(1-F3)|=(1-F3)*E3">
+          <p>4. Giá thực trả khi giá gốc <code>E3</code> giảm <code>F3</code>% (gộp 1 dòng):</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: =E3*(...)">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="20">
+          <p>5. Kết quả của công thức <code>=10+5*2</code> là số mấy?</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="Gõ kết quả...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans="=C4*D4|=D4*C4">
+          <p>6. Kéo Fill Handle <code>=C3*D3</code> xuống 1 dòng thành gì?</p>
+          <div class="drill-row">
+            <input type="text" class="drill-input" placeholder="VD: =...">
+            <button type="button" class="btn primary check-btn">Kiểm tra</button>
+          </div>
+          <div class="drill-status"></div>
+        </div>
+      </div>
+
+      <div class="task-list" style="margin-top:22px">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Phần 5B · Bác sĩ Công thức:</b> Bấm vào từng lỗi bên dưới để xem nguyên nhân và cách chữa chuẩn!</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Ca bệnh công thức (Bấm để khám)</th><th>Nguyên nhân &amp; Cách chữa chuẩn</th></tr>
+        </thead>
+        <tbody>
+          <tr class="bug-row" data-fix="Quên dấu bằng (=) ở đầu! Nháy đúp ô rồi thêm dấu = vào trước: =C3*D3.">
+            <td>Gõ <code>C3*D3</code> xong nhấn Enter, ô hiện nguyên chữ <code>C3*D3</code></td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+          <tr class="bug-row" data-fix="Do dùng chữ x thay cho dấu sao (*). Sửa lại thành =C3*D3.">
+            <td>Gõ <code>=C3xD3</code> bị báo lỗi <code>#ERROR!</code> hoặc <code>#NAME?</code></td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+          <tr class="bug-row" data-fix="Ô Đơn giá đang bị gõ dính chữ 'đ' (VD 14000đ). Xóa chữ đ, chỉ nhập số 14000 rồi bật Format Tiền tệ.">
+            <td>Viết đúng <code>=C3*D3</code> nhưng ô lại báo <code>#VALUE!</code></td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+          <tr class="bug-row" data-fix="Ô B8 đang bằng 0 hoặc để trống. Nhập số thành viên (VD 8) vào ô B8 là hết lỗi ngay!">
+            <td>Tính chia quỹ <code>=B7/B8</code> bị báo lỗi <code>#DIV/0!</code></td>
+            <td class="fix-cell">❓ Bấm để xem cách chữa</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- RUBRIC -->
+    <section class="section">
+      <h2>🏆 Tự Chấm Điểm Theo Rubric Buổi 03 (Tổng 30 Điểm)</h2>
+      <table>
+        <thead>
+          <tr><th>Tiêu chí đánh giá</th><th style="width:120px;text-align:center">Điểm tối đa</th><th>Mức đạt chuẩn</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Công thức nhân &amp; Fill Handle</td><td style="text-align:center;font-weight:800">10 đ</td><td>Dùng địa chỉ ô (<code>=C3*D3</code>), kéo Fill Handle đúng cho mọi dòng, không gõ số cứng.</td></tr>
+          <tr><td>2. Thứ tự ưu tiên &amp; 4 phép toán</td><td style="text-align:center;font-weight:800">10 đ</td><td>Vận dụng chuẩn <code>+ - * /</code> và ngoặc tròn <code>()</code> ở bảng Điểm TB, Giảm giá, Chia quỹ.</td></tr>
+          <tr><td>3. Tính tự động &amp; Thẩm mỹ</td><td style="text-align:center;font-weight:800">10 đ</td><td>Thử sửa số gốc thì cả bảng tự nhảy đúng; định dạng <code>₫</code>, <code>%</code>, kẻ viền và căn lề sạch đẹp.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+
+    document.querySelectorAll('#formulaDrills .drill-card').forEach(card => {
+      const validAnswers = card.dataset.ans.split('|').map(a => a.toUpperCase());
+      const input = card.querySelector('.drill-input');
+      const btn = card.querySelector('.check-btn');
+      const status = card.querySelector('.drill-status');
+
+      function check() {
+        const val = input.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (!val) {
+          status.textContent = '⚠️ Em hãy gõ câu trả lời trước nhé!';
+          status.style.color = '#d97706';
+          return;
+        }
+        if (validAnswers.includes(val)) {
+          status.textContent = `✅ Chính xác! (${validAnswers[0]})`;
+          status.style.color = '#059669';
+          card.style.borderColor = '#10b981';
+          card.style.background = '#ecfdf5';
+        } else {
+          status.textContent = '❌ Chưa chuẩn rồi! Kiểm tra lại dấu =, toán tử (* /) và dấu ngoặc () nhé.';
+          status.style.color = '#e11d48';
+        }
+      }
+
+      btn.onclick = check;
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    });
+
+    document.querySelectorAll('.bug-row').forEach(row => {
+      row.onclick = () => {
+        row.querySelector('.fix-cell').textContent = '✅ ' + row.dataset.fix;
+        row.style.background = '#ecfdf5';
+      };
+    });
+  </script>
+</body>
+</html>

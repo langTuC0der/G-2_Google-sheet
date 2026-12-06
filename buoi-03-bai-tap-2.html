@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 2 · Quản Lý Tiệm Trà Sữa Học Đường (Buổi 03)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46;
+    }
+    .progress-track { width: 100px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line);
+      background: white; cursor: pointer;
+    }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+
+    .container { max-width: 1060px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%); color: white;
+      padding: 30px 36px; border-radius: 24px; margin-bottom: 24px;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(1.55rem, 3vw, 2.1rem); }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 800px; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .section h2 { margin-top: 0; font-size: 1.25rem; color: var(--navy); }
+    .task-list { display: grid; gap: 9px; }
+    .task-item {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 15px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item input { width: 18px; height: 18px; accent-color: var(--emerald); margin-top: 3px; cursor: pointer; flex-shrink: 0; }
+    .task-item.done { background: var(--emerald-soft); border-color: #6ee7b7; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 10px; vertical-align: middle; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    .banner { background: #0f172a; color: #fbbf24; text-align: center; font-size: 1rem; letter-spacing: 0.03em; }
+    .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fx { text-align: right; font-weight: 800; color: #047857; background: #ecfdf5; font-variant-numeric: tabular-nums; }
+    .sum-row td { background: #fef3c7; font-weight: 900; color: #92400e; }
+    .tip-box {
+      margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; font-size: 0.88rem; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>🧋 Bài Tập 2 · Quản Lý Tiệm Trà Sữa Học Đường (Buổi 03)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 6 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-03-bai-tap.html">📄 Bài tập 1</a>
+      <a class="btn" href="buoi-03-cong-thuc-va-4-phep-toan.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(16,185,129,.25);color:#6ee7b7;padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">GIAI ĐOẠN 3 · BUỔI 03 · THỬ THÁCH KINH DOANH MINI</span>
+      <h1>Quản Lý Gian Hàng Trà Sữa Hội Chợ Xuân Lớp 7</h1>
+      <p>
+        Lớp em mở gian hàng trà sữa gây quỹ thiện nguyện! Hãy dùng <b>4 phép toán <code>+ - * /</code></b>, <b>dấu ngoặc <code>()</code></b> và <b>Fill Handle</b> để tự động tính Doanh thu, Chi phí nguyên liệu, Lợi nhuận từng món và Lợi nhuận chia đều cho 4 tổ!
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B03_Tiem_Tra_Sua_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Lập bảng dữ liệu gốc:</b> Merge <code>A1:G1</code> làm tiêu đề, nhập 5 món nước (dòng 3–7) với 3 cột số liệu: <b>Số ly bán</b> (Cột B), <b>Giá vốn/ly</b> (Cột C), <b>Giá bán/ly</b> (Cột D).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Tính Tổng Doanh thu (Cột E):</b> Tại ô <code>E3</code> viết <code>=B3*D3</code> rồi kéo Fill Handle xuống <code>E7</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Tính Tổng Chi phí vốn (Cột F):</b> Tại ô <code>F3</code> viết <code>=B3*C3</code> rồi kéo Fill Handle xuống <code>F7</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Tính Lợi nhuận mỗi món (Cột G):</b> Tại ô <code>G3</code> viết <code>=E3-F3</code> (hoặc thử thách dùng dấu ngoặc: <code>=B3*(D3-C3)</code>!) rồi kéo Fill Handle xuống <code>G7</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Dòng Tổng cộng (Dòng 8):</b> Tính tổng cột E, F, G bằng phép cộng <code>=E3+E4+E5+E6+E7</code> (tương tự cho F8 và G8).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Chia quỹ từ thiện &amp; Tính lãi trung bình/ly:</b> Ô <code>G9</code> tính <b>Mỗi tổ góp quỹ (4 tổ)</b> bằng <code>=G8/4</code>. Ô <code>G10</code> tính <b>Tiền lãi trung bình 1 ly</b> bằng <code>=G8/(B3+B4+B5+B6+B7)</code>!</div></label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Kết Quả Mong Đợi</h2>
+      <table>
+        <thead>
+          <tr><th colspan="7" class="banner">BÁO CÁO DOANH THU &amp; LỢI NHUẬN GIAN HÀNG TRÀ SỮA LỚP 7</th></tr>
+          <tr>
+            <th>A · Tên món</th>
+            <th style="text-align:right">B · Số ly</th>
+            <th style="text-align:right">C · Giá vốn</th>
+            <th style="text-align:right">D · Giá bán</th>
+            <th style="text-align:right">E · Doanh thu (=B*D)</th>
+            <th style="text-align:right">F · Chi phí (=B*C)</th>
+            <th style="text-align:right">G · Lợi nhuận (=E-F)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Trà sữa trân châu đường đen</td><td class="num">25</td><td class="num">12.000 ₫</td><td class="num">25.000 ₫</td><td class="fx">625.000 ₫</td><td class="fx">300.000 ₫</td><td class="fx">325.000 ₫</td></tr>
+          <tr><td>Trà đào cam sả</td><td class="num">20</td><td class="num">10.000 ₫</td><td class="num">22.000 ₫</td><td class="fx">440.000 ₫</td><td class="fx">200.000 ₫</td><td class="fx">240.000 ₫</td></tr>
+          <tr><td>Matcha kem cheese</td><td class="num">15</td><td class="num">14.000 ₫</td><td class="num">28.000 ₫</td><td class="fx">420.000 ₫</td><td class="fx">210.000 ₫</td><td class="fx">210.000 ₫</td></tr>
+          <tr><td>Trà chanh mật ong</td><td class="num">30</td><td class="num">6.000 ₫</td><td class="num">15.000 ₫</td><td class="fx">450.000 ₫</td><td class="fx">180.000 ₫</td><td class="fx">270.000 ₫</td></tr>
+          <tr><td>Sữa tươi trân châu</td><td class="num">10</td><td class="num">11.000 ₫</td><td class="num">24.000 ₫</td><td class="fx">240.000 ₫</td><td class="fx">110.000 ₫</td><td class="fx">130.000 ₫</td></tr>
+          <tr class="sum-row">
+            <td colspan="4" style="text-align:right">TỔNG CỘNG (DÒNG 8):</td>
+            <td style="text-align:right">2.175.000 ₫</td>
+            <td style="text-align:right">1.000.000 ₫</td>
+            <td style="text-align:right">1.175.000 ₫</td>
+          </tr>
+          <tr>
+            <td colspan="6" style="text-align:right;font-weight:700">Mỗi tổ đóng góp quỹ thiện nguyện (4 tổ · Ô G9 = <code>=G8/4</code>):</td>
+            <td class="fx">293.750 ₫</td>
+          </tr>
+          <tr>
+            <td colspan="6" style="text-align:right;font-weight:700">Lợi nhuận trung bình mỗi ly (100 ly · Ô G10 = <code>=G8/(B3+B4+B5+B6+B7)</code>):</td>
+            <td class="fx">11.750 ₫</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        🚀 <b>Thử thách Tư duy Chủ tiệm:</b> Nếu em giảm giá bán <i>Trà sữa trân châu đường đen</i> (ô <code>D3</code>) xuống còn <code>22.000 ₫</code> nhưng bán được nhiều hơn thành <b>35 ly</b> (ô <code>B3</code>), Tổng lợi nhuận cả gian hàng (ô <code>G8</code>) tăng lên hay giảm đi? Hãy sửa trực tiếp trên bảng Google Sheets của em để tìm câu trả lời trong 1 giây!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+  </script>
+</body>
+</html>

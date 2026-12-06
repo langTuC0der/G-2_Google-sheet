@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="100%">
+  <rect x="16" y="16" width="848" height="318" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="54" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#0f172a">Giải Phẫu Một Công Thức Chuẩn Trong Google Sheets</text>
+
+  <!-- Formula Bar mockup -->
+  <rect x="40" y="74" width="800" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="74" width="84" height="48" rx="10" fill="#e2e8f0"/>
+  <text x="82" y="104" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#0f172a">E3</text>
+  <text x="150" y="104" font-family="Georgia, serif" font-style="italic" font-size="19" font-weight="700" fill="#64748b">fx</text>
+  <line x1="184" y1="84" x2="184" y2="112" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Formula tokens highlighted -->
+  <rect x="204" y="83" width="34" height="30" rx="7" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="221" y="104" text-anchor="middle" font-family="monospace" font-size="19" font-weight="900" fill="#b91c1c">=</text>
+
+  <rect x="252" y="83" width="54" height="30" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="279" y="104" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#1d4ed8">C3</text>
+
+  <rect x="320" y="83" width="38" height="30" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="339" y="105" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#b45309">*</text>
+
+  <rect x="372" y="83" width="54" height="30" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="399" y="104" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#6d28d9">D3</text>
+
+  <text x="456" y="103" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#059669">➔ Nhấn Enter ➔ Ô E3 hiện kết quả: 140.000 ₫</text>
+
+  <!-- Callout arrows & cards -->
+  <line x1="221" y1="113" x2="140" y2="152" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="279" y1="113" x2="360" y2="152" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="339" y1="113" x2="565" y2="152" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="399" y1="113" x2="740" y2="152" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Card 1 -->
+  <rect x="40" y="156" width="190" height="150" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <rect x="54" y="170" width="112" height="24" rx="12" fill="#e11d48"/>
+  <text x="110" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">1. DẤU BẰNG (=)</text>
+  <text x="54" y="216" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#9f1239">Bắt buộc đứng đầu!</text>
+  <text x="54" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">Báo cho Sheets biết:</text>
+  <text x="54" y="256" font-family="Inter, sans-serif" font-size="12" fill="#475569">"Hãy TÍNH TOÁN đi,</text>
+  <text x="54" y="274" font-family="Inter, sans-serif" font-size="12" fill="#475569">đừng coi là chữ!"</text>
+
+  <!-- Card 2 -->
+  <rect x="245" y="156" width="190" height="150" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="259" y="170" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="323" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">2. ĐỊA CHỈ Ô (C3)</text>
+  <text x="259" y="216" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1e40af">Ô chứa Số lượng</text>
+  <text x="259" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">Không gõ cứng số 10.</text>
+  <text x="259" y="256" font-family="Inter, sans-serif" font-size="12" fill="#475569">Khi sửa số ở C3,</text>
+  <text x="259" y="274" font-family="Inter, sans-serif" font-size="12" fill="#475569">kết quả tự cập nhật!</text>
+
+  <!-- Card 3 -->
+  <rect x="450" y="156" width="190" height="150" rx="14" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+  <rect x="464" y="170" width="112" height="24" rx="12" fill="#d97706"/>
+  <text x="520" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">3. TOÁN TỬ (*)</text>
+  <text x="464" y="216" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#92400e">Phép tính máy tính</text>
+  <text x="464" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">Cộng (+), Trừ (-),</text>
+  <text x="464" y="256" font-family="Inter, sans-serif" font-size="12" fill="#475569">Nhân (*) và Chia (/).</text>
+  <text x="464" y="274" font-family="Inter, sans-serif" font-size="12" fill="#b45309" font-weight="700">Không dùng chữ x!</text>
+
+  <!-- Card 4 -->
+  <rect x="655" y="156" width="185" height="150" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="669" y="170" width="128" height="24" rx="12" fill="#7c3aed"/>
+  <text x="733" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">4. ĐỊA CHỈ Ô (D3)</text>
+  <text x="669" y="216" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#5b21b6">Ô chứa Đơn giá</text>
+  <text x="669" y="238" font-family="Inter, sans-serif" font-size="12" fill="#475569">Bấm chuột trực tiếp</text>
+  <text x="669" y="256" font-family="Inter, sans-serif" font-size="12" fill="#475569">vào ô D3 để tránh</text>
+  <text x="669" y="274" font-family="Inter, sans-serif" font-size="12" fill="#475569">gõ nhầm tọa độ.</text>
+</svg>
