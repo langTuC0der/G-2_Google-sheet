@@ -91,7 +91,7 @@
       <span style="background:rgba(245,158,11,.25);color:#fde68a;padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">MỨC ĐỘ 2 · VẬN DỤNG · BUỔI 04</span>
       <h1>Thống Kê Gian Hàng Sách Cũ &amp; Chấm Công Cộng Tác Viên</h1>
       <p>
-        Kết hợp kỹ năng nhân công thức của <b>Buổi 03</b> (<code>=B3*C3</code>) với <b>Bộ 5 Hàm kinh điển</b> của <b>Buổi 04</b>, đặc biệt phân biệt chuẩn xác giữa <code>COUNT</code> và <code>COUNTA</code> trên dữ liệu chấm công hỗn hợp!
+        Kết hợp kỹ năng nhân công thức của <b>Buổi 03</b> với <b>Bộ 5 Hàm kinh điển</b> của <b>Buổi 04</b>, đặc biệt phân biệt chuẩn xác giữa đếm số và đếm mọi ô có dữ liệu trên bảng chấm công hỗn hợp!
       </p>
     </section>
 
@@ -99,11 +99,11 @@
       <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B04_VanDung_SachCu_TenEm</code>)</h2>
       <div class="task-list">
         <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Lập bảng 6 Cộng tác viên (dòng 3–8):</b> Nhập Họ tên (A), Số quyển bán (B), Đơn giá (C) và Số buổi trực (E). Lưu ý: ở cột E, Hoàng Dũng ghi chữ <code>"Xin nghỉ"</code>, còn Quốc Khánh <b>để trống</b>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Tính Doanh thu từng bạn (Cột D):</b> Tại ô <code>D3</code> viết <code>=B3*C3</code> rồi kéo Fill Handle xuống <code>D8</code>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Dòng Tổng cộng (Dòng 9):</b> Dùng <code>=SUM(B3:B8)</code> tính Tổng số quyển và <code>=SUM(D3:D8)</code> tính Tổng doanh thu cả gian hàng.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Phân tích Doanh thu (Dòng 10–12):</b> Tính <b>Doanh thu TB/người</b> (<code>=AVERAGE(D3:D8)</code>), <b>Doanh thu cao nhất</b> (<code>=MAX(D3:D8)</code>) và <b>Thấp nhất</b> (<code>=MIN(D3:D8)</code>).</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Phân biệt <code>COUNT</code> vs <code>COUNTA</code> (Dòng 13–14):</b> Dùng <code>=COUNT(E3:E8)</code> đếm số CTV <b>có đi trực</b> (ra <b>4</b>) và <code>=COUNTA(E3:E8)</code> đếm số CTV <b>đã phản hồi trạng thái</b> (ra <b>5</b>).</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Đếm tổng nhân sự (Dòng 15):</b> Dùng <code>=COUNTA(A3:A8)</code> để đếm tổng số CTV đăng ký theo cột Họ tên (ra <b>6</b>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Tính Doanh thu từng bạn (Cột D):</b> Tại ô <code>D3</code> viết công thức lấy Số quyển nhân Đơn giá rồi kéo Fill Handle xuống <code>D8</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Dòng Tổng cộng (Dòng 9):</b> Dùng hàm tính tổng cho cột Số quyển (<code>B3:B8</code>) và cột Doanh thu (<code>D3:D8</code>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Phân tích Doanh thu (Dòng 10–12):</b> Dùng các hàm thống kê thích hợp để tính <b>Doanh thu TB/người</b>, <b>Doanh thu cao nhất</b> và <b>Thấp nhất</b> của vùng <code>D3:D8</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Thống kê trạng thái trực (Dòng 13–14):</b> Ở vùng <code>E3:E8</code>, viết hàm đếm số CTV <b>có đi trực</b> (chỉ đếm số, ra <b>4</b>) và hàm đếm số CTV <b>đã phản hồi trạng thái</b> (kể cả chữ <code>"Xin nghỉ"</code>, ra <b>5</b>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Đếm tổng nhân sự (Dòng 15):</b> Viết hàm đếm tổng số CTV đăng ký dựa theo cột Họ tên <code>A3:A8</code> (ra <b>6</b>).</div></label>
       </div>
     </section>
 
@@ -116,7 +116,7 @@
             <th>A · Họ tên CTV</th>
             <th style="text-align:right">B · Số quyển</th>
             <th style="text-align:right">C · Đơn giá</th>
-            <th style="text-align:right">D · Doanh thu (=B*C)</th>
+            <th style="text-align:right">D · Doanh thu</th>
             <th style="text-align:right">E · Buổi trực</th>
           </tr>
         </thead>
@@ -134,12 +134,12 @@
             <td style="text-align:right">1.500.000 ₫</td>
             <td style="text-align:right">20</td>
           </tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Doanh thu trung bình mỗi CTV (<code>=AVERAGE(D3:D8)</code>):</td><td class="fx">250.000 ₫</td><td></td></tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Doanh thu cao nhất (<code>=MAX(D3:D8)</code>):</td><td class="fx">300.000 ₫</td><td></td></tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Doanh thu thấp nhất (<code>=MIN(D3:D8)</code>):</td><td class="fx">150.000 ₫</td><td></td></tr>
-          <tr><td colspan="4" style="text-align:right;font-weight:700">Số CTV có đi trực (<code>=COUNT(E3:E8)</code>):</td><td class="fx">4</td></tr>
-          <tr><td colspan="4" style="text-align:right;font-weight:700">Số CTV đã báo trạng thái (<code>=COUNTA(E3:E8)</code>):</td><td class="fx">5</td></tr>
-          <tr><td colspan="4" style="text-align:right;font-weight:700">Tổng số CTV đăng ký theo Họ tên (<code>=COUNTA(A3:A8)</code>):</td><td class="fx">6</td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Doanh thu trung bình mỗi CTV (Dòng 10):</td><td class="fx">250.000 ₫</td><td></td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Doanh thu cao nhất (Dòng 11):</td><td class="fx">300.000 ₫</td><td></td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Doanh thu thấp nhất (Dòng 12):</td><td class="fx">150.000 ₫</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Số CTV có đi trực (Dòng 13):</td><td class="fx">4</td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Số CTV đã báo trạng thái (Dòng 14):</td><td class="fx">5</td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Tổng số CTV đăng ký theo Họ tên (Dòng 15):</td><td class="fx">6</td></tr>
         </tbody>
       </table>
       <div class="tip-box">

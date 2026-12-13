@@ -98,11 +98,11 @@
       <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B04_Kho_GiaiDau_TenEm</code>)</h2>
       <div class="task-list">
         <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Nhập bảng điểm 5 tuyển thủ × 5 vòng đấu (<code>B3:F7</code>):</b> Nhập đúng 3 tình huống đặc biệt: Bảo vòng 2 bị <code>0</code> điểm; Chi vòng 3 ghi chữ <code>"Vắng"</code>; Dũng vòng 4 <b>để trống</b>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Đếm số trận hợp lệ (Cột G):</b> Tại <code>G3</code> dùng <code>=COUNT(B3:F3)</code> rồi kéo xuống <code>G7</code>. Quan sát: Bảo vẫn tính là <b>5 trận</b> (vì <code>0</code> là số), Chi và Dũng là <b>4 trận</b>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Tính Tổng điểm (Cột H):</b> Tại <code>H3</code> dùng <code>=SUM(B3:F3)</code> rồi kéo Fill Handle xuống <code>H7</code>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Công thức Boss — Điểm TB loại bỏ 1 trận thấp nhất (Cột I):</b> Luật giải cho phép bỏ 1 trận điểm thấp nhất của mỗi tuyển thủ! Tại ô <code>I3</code> viết công thức: <code>=(SUM(B3:F3)-MIN(B3:F3))/(COUNT(B3:F3)-1)</code> rồi kéo xuống <code>I7</code> và làm tròn 1 số thập phân.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Thống kê Chênh lệch Top 1 &amp; Top cuối (Dòng 8–10):</b> Ở cột I, tính <b>Điểm TB cao nhất giải</b> (<code>=MAX(I3:I7)</code>), <b>Thấp nhất</b> (<code>=MIN(I3:I7)</code>) và <b>Khoảng cách Top 1 – Top cuối</b> bằng <code>=MAX(I3:I7)-MIN(I3:I7)</code>!</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Kiểm toán toàn bảng <code>B3:F7</code> (Dòng 11–12):</b> Dùng <code>=COUNTA(B3:F7)</code> đếm tổng số ô đã nhập dữ liệu kể cả <code>"Vắng"</code> (ra <b>24</b>) và <code>=COUNT(B3:F7)</code> đếm số ô có điểm số hợp lệ (ra <b>23</b>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Đếm số trận hợp lệ (Cột G):</b> Tại <code>G3</code> viết hàm đếm số trận có điểm số ở vùng <code>B3:F3</code> rồi kéo xuống <code>G7</code>. Quan sát: Bảo vẫn tính là <b>5 trận</b> (vì <code>0</code> là số), Chi và Dũng là <b>4 trận</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Tính Tổng điểm (Cột H):</b> Tại <code>H3</code> viết hàm tính tổng điểm của 5 vòng đấu (<code>B3:F3</code>) rồi kéo Fill Handle xuống <code>H7</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Công thức Boss — Điểm TB loại bỏ 1 trận thấp nhất (Cột I):</b> Luật giải cho phép bỏ 1 trận điểm thấp nhất của mỗi tuyển thủ! Tại ô <code>I3</code>, hãy tự viết 1 công thức duy nhất kết hợp các hàm + dấu ngoặc <code>()</code> để lấy <b>(Tổng điểm − Điểm thấp nhất) ÷ (Số trận hợp lệ − 1)</b>, rồi kéo xuống <code>I7</code> và làm tròn 1 số thập phân.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Thống kê Chênh lệch Top 1 &amp; Top cuối (Dòng 8–10):</b> Ở cột I, tính <b>Điểm TB cao nhất giải</b>, <b>Thấp nhất</b> và dùng công thức hiệu để tính <b>Khoảng cách Top 1 – Top cuối</b>!</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Kiểm toán toàn bảng <code>B3:F7</code> (Dòng 11–12):</b> Viết hàm đếm tổng số ô đã nhập dữ liệu kể cả <code>"Vắng"</code> (ra <b>24</b>) và hàm đếm số ô có điểm số hợp lệ (ra <b>23</b>) trong vùng <code>B3:F7</code>.</div></label>
       </div>
     </section>
 
@@ -129,11 +129,11 @@
           <tr><td>Chi (Nova)</td><td class="num">95</td><td class="num">85</td><td class="num" style="color:#d97706">Vắng</td><td class="num">90</td><td class="num">90</td><td class="fx">4</td><td class="fx">360</td><td class="fx">91.7</td></tr>
           <tr><td>Dũng (Flash)</td><td class="num">65</td><td class="num">75</td><td class="num">85</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="num">75</td><td class="fx">4</td><td class="fx">300</td><td class="fx">78.3</td></tr>
           <tr><td>Hà (Phoenix)</td><td class="num">88</td><td class="num">92</td><td class="num">80</td><td class="num">84</td><td class="num">96</td><td class="fx">5</td><td class="fx">440</td><td class="fx">90.0</td></tr>
-          <tr><td colspan="8" style="text-align:right;font-weight:700">Điểm TB xét hạng cao nhất giải (<code>=MAX(I3:I7)</code>):</td><td class="fx">91.7</td></tr>
-          <tr><td colspan="8" style="text-align:right;font-weight:700">Điểm TB xét hạng thấp nhất giải (<code>=MIN(I3:I7)</code>):</td><td class="fx">78.3</td></tr>
-          <tr><td colspan="8" style="text-align:right;font-weight:700">Chênh lệch Top 1 &amp; Top cuối (<code>=MAX(I3:I7)-MIN(I3:I7)</code>):</td><td class="fx">13.3</td></tr>
-          <tr><td colspan="8" style="text-align:right;font-weight:700">Tổng ô đã ghi nhận dữ liệu trong <code>B3:F7</code> (<code>=COUNTA(B3:F7)</code>):</td><td class="fx">24</td></tr>
-          <tr><td colspan="8" style="text-align:right;font-weight:700">Tổng lượt trận có điểm số hợp lệ trong <code>B3:F7</code> (<code>=COUNT(B3:F7)</code>):</td><td class="fx">23</td></tr>
+          <tr><td colspan="8" style="text-align:right;font-weight:700">Điểm TB xét hạng cao nhất giải (Dòng 8):</td><td class="fx">91.7</td></tr>
+          <tr><td colspan="8" style="text-align:right;font-weight:700">Điểm TB xét hạng thấp nhất giải (Dòng 9):</td><td class="fx">78.3</td></tr>
+          <tr><td colspan="8" style="text-align:right;font-weight:700">Chênh lệch Top 1 &amp; Top cuối (Dòng 10):</td><td class="fx">13.3</td></tr>
+          <tr><td colspan="8" style="text-align:right;font-weight:700">Tổng ô đã ghi nhận dữ liệu trong <code>B3:F7</code> (Dòng 11):</td><td class="fx">24</td></tr>
+          <tr><td colspan="8" style="text-align:right;font-weight:700">Tổng lượt trận có điểm số hợp lệ trong <code>B3:F7</code> (Dòng 12):</td><td class="fx">23</td></tr>
         </tbody>
       </table>
       <div class="tip-box">

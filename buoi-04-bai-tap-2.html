@@ -99,10 +99,10 @@
       <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B04_CoBan_ChiTieuTuan_TenEm</code>)</h2>
       <div class="task-list">
         <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Nhập bảng dữ liệu:</b> Tạo bảng 7 ngày từ <b>Thứ 2 đến Chủ nhật</b> (dòng 3–9) gồm 3 cột: <b>Ngày</b> (Cột A), <b>Tiền ăn sáng</b> (Cột B), <b>Tiền mua đồ dùng/vặt</b> (Cột C). Riêng Chủ nhật ăn sáng ở nhà nên ô <code>B9</code> <b>để trống</b>!</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Tính Tổng chi mỗi ngày (Cột D):</b> Tại ô <code>D3</code> dùng <code>=SUM(B3:C3)</code> rồi kéo Fill Handle xuống <code>D9</code>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Dùng AutoSum <code>Σ</code> tính Tổng tuần (Dòng 10):</b> Bôi đen <code>B3:B9</code> + ô <code>B10</code> rồi bấm <code>Σ ➔ SUM</code>. Làm tương tự cho <code>C10</code> và <code>D10</code>.</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Thống kê Trung bình, Cao nhất, Thấp nhất (Dòng 11–13):</b> Ở cột D, tính <b>Chi tiêu TB/ngày</b> (<code>=AVERAGE(D3:D9)</code>), <b>Ngày tiêu nhiều nhất</b> (<code>=MAX(D3:D9)</code>), <b>Ngày tiêu ít nhất</b> (<code>=MIN(D3:D9)</code>).</div></label>
-        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Đếm số ngày có mua ăn sáng (Dòng 14):</b> Tại ô <code>D14</code> viết <code>=COUNT(B3:B9)</code> để kiểm tra xem trong tuần có mấy ngày mua ăn sáng bên ngoài (kết quả phải ra <b>6</b>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Tính Tổng chi mỗi ngày (Cột D):</b> Tại ô <code>D3</code> viết hàm tính tổng tiền Ăn sáng và Đồ dùng/vặt rồi kéo Fill Handle xuống <code>D9</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Dùng AutoSum <code>Σ</code> tính Tổng tuần (Dòng 10):</b> Bôi đen <code>B3:B9</code> + ô <code>B10</code> rồi bấm nút <code>Σ</code> để tính tổng. Làm tương tự cho <code>C10</code> và <code>D10</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Thống kê Trung bình, Cao nhất, Thấp nhất (Dòng 11–13):</b> Ở cột D, dùng hàm thích hợp để tính <b>Chi tiêu TB/ngày</b>, <b>Ngày tiêu nhiều nhất</b> và <b>Ngày tiêu ít nhất</b> (vùng <code>D3:D9</code>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Đếm số ngày có mua ăn sáng (Dòng 14):</b> Tại ô <code>D14</code> viết hàm đếm số ngày có nhập số tiền ăn sáng ở vùng <code>B3:B9</code> (kết quả phải ra <b>6</b>).</div></label>
       </div>
     </section>
 
@@ -115,7 +115,7 @@
             <th>A · Ngày</th>
             <th style="text-align:right">B · Ăn sáng</th>
             <th style="text-align:right">C · Đồ dùng / Vặt</th>
-            <th style="text-align:right">D · Tổng ngày (=SUM)</th>
+            <th style="text-align:right">D · Tổng ngày</th>
           </tr>
         </thead>
         <tbody>
@@ -132,10 +132,10 @@
             <td style="text-align:right">85.000 ₫</td>
             <td style="text-align:right">210.000 ₫</td>
           </tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Chi tiêu trung bình mỗi ngày (<code>=AVERAGE(D3:D9)</code>):</td><td class="fx">30.000 ₫</td></tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Ngày tiêu nhiều nhất (<code>=MAX(D3:D9)</code>):</td><td class="fx">55.000 ₫</td></tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Ngày tiêu ít nhất (<code>=MIN(D3:D9)</code>):</td><td class="fx">10.000 ₫</td></tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700">Số ngày mua ăn sáng bên ngoài (<code>=COUNT(B3:B9)</code>):</td><td class="fx">6</td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Chi tiêu trung bình mỗi ngày (Dòng 11):</td><td class="fx">30.000 ₫</td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Ngày tiêu nhiều nhất (Dòng 12):</td><td class="fx">55.000 ₫</td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Ngày tiêu ít nhất (Dòng 13):</td><td class="fx">10.000 ₫</td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Số ngày mua ăn sáng bên ngoài (Dòng 14):</td><td class="fx">6</td></tr>
         </tbody>
       </table>
       <div class="tip-box">
