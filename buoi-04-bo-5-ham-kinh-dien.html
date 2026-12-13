@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buổi 04: Bộ 5 Hàm Kinh Điển (SUM, AVERAGE, MAX, MIN, COUNT) · GĐ3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --teal-600: #0d9488;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --amber-500: #f59e0b;
+      --rose-500: #f43f5e;
+      --purple-600: #7c3aed;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-dark-bg: rgba(15, 23, 42, 0.95);
+      --radius-step: 26px;
+      --shadow-step: 0 25px 70px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 32px 85px rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #064e3b 0%, #0f172a 55%, #020617 100%);
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald-500); outline-offset: 2px; }
+
+    .impress-enabled { pointer-events: none; }
+    .impress-enabled #impress,
+    .impress-enabled .step,
+    .impress-enabled .hud,
+    .impress-enabled button,
+    .impress-enabled a,
+    .impress-enabled input,
+    .impress-enabled select,
+    .impress-enabled .modal,
+    .impress-enabled .drawer,
+    .impress-enabled .interactive-box { pointer-events: auto; }
+
+    #zoomStage {
+      position: fixed; inset: 0; pointer-events: none;
+      transform-origin: center center; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .zoom-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+    .zoom-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #ffffff; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; display: grid; place-items: center; transition: background 0.15s ease;
+    }
+    .zoom-btn:hover { background: var(--emerald-600); }
+    .zoom-label {
+      min-width: 48px; text-align: center; font-size: 0.8rem; font-weight: 800; color: #6ee7b7;
+      cursor: pointer; padding: 4px 6px; border-radius: 99px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .zoom-label:hover { background: rgba(16, 185, 129, 0.28); }
+    #impress { width: 100vw; height: 100vh; }
+
+    .step {
+      position: relative; width: 1100px; min-height: 640px; padding: 40px 48px; margin: 0 auto;
+      border-radius: var(--radius-step); background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: var(--shadow-step);
+      opacity: 0.16; filter: blur(1.5px);
+      transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+      display: flex; flex-direction: column; justify-content: center; cursor: default;
+    }
+    .step.active { opacity: 1; filter: none; box-shadow: var(--shadow-hover); }
+    .step.dark { background: var(--card-dark-bg); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .step.dark h1, .step.dark h2, .step.dark h3 { color: #ffffff; }
+    .step.dark p { color: #cbd5e1; }
+
+    #impress.step-overview .step { opacity: 0.88 !important; filter: none !important; cursor: pointer !important; }
+    #impress.step-overview .step:hover { transform: scale(1.04); border-color: var(--emerald-500); }
+    #overview.step {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      min-height: auto !important; padding: 0 !important; opacity: 1 !important; filter: none !important;
+      pointer-events: none !important;
+    }
+    .overview-banner {
+      top: 72px; left: 50%; transform: translateX(-50%);
+      display: none; text-align: center; width: min(860px, 92vw); padding: 14px 22px;
+      border-radius: 18px; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(16, 185, 129, 0.45); color: white; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    body.impress-on-overview .overview-banner { display: block; }
+
+    h1, h2, h3, h4 { margin-top: 0; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: 2.5rem; font-weight: 900; }
+    h2 { font-size: 1.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    h3 { font-size: 1.24rem; font-weight: 700; color: var(--navy-800); }
+    p { margin-top: 0; line-height: 1.6; color: var(--ink-soft); font-size: 1.02rem; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.92em; }
+    .step.dark code { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    kbd {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      font-family: monospace; font-size: 0.85em; font-weight: 700; color: var(--navy-900);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--emerald-600); margin-bottom: 10px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 99px; background: var(--emerald-500); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .step.dark .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+    .badge-emerald { background: var(--emerald-100); color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+    #impress .step .substep { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    #impress .step .substep.substep-visible { opacity: 1; transform: translateY(0); }
+
+    /* Fixed HUD */
+    .hud { position: fixed; z-index: 1000; pointer-events: auto; }
+    .hud-header {
+      top: 0; left: 0; right: 0; height: 62px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff;
+    }
+    .hud-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--emerald-600);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
+    }
+    .brand-title { font-size: 0.92rem; font-weight: 800; }
+    .brand-title span { display: block; font-size: 0.72rem; font-weight: 500; color: #6ee7b7; }
+    .hud-progress-wrap { flex: 1; max-width: 420px; margin: 0 24px; display: flex; flex-direction: column; gap: 5px; }
+    .hud-progress-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; }
+    .hud-progress-meta span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-progress-bar { height: 6px; background: rgba(255, 255, 255, 0.15); border-radius: 99px; overflow: hidden; }
+    .hud-progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.4s ease; }
+
+    .hud-top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-hud {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff; padding: 7px 13px; border-radius: 9px; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-hud:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-hud.active { background: var(--emerald-600); border-color: var(--emerald-500); }
+
+    .hud-bottom-bar {
+      bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .nav-arrow-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08); color: white; font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .nav-arrow-btn:hover { background: var(--emerald-600); }
+    .slide-badge-indicator { color: #e2e8f0; font-size: 0.84rem; font-weight: 800; min-width: 72px; text-align: center; }
+    .hud-select {
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 99px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; max-width: 240px;
+    }
+    .hud-select option { background: #0f172a; color: #ffffff; }
+
+    /* Formula Sandbox */
+    .fx-bar {
+      display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; margin-bottom: 8px;
+    }
+    .fx-namebox {
+      padding: 5px 12px; border-radius: 7px; background: #e2e8f0; font-family: monospace;
+      font-weight: 800; font-size: 0.88rem; color: var(--navy-900);
+    }
+    .fx-symbol { font-family: Georgia, serif; font-style: italic; font-weight: 800; color: var(--muted); font-size: 1.05rem; }
+    .fx-input {
+      flex: 1; padding: 6px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+      font-family: monospace; font-size: 0.92rem; font-weight: 800; color: #1d4ed8; background: #fff;
+    }
+    .fx-input:focus { border-color: var(--emerald-600); outline: none; }
+    .sb-toolbar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+    .btn-sb {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff;
+      color: var(--navy-900); font-weight: 700; font-size: 0.79rem; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-sb:hover { border-color: var(--emerald-500); background: var(--emerald-50); }
+    .btn-sb.primary { background: var(--emerald-600); color: #ffffff; border-color: var(--emerald-600); }
+    .btn-sb.primary:hover { background: #047857; }
+    .btn-sb.on { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+    .sb-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.84rem; }
+    .sb-table th, .sb-table td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+    .sb-table th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+    .sb-table .col-hdr { background: #d1fae5; color: #065f46; }
+    .sb-table .row-num { background: #f1f5f9; color: #64748b; font-weight: 800; text-align: center; width: 34px; }
+    .sb-table .num { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sb-table .calc-cell { text-align: center; font-weight: 800; color: #047857; background: #f0fdf4; transition: background 0.3s ease; }
+    .sb-table .calc-cell.flash { background: #fde68a !important; }
+    .qty-btn {
+      width: 21px; height: 21px; border-radius: 5px; border: 1px solid #cbd5e1; background: #f8fafc;
+      font-weight: 900; cursor: pointer; color: var(--navy-900); display: inline-grid; place-items: center; font-size: 0.8rem;
+    }
+    .qty-btn:hover { background: var(--emerald-100); border-color: var(--emerald-500); }
+
+    .reveal-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+      font-size: 0.82rem; font-weight: 700; color: var(--emerald-600); cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+
+    /* Mini sheet table */
+    .mini-sheet { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.86rem; border-radius: 10px; overflow: hidden; }
+    .mini-sheet th, .mini-sheet td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+    .mini-sheet th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+
+    /* Quiz */
+    .quiz-card { background: #ffffff; border-radius: 18px; border: 1px solid var(--line); padding: 22px 26px; }
+    .quiz-dots { display: flex; gap: 6px; }
+    .quiz-dot {
+      width: 24px; height: 24px; border-radius: 6px; background: #e2e8f0; display: grid; place-items: center;
+      font-size: 0.74rem; font-weight: 800; color: var(--muted); transition: all 0.2s ease;
+    }
+    .quiz-dot.current { border: 2px solid var(--emerald-600); transform: scale(1.14); }
+    .quiz-dot.done { background: var(--emerald-500); color: white; }
+    .quiz-q-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; line-height: 1.4; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-btn {
+      width: 100%; text-align: left; padding: 11px 16px; border-radius: 11px;
+      border: 1px solid var(--line); background: #f8fafc; font-size: 0.93rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.16s ease;
+    }
+    .quiz-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+    .quiz-btn.correct { background: #ecfdf5 !important; border-color: var(--emerald-500) !important; color: #065f46 !important; }
+    .quiz-btn.wrong { background: #fff1f2 !important; border-color: var(--rose-500) !important; color: #9f1239 !important; }
+    .letter-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: white; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 0.85rem; font-weight: 800; color: var(--emerald-600); flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 11px; font-size: 0.9rem; font-weight: 600;
+      display: none; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+
+    /* Drawer & Modal & Toast */
+    .drawer {
+      position: fixed; top: 62px; bottom: 0; right: 0; width: 420px; background: white;
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25); z-index: 1050; transform: translateX(100%);
+      transition: transform 0.35s ease; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; font-size: 0.92rem; line-height: 1.6; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; place-items: center; padding: 20px;
+    }
+    .modal.show { display: grid; }
+    .modal-box { background: white; border-radius: 22px; padding: 28px 32px; max-width: 620px; width: 100%; position: relative; }
+
+    .toast {
+      position: fixed; bottom: 82px; right: 26px; z-index: 1500;
+      background: rgba(15, 23, 42, 0.95); color: white; padding: 11px 20px;
+      border-radius: 11px; font-size: 0.88rem; font-weight: 700;
+      opacity: 0; transform: translateY(15px); transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="impress-not-supported">
+
+  <!-- TOP HUD -->
+  <header class="hud hud-header">
+    <div class="hud-brand">
+      <div class="brand-icon">04</div>
+      <div class="brand-title">
+        BUỔI 04 · BỘ 5 HÀM KINH ĐIỂN
+        <span>GĐ3 · Kỹ năng Google Sheets THCS</span>
+      </div>
+    </div>
+
+    <div class="hud-progress-wrap">
+      <div class="hud-progress-meta">
+        <span id="currentStationName">Trạm 1: Khởi động &amp; Ôn tập</span>
+        <span id="progressPercent">5%</span>
+      </div>
+      <div class="hud-progress-bar">
+        <div id="progressFill" class="hud-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-top-actions">
+      <button type="button" class="btn-hud" id="overviewToggleBtn">🌌 Toàn cảnh</button>
+      <button type="button" class="btn-hud" id="teachingDrawerBtn">📋 Giáo án</button>
+      <button type="button" class="btn-hud" id="shortcutsBtn">⌨️ Phím tắt</button>
+      <a href="buoi-04-bai-tap.html" class="btn-hud" style="background:#059669;border-color:#10b981">📝 Phiếu bài tập</a>
+      <a href="index.html" class="btn-hud">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <!-- BOTTOM HUD -->
+  <footer class="hud hud-bottom-bar">
+    <button type="button" class="nav-arrow-btn" id="prevBtn">‹</button>
+    <div class="slide-badge-indicator" id="slideIndicator">1 / 20</div>
+    <button type="button" class="nav-arrow-btn" id="nextBtn">›</button>
+    <select class="hud-select" id="stationJumpSelect" aria-label="Nhảy nhanh tới trạm">
+      <option value="step-intro">Trạm 1: Khởi động</option>
+      <option value="step-goals">Trạm 2: Mục tiêu 100 phút</option>
+      <option value="step-situation">Trạm 3: Vì sao cần Hàm?</option>
+      <option value="step-anatomy-svg">Trạm 4: Cú pháp Hàm chuẩn</option>
+      <option value="step-sum-average">Trạm 5: SUM &amp; AVERAGE</option>
+      <option value="step-max-min">Trạm 6: MAX &amp; MIN</option>
+      <option value="step-count-counta">Trạm 7: COUNT vs COUNTA</option>
+      <option value="step-autosum-svg">Trạm 8: Nút AutoSum Σ</option>
+      <option value="step-sandbox">Trạm 9: Sandbox Bộ 5 Hàm</option>
+      <option value="step-range-tricks">Trạm 10: Bí kíp Chọn Vùng</option>
+      <option value="step-empty-vs-zero">Trạm 11: Bẫy Ô Trống vs Số 0</option>
+      <option value="step-common-errors">Trạm 12: 4 Lỗi Hàm hay gặp</option>
+      <option value="step-challenge-1">Trạm 13: Đoán kết quả Hàm</option>
+      <option value="step-challenge-2">Trạm 14: Bác sĩ Sửa Hàm</option>
+      <option value="step-keyboard-tips">Trạm 15: Combo Phím tắt</option>
+      <option value="step-class-project">Trạm 16: Dự án tại lớp</option>
+      <option value="step-homework">Trạm 17: Bài tập về nhà</option>
+      <option value="step-quiz">Trạm 18: Trắc nghiệm 10 câu</option>
+      <option value="step-summary">Trạm 19: Tổng kết bài học</option>
+      <option value="overview">Trạm 20: Toàn cảnh 3D</option>
+    </select>
+    <span class="zoom-divider"></span>
+    <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ slide (Phím -)">−</button>
+    <button type="button" class="zoom-label" id="zoomResetBtn" title="Đặt lại 100% (Phím 0)">100%</button>
+    <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to slide (Phím +)">+</button>
+  </footer>
+
+  <!-- OVERVIEW FIXED BANNER -->
+  <div class="hud overview-banner" id="overviewBanner">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="text-align:left">
+        <span class="badge badge-emerald" style="margin-bottom:4px">SƠ ĐỒ 20 TRẠM KHÔNG GIAN 3D</span>
+        <div style="font-size:1.05rem;font-weight:800;color:#fff">Toàn Cảnh Buổi 04 · Bộ 5 Hàm Kinh Điển</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-hud active" onclick="impressApi.goto('step-intro')">Trạm 1: Khởi động</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-anatomy-svg')">Trạm 4: Cú pháp Hàm</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-sandbox')">Trạm 9: Sandbox</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-quiz')">Trạm 18: Trắc nghiệm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D CANVAS -->
+  <div id="zoomStage">
+  <div id="impress" data-transition-duration="900">
+
+    <!-- STEP 1: INTRO -->
+    <div id="step-intro" class="step dark" data-x="0" data-y="0" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Giai đoạn 3 · Buổi 04 · Google Sheets</div>
+      <h1>Bộ 5 Hàm Kinh Điển &amp; Nút AutoSum Σ</h1>
+      <p style="font-size:1.12rem;max-width:820px">
+        Ở Buổi 03, em đã biết viết công thức cộng từng ô bằng dấu <code>+</code>. Nhưng nếu lớp có 40 bạn hoặc 100 dòng chi tiêu thì sao?
+        Hôm nay em sẽ mở khóa <b>Bộ 5 Hàm thống kê kinh điển</b> (<code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code>/<code>COUNTA</code>) để tạo <b>Bảng Tổng kết Điểm Học kỳ</b> chỉ trong vài giây!
+      </p>
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <span class="badge badge-emerald">PHẦN 1</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Cú Pháp Hàm &amp; Vùng (Range)</h4>
+          <p style="font-size:0.86rem;margin:0">Giải mã <code>=TÊN_HÀM(Vùng)</code> và dấu hai chấm <span style="white-space:nowrap"><code>:</code>.</span></p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">PHẦN 2</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Bộ 5 Hàm + COUNTA</h4>
+          <p style="font-size:0.86rem;margin:0">Tổng, Trung bình, Cao nhất, Thấp nhất &amp; Đếm dữ liệu.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">PHẦN 3</span>
+          <h4 style="color:#fff;margin:8px 0 4px">AutoSum Σ &amp; Bảng Điểm</h4>
+          <p style="font-size:0.86rem;margin:0">Thao tác 1 chạm với nút <code>Σ</code> &amp; tránh bẫy ô trống vs số <code>0</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: GOALS -->
+    <div id="step-goals" class="step" data-x="1400" data-y="0" data-z="0">
+      <div class="eyebrow">Mục tiêu 100 phút</div>
+      <h2>Hôm Nay Em Sẽ Làm Chủ Những Gì?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep">
+          <h3>🧠 Tư duy dùng Hàm (Function)</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:0">
+            <li>Viết chuẩn cú pháp hàm: <code>=TÊN_HÀM(Vùng_dữ_liệu)</code>.</li>
+            <li>Thuộc lòng công dụng của <b>5 hàm vàng</b>: <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code>.</li>
+            <li>Phân biệt chuẩn xác giữa <code>COUNT</code> (chỉ đếm số) và <code>COUNTA</code> (đếm ô không rỗng).</li>
+          </ul>
+        </div>
+        <div class="card substep">
+          <h3>🛠️ Kỹ năng thao tác siêu tốc</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:0">
+            <li>Dùng nút <b>AutoSum (<code>Σ</code>)</b> và phím <kbd>Tab</kbd> gợi ý hàm cực nhanh.</li>
+            <li>Tránh bẫy tính sai điểm trung bình khi gặp ô trống và số <code>0</code>.</li>
+            <li>Hoàn thiện <b>Bảng Tổng kết Điểm Học kỳ</b> đầy đủ thống kê tự động.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: SITUATION -->
+    <div id="step-situation" class="step" data-x="2800" data-y="0" data-z="-200" data-rotate-y="-15">
+      <div class="eyebrow">Tình huống thực tế</div>
+      <h2>Nếu Có 40 Học Sinh, Cộng Tay Nổi Không?</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:5px solid var(--rose-500)">
+          <span class="badge badge-rose">CÁCH BUỔI 03 (THỦ CÔNG)</span>
+          <p style="margin-top:10px;font-size:0.93rem">
+            Để tính tổng điểm 8 môn của 1 bạn, em phải gõ:
+          </p>
+          <p><code>=B3+C3+D3+E3+F3+G3+H3+I3</code></p>
+          <p style="font-size:0.9rem;color:#9f1239;margin-bottom:0">
+            ❌ Dài lê thê, rất dễ bấm sót 1 môn, và muốn tìm điểm cao nhất của 40 bạn thì chịu thua!
+          </p>
+        </div>
+        <div class="card" style="border-left:5px solid var(--emerald-600);background:var(--emerald-50)">
+          <span class="badge badge-emerald">CÁCH BUỔI 04 (DÙNG HÀM)</span>
+          <p style="margin-top:10px;font-size:0.93rem">
+            Chỉ cần gọi tên "trợ lý" <b>SUM</b> và chỉ cho nó cả dải ô:
+          </p>
+          <p><code>=SUM(B3:I3)</code></p>
+          <p style="font-size:0.9rem;color:#065f46;margin-bottom:0">
+            ✅ Ngắn gọn 10 ký tự! Dù có 8 môn hay 800 dòng, máy xử lý trong 0.01 giây và không bao giờ sót!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: ANATOMY SVG -->
+    <div id="step-anatomy-svg" class="step" data-x="4200" data-y="0" data-z="0" data-rotate="10">
+      <div class="eyebrow">Cú pháp chuẩn quốc tế</div>
+      <h2>Giải Phẫu Một Hàm Trong Google Sheets</h2>
+      <svg viewBox="0 0 960 320" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#ffffff">
+        <rect x="30" y="34" width="900" height="110" rx="18" fill="#0f172a"/>
+        <!-- Formula parts -->
+        <text x="165" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#fbbf24">=</text>
+        <text x="220" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#34d399">SUM</text>
+        <text x="335" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#94a3b8">(</text>
+        <text x="380" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#60a5fa">B3</text>
+        <text x="455" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#f472b6">:</text>
+        <text x="500" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#60a5fa">F3</text>
+        <text x="575" y="106" font-family="monospace" font-size="54" font-weight="900" fill="#94a3b8">)</text>
+
+        <!-- Callout lines and boxes -->
+        <line x1="180" y1="144" x2="115" y2="195" stroke="#f59e0b" stroke-width="3"/>
+        <rect x="25" y="195" width="180" height="92" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <text x="115" y="224" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">1. Dấu bằng (=)</text>
+        <text x="115" y="248" text-anchor="middle" font-size="13" fill="#78350f">Bắt buộc đứng đầu</text>
+        <text x="115" y="268" text-anchor="middle" font-size="13" fill="#78350f">để bật chế độ tính</text>
+
+        <line x1="270" y1="144" x2="295" y2="195" stroke="#10b981" stroke-width="3"/>
+        <rect x="215" y="195" width="175" height="92" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+        <text x="302" y="224" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">2. Tên hàm</text>
+        <text x="302" y="248" text-anchor="middle" font-size="13" fill="#065f46">SUM, AVERAGE, MAX...</text>
+        <text x="302" y="268" text-anchor="middle" font-size="13" fill="#065f46">Gõ hoa hay thường đều được</text>
+
+        <line x1="472" y1="144" x2="500" y2="195" stroke="#ec4899" stroke-width="3"/>
+        <rect x="405" y="195" width="215" height="92" rx="12" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+        <text x="512" y="224" text-anchor="middle" font-size="15" font-weight="800" fill="#9d174d">3. Dấu hai chấm (:)</text>
+        <text x="512" y="248" text-anchor="middle" font-size="13" fill="#9d174d">Nghĩa là "TỪ ... ĐẾN ..."</text>
+        <text x="512" y="268" text-anchor="middle" font-size="13" fill="#9d174d">B3:F3 = B3, C3, D3, E3, F3</text>
+
+        <line x1="590" y1="144" x2="735" y2="195" stroke="#3b82f6" stroke-width="3"/>
+        <rect x="635" y="195" width="295" height="92" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+        <text x="782" y="224" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">4. Cặp ngoặc tròn ( )</text>
+        <text x="782" y="248" text-anchor="middle" font-size="13" fill="#1e40af">Bọc trọn đối số / vùng dữ liệu</text>
+        <text x="782" y="268" text-anchor="middle" font-size="13" fill="#1e40af">Thiếu ngoặc = Báo lỗi ngay!</text>
+      </svg>
+    </div>
+
+    <!-- STEP 5: SUM & AVERAGE -->
+    <div id="step-sum-average" class="step" data-x="5600" data-y="0" data-z="200" data-rotate-y="20">
+      <div class="eyebrow">Cặp đôi hàm số 1 &amp; 2</div>
+      <h2><code>SUM</code> (Tính Tổng) &amp; <code>AVERAGE</code> (Trung Bình)</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border-top:5px solid var(--emerald-600)">
+          <span class="badge badge-emerald">HÀM 1 · TỔNG CỘNG</span>
+          <h3 style="margin:10px 0 6px"><code>=SUM(vùng_dữ_liệu)</code></h3>
+          <p style="font-size:0.93rem">Cộng toàn bộ các giá trị số nằm trong vùng được chọn.</p>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:0.88rem">
+            <b>Ví dụ:</b> Điểm 4 môn của An ở <code>C3:F3</code> là <code>8.5, 7.5, 9.0, 9.5</code><br>
+            ➔ <code>=SUM(C3:F3)</code> trả về <b>34.5</b>
+          </div>
+        </div>
+        <div class="card" style="border-top:5px solid var(--blue-600)">
+          <span class="badge badge-blue">HÀM 2 · TRUNG BÌNH CỘNG</span>
+          <h3 style="margin:10px 0 6px"><code>=AVERAGE(vùng_dữ_liệu)</code></h3>
+          <p style="font-size:0.93rem">Cộng tổng các số rồi tự chia cho số lượng ô có số trong vùng.</p>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:0.88rem">
+            <b>Ví dụ:</b> <code>=AVERAGE(C3:F3)</code><br>
+            ➔ Máy tự tính <code>34.5 / 4</code> = <b>8.625</b> (Làm tròn <code>8.6</code>)
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;background:#fffbeb;border-color:#fde68a;padding:12px 18px">
+        <p style="margin:0;font-size:0.9rem;color:#92400e">
+          ⚠️ <b>Cẩn thận tên hàm:</b> Phải viết đầy đủ <code>AVERAGE</code>! Nhiều bạn quen tay gõ <code>=AVG(...)</code> sẽ bị báo lỗi <code>#NAME?</code> ngay.
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 6: MAX & MIN -->
+    <div id="step-max-min" class="step" data-x="5600" data-y="1300" data-z="0" data-rotate-x="-15">
+      <div class="eyebrow">Cặp đôi hàm số 3 &amp; 4</div>
+      <h2><code>MAX</code> (Cao Nhất) &amp; <code>MIN</code> (Thấp Nhất)</h2>
+      <p>Khi nhìn bảng điểm có 50 bạn, mắt thường rất dễ tìm nhầm bạn điểm cao nhất hoặc thấp nhất. Hãy giao việc đó cho <code>MAX</code> và <code>MIN</code>!</p>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep" style="border-left:5px solid var(--amber-500)">
+          <span class="badge badge-amber">HÀM 3 · GIÁ TRỊ LỚN NHẤT</span>
+          <h3 style="margin:10px 0 6px">🏆 <code>=MAX(vùng_dữ_liệu)</code></h3>
+          <p style="font-size:0.92rem">Tìm con số lớn nhất trong vùng.</p>
+          <p style="font-size:0.88rem;margin:0;color:var(--ink-soft)">
+            <b>Ứng dụng:</b> Tìm <i>Điểm cao nhất lớp</i>, <i>Ngày bán đắt hàng nhất</i>, <i>Môn sở trường nhất</i>.
+          </p>
+        </div>
+        <div class="card substep" style="border-left:5px solid var(--rose-500)">
+          <span class="badge badge-rose">HÀM 4 · GIÁ TRỊ NHỎ NHẤT</span>
+          <h3 style="margin:10px 0 6px">📉 <code>=MIN(vùng_dữ_liệu)</code></h3>
+          <p style="font-size:0.92rem">Tìm con số nhỏ nhất trong vùng.</p>
+          <p style="font-size:0.88rem;margin:0;color:var(--ink-soft)">
+            <b>Ứng dụng:</b> Tìm <i>Điểm thấp nhất cần kèm thêm</i>, <i>Giá vé rẻ nhất</i>, <i>Thời gian chạy nhanh nhất</i>.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;background:#f8fafc">
+        <p style="margin:0;font-size:0.9rem">
+          💡 <b>Mẹo hay:</b> Cả <code>MAX</code> và <code>MIN</code> đều tự động bỏ qua chữ và ô trống, chỉ so sánh các ô chứa số!
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 7: COUNT & COUNTA -->
+    <div id="step-count-counta" class="step" data-x="4200" data-y="1300" data-z="-200" data-rotate-y="-20">
+      <div class="eyebrow">Hàm số 5 &amp; Người anh em song sinh</div>
+      <h2>Phân Biệt Chuẩn Xác: <code>COUNT</code> vs <code>COUNTA</code></h2>
+      <div class="grid-2" style="margin-top:8px;align-items:center">
+        <div>
+          <div class="card" style="margin-bottom:12px;border-left:5px solid var(--blue-600)">
+            <h4 style="margin:0 0 4px;color:#1e40af">🔢 <code>=COUNT(vùng)</code> — Chỉ Đếm SỐ</h4>
+            <p style="margin:0;font-size:0.88rem">Chỉ đếm những ô chứa <b>Số</b> (hoặc Ngày tháng). Ô chứa chữ hoặc ô trống sẽ bị bỏ qua.</p>
+          </div>
+          <div class="card" style="border-left:5px solid var(--purple-600)">
+            <h4 style="margin:0 0 4px;color:#5b21b6">📝 <code>=COUNTA(vùng)</code> — Đếm TẤT CẢ ô có dữ liệu</h4>
+            <p style="margin:0;font-size:0.88rem">Chữ <b>A</b> viết tắt của <b>All</b>. Đếm mọi ô <b>không rỗng</b> (cả Chữ lẫn Số)!</p>
+          </div>
+        </div>
+        <div>
+          <table class="mini-sheet">
+            <thead>
+              <tr><th>Ô</th><th>Dữ liệu cột Điểm Tin (C3:C7)</th><th>COUNT</th><th>COUNTA</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="text-align:center"><code>C3</code></td><td style="text-align:right">9.5</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+              <tr><td style="text-align:center"><code>C4</code></td><td style="text-align:right">8.0</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+              <tr><td style="text-align:center"><code>C5</code></td><td style="color:#d97706;font-weight:700">"Nghỉ thi" (Chữ)</td><td style="text-align:center;color:#e11d48">✗</td><td style="text-align:center">✓</td></tr>
+              <tr><td style="text-align:center"><code>C6</code></td><td style="color:#94a3b8;font-style:italic">(Ô trống)</td><td style="text-align:center;color:#e11d48">✗</td><td style="text-align:center;color:#e11d48">✗</td></tr>
+              <tr><td style="text-align:center"><code>C7</code></td><td style="text-align:right">7.0</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+              <tr style="background:#ecfdf5;font-weight:800">
+                <td colspan="2" style="text-align:right">Kết quả hàm:</td>
+                <td style="text-align:center;color:#1e40af">3</td>
+                <td style="text-align:center;color:#5b21b6">4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 8: AUTOSUM SVG -->
+    <div id="step-autosum-svg" class="step" data-x="2800" data-y="1300" data-z="150">
+      <div class="eyebrow">Thao tác 1 chạm</div>
+      <h2>Nút Thần Kỳ AutoSum (<code>Σ</code>) Trên Thanh Công Cụ</h2>
+      <svg viewBox="0 0 960 310" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#ffffff">
+        <!-- Toolbar mockup -->
+        <rect x="30" y="22" width="900" height="58" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="60" y="57" font-size="16" font-weight="700" fill="#64748b">B  I  S  ·  Căn lề  ·  Tô màu  ·  Viền  ·</text>
+        <rect x="440" y="30" width="95" height="42" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+        <text x="487" y="59" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">Σ ▾</text>
+        <text x="548" y="56" font-size="14" font-weight="700" fill="#047857">← Nút AutoSum (Σ) ở góc phải thanh công cụ</text>
+
+        <!-- Dropdown menu -->
+        <rect x="440" y="78" width="190" height="198" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="448" y="86" width="174" height="34" rx="7" fill="#ecfdf5"/>
+        <text x="462" y="108" font-family="monospace" font-size="15" font-weight="800" fill="#047857">SUM       (Tổng)</text>
+        <text x="462" y="144" font-family="monospace" font-size="15" font-weight="700" fill="#334155">AVERAGE   (TB)</text>
+        <text x="462" y="178" font-family="monospace" font-size="15" font-weight="700" fill="#334155">COUNT     (Đếm)</text>
+        <text x="462" y="212" font-family="monospace" font-size="15" font-weight="700" fill="#334155">MAX       (Max)</text>
+        <text x="462" y="246" font-family="monospace" font-size="15" font-weight="700" fill="#334155">MIN       (Min)</text>
+
+        <!-- 3 steps on the left -->
+        <rect x="30" y="102" width="380" height="174" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="52" y="135" font-size="16" font-weight="800" fill="#0f172a">3 bước dùng AutoSum Σ siêu tốc:</text>
+        <text x="52" y="168" font-size="14" font-weight="600" fill="#334155">1. Bôi đen các ô số (hoặc chọn ô trống ngay dưới cột).</text>
+        <text x="52" y="200" font-size="14" font-weight="600" fill="#334155">2. Nhấn nút Σ trên thanh công cụ ➔ chọn hàm cần tính.</text>
+        <text x="52" y="232" font-size="14" font-weight="600" fill="#334155">3. Kiểm tra vùng được khoanh nét đứt ➔ nhấn Enter!</text>
+        <text x="52" y="260" font-size="13" font-weight="700" fill="#059669">💡 Mẹo: Khi gõ =SU... thấy gợi ý, bấm Tab là tự hoàn tất!</text>
+
+        <!-- Right tip -->
+        <rect x="655" y="102" width="275" height="174" rx="14" fill="#0f172a"/>
+        <text x="678" y="136" font-size="15" font-weight="800" fill="#6ee7b7">⚡ Tự động nhận diện thông minh</text>
+        <text x="678" y="168" font-size="13.5" fill="#cbd5e1">Google Sheets sẽ tự nhìn lên trên</text>
+        <text x="678" y="190" font-size="13.5" fill="#cbd5e1">hoặc sang trái để điền sẵn</text>
+        <text x="678" y="212" font-size="13.5" fill="#cbd5e1">vùng dữ liệu vào trong ngoặc.</text>
+        <text x="678" y="246" font-family="monospace" font-size="15" font-weight="800" fill="#fbbf24">=SUM(C3:F3)</text>
+      </svg>
+    </div>
+
+    <!-- STEP 9: INTERACTIVE SANDBOX -->
+    <div id="step-sandbox" class="step" data-x="1400" data-y="1300" data-z="250" data-scale="1.05">
+      <div class="eyebrow">Thực hành trực tiếp trên Slide</div>
+      <h2 style="margin-bottom:8px">Sandbox: Bảng Tổng Kết Điểm Học Kỳ</h2>
+      <div class="interactive-box">
+        <div class="fx-bar">
+          <div class="fx-namebox" id="sbActiveCell">G3</div>
+          <div class="fx-symbol">fx</div>
+          <input type="text" class="fx-input" id="sbFormulaInput" placeholder="Gõ =SUM(C3:F3) rồi nhấn Enter hoặc bấm nút..." autocomplete="off">
+          <button type="button" class="btn-sb primary" id="sbApplyBtn">✓ Áp dụng</button>
+          <button type="button" class="btn-sb" id="sbHintBtn">💡 Điền mẫu</button>
+        </div>
+
+        <div class="sb-toolbar">
+          <button type="button" class="btn-sb" id="sbFillSumBtn">⬇️ Kéo Fill Handle (Tổng &amp; TB)</button>
+          <button type="button" class="btn-sb" id="sbStatsBtn">📊 Tính MAX / MIN / COUNT / COUNTA</button>
+          <button type="button" class="btn-sb" id="sbTrapBtn">🧪 Đổi ô Tin Dũng: "Nghỉ"</button>
+          <button type="button" class="btn-sb" id="sbToggleFormulaBtn">👁️ Soi công thức (Ctrl+~)</button>
+          <button type="button" class="btn-sb" id="sbResetBtn">↺ Đặt lại</button>
+        </div>
+
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="col-hdr">B · Họ tên</th>
+              <th class="col-hdr">C · Toán</th>
+              <th class="col-hdr">D · Văn</th>
+              <th class="col-hdr">E · Anh</th>
+              <th class="col-hdr">F · Tin</th>
+              <th class="col-hdr">G · Tổng (SUM)</th>
+              <th class="col-hdr">H · TB (AVERAGE)</th>
+            </tr>
+          </thead>
+          <tbody id="sbBody"></tbody>
+        </table>
+        <div id="sbFeedback" style="margin-top:8px;font-size:0.86rem;font-weight:700;color:#065f46">
+          👉 Bước 1: Gõ <code>=SUM(C3:F3)</code> vào ô <code>G3</code> rồi nhấn Enter (hoặc bấm <b>💡 Điền mẫu</b>).
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 10: RANGE TRICKS -->
+    <div id="step-range-tricks" class="step" data-x="0" data-y="1300" data-z="200">
+      <div class="eyebrow">Thao tác chọn vùng chuẩn</div>
+      <h2>Bí Kíp Chọn Vùng (<code>Range</code>) Không Bao Giờ Nhầm</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card substep">
+          <span class="badge badge-emerald">CÁCH 1 · KÉO CHUỘT</span>
+          <h4 style="margin:10px 0 6px">Kéo chọn từ ô đầu ➔ cuối</h4>
+          <p style="font-size:0.88rem;margin:0">Gõ <code>=SUM(</code> rồi dùng chuột kéo từ <code>C3</code> đến <code>F3</code>, máy tự điền <code>C3:F3</code>, gõ <code>)</code> và <kbd>Enter</kbd>.</p>
+        </div>
+        <div class="card substep">
+          <span class="badge badge-blue">CÁCH 2 · DẤU : VS DẤU ,</span>
+          <h4 style="margin:10px 0 6px">Liên tục vs Rời rạc</h4>
+          <p style="font-size:0.88rem;margin:0">
+            <code>SUM(C3:F3)</code>: cộng <b>liên tục</b> từ C3 đến F3.<br>
+            <code>SUM(C3,F3)</code>: chỉ cộng <b>2 ô</b> C3 và F3!
+          </p>
+        </div>
+        <div class="card substep">
+          <span class="badge badge-amber">CÁCH 3 · CẢ CỘT</span>
+          <h4 style="margin:10px 0 6px">Chọn nguyên cột <code>C:C</code></h4>
+          <p style="font-size:0.88rem;margin:0">Muốn tính tổng cả cột C kể cả khi sau này thêm dòng mới? Dùng <code>=SUM(C3:C)</code> hoặc <code>=SUM(C:C)</code>!</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;background:#f8fafc">
+        <p style="margin:0;font-size:0.9rem">
+          ⚠️ <b>Lưu ý dấu phân cách đối số:</b> Nếu Google Sheets của em cài ngôn ngữ Tiếng Việt/Châu Âu, khi liệt kê nhiều ô rời rạc có thể dùng dấu chấm phẩy <code>;</code> thay cho dấu phẩy <code>,</code> — hãy nhìn khung gợi ý nhỏ hiện ngay dưới ô khi gõ hàm!
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 11: EMPTY VS ZERO -->
+    <div id="step-empty-vs-zero" class="step" data-x="0" data-y="2600" data-z="0">
+      <div class="eyebrow">Kiến thức nâng cao cực quan trọng</div>
+      <h2>Bẫy Kinh Điển: Ô Trống vs Số <code>0</code> Trong <code>AVERAGE</code></h2>
+      <p>Giả sử Minh có điểm Toán <code>8</code>, Văn <code>9</code>, Anh <code>10</code>, còn môn Tin hôm đó bạn <b>nghỉ ốm (chưa thi)</b>.</p>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border:2px solid var(--emerald-500);background:#ecfdf5">
+          <span class="badge badge-emerald">TRƯỜNG HỢP A · ĐỂ Ô TRỐNG</span>
+          <p style="margin:10px 0 6px;font-size:0.92rem">Các ô là: <code>8 | 9 | 10 | (trống)</code></p>
+          <p style="font-size:0.95rem;margin-bottom:6px"><code>=AVERAGE(C3:F3)</code> = <code>(8+9+10) / 3</code> = <b style="color:#047857;font-size:1.2rem">9.0</b></p>
+          <p style="font-size:0.85rem;color:#065f46;margin:0">✅ <code>AVERAGE</code> và <code>COUNT</code> đều <b>bỏ qua ô trống</b>, chỉ chia cho 3 môn đã thi.</p>
+        </div>
+        <div class="card" style="border:2px solid var(--rose-500);background:#fff1f2">
+          <span class="badge badge-rose">TRƯỜNG HỢP B · NHẬP SỐ 0</span>
+          <p style="margin:10px 0 6px;font-size:0.92rem">Các ô là: <code>8 | 9 | 10 | 0</code></p>
+          <p style="font-size:0.95rem;margin-bottom:6px"><code>=AVERAGE(C3:F3)</code> = <code>(8+9+10+0) / 4</code> = <b style="color:#9f1239;font-size:1.2rem">6.75</b></p>
+          <p style="font-size:0.85rem;color:#9f1239;margin:0">❌ Số <code>0</code> vẫn là <b>1 con số hợp lệ</b>! Máy sẽ tính vào phép chia 4, kéo tụt điểm TB!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 12: COMMON ERRORS -->
+    <div id="step-common-errors" class="step" data-x="1400" data-y="2600" data-z="-150" data-rotate-x="15">
+      <div class="eyebrow">Chẩn đoán &amp; Khắc phục</div>
+      <h2>4 Lỗi Dùng Hàm Hay Gặp Nhất</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4 style="color:#9f1239;margin-bottom:6px">1. Lỗi <code>#NAME?</code></h4>
+          <p style="font-size:0.88rem;margin:0">Gõ sai tên hàm (VD: <code>=AVARAGE(C3:F3)</code> hoặc <code>=AVG(C3:F3)</code>). <b>Cách chữa:</b> Gõ 2 chữ đầu rồi chọn gợi ý bằng phím <kbd>Tab</kbd>.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--amber-500)">
+          <h4 style="color:#92400e;margin-bottom:6px">2. Lỗi <code>#ERROR!</code></h4>
+          <p style="font-size:0.88rem;margin:0">Quên đóng ngoặc <code>)</code>, hoặc gõ thiếu dấu hai chấm <code>:</code> giữa <code>C3</code> và <code>F3</code> (VD: <code>=SUM(C3 F3)</code>).</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--blue-600)">
+          <h4 style="color:#1e40af;margin-bottom:6px">3. Lỗi <code>#DIV/0!</code> ở <code>AVERAGE</code></h4>
+          <p style="font-size:0.88rem;margin:0">Vùng <code>AVERAGE(C3:F3)</code> đang <b>trống trơn</b> hoặc chỉ toàn chữ, không có số nào để chia.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--purple-600)">
+          <h4 style="color:#5b21b6;margin-bottom:6px">4. Kết quả ra <code>0</code> vô lý</h4>
+          <p style="font-size:0.88rem;margin:0">Dùng <code>=COUNT(B3:B7)</code> trên cột <b>Họ tên</b> (toàn chữ) ➔ ra <code>0</code>! Phải đổi sang <code>=COUNTA(B3:B7)</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 13: CHALLENGE 1 -->
+    <div id="step-challenge-1" class="step" data-x="2800" data-y="2600" data-z="0" data-rotate-y="15">
+      <div class="eyebrow">Thử thách nhanh 1</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin-bottom:6px">Đoán Kết Quả Trước Khi Bấm Xem Đáp Án!</h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-sb reveal-all-btn" data-target="step-challenge-1">👁️ Hiện tất cả</button>
+          <button type="button" class="btn-sb hide-all-btn" data-target="step-challenge-1">↺ Ẩn lại</button>
+        </div>
+      </div>
+      <p style="margin-bottom:10px">Cho dải ô <code>A1:A5</code> lần lượt chứa: <b><code>10</code> · <code>"Vắng"</code> · <code>(trống)</code> · <code>20</code> · <code>0</code></b></p>
+      <table class="mini-sheet">
+        <thead>
+          <tr><th>Công thức</th><th>Câu hỏi suy luận</th><th>Đáp án</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>=SUM(A1:A5)</code></td>
+            <td>Tổng các số trong dải ô bằng bao nhiêu?</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="30 (10 + 20 + 0)">👁️ Xem đáp án</button></td>
+          </tr>
+          <tr>
+            <td><code>=AVERAGE(A1:A5)</code></td>
+            <td>Chia cho 3, 4 hay 5? Kết quả là mấy?</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="10 (30 chia 3 ô số: 10, 20, 0)">👁️ Xem đáp án</button></td>
+          </tr>
+          <tr>
+            <td><code>=COUNT(A1:A5)</code></td>
+            <td>Có bao nhiêu ô chứa SỐ?</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="3 (gồm 10, 20 và 0)">👁️ Xem đáp án</button></td>
+          </tr>
+          <tr>
+            <td><code>=COUNTA(A1:A5)</code></td>
+            <td>Có bao nhiêu ô KHÔNG RỖNG?</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="4 (10, 'Vắng', 20, 0)">👁️ Xem đáp án</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 14: CHALLENGE 2 -->
+    <div id="step-challenge-2" class="step" data-x="4200" data-y="2600" data-z="200">
+      <div class="eyebrow">Thử thách nhanh 2 · Bác sĩ Sửa Hàm</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin-bottom:6px">Tìm Bệnh &amp; Kê Đơn Sửa Đúng 4 Công Thức Sau</h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-sb reveal-all-btn" data-target="step-challenge-2">👁️ Hiện tất cả</button>
+          <button type="button" class="btn-sb hide-all-btn" data-target="step-challenge-2">↺ Ẩn lại</button>
+        </div>
+      </div>
+      <table class="mini-sheet" style="margin-top:10px">
+        <thead>
+          <tr><th>Công thức bị lỗi / sai ý định</th><th>Mục đích muốn tính</th><th>Chẩn đoán &amp; Đơn thuốc</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>=SUM(B3+E3)</code></td>
+            <td>Tổng từ B3 đến E3</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Dùng dấu : thay dấu + ➔ =SUM(B3:E3)">🩺 Chẩn đoán</button></td>
+          </tr>
+          <tr>
+            <td><code>=AVG(C3:C10)</code></td>
+            <td>Trung bình cột Toán</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Sai tên hàm ➔ =AVERAGE(C3:C10)">🩺 Chẩn đoán</button></td>
+          </tr>
+          <tr>
+            <td><code>=COUNT(B3:B10)</code></td>
+            <td>Đếm sĩ số theo cột Họ tên</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Họ tên là chữ ➔ =COUNTA(B3:B10)">🩺 Chẩn đoán</button></td>
+          </tr>
+          <tr>
+            <td><code>=MAX(C3,C8)</code></td>
+            <td>Điểm cao nhất từ C3 đến C8</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Dấu , chỉ xét 2 ô ➔ =MAX(C3:C8)">🩺 Chẩn đoán</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 15: KEYBOARD TIPS -->
+    <div id="step-keyboard-tips" class="step" data-x="5600" data-y="2600" data-z="0" data-rotate-z="-10">
+      <div class="eyebrow">Tăng tốc chuyên nghiệp</div>
+      <h2>Combo Phím Tắt Làm Chủ Bộ 5 Hàm</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h4>⚡ <kbd>Tab</kbd> — Chấp nhận gợi ý hàm</h4>
+          <p style="font-size:0.9rem;margin:0">Gõ <code>=AV</code> thấy bảng gợi ý hiện <code>AVERAGE</code>, bấm ngay <kbd>Tab</kbd> ➔ máy tự điền <code>=AVERAGE(</code>, em chỉ việc kéo chọn vùng!</p>
+        </div>
+        <div class="card">
+          <h4>👁️ <kbd>Ctrl</kbd> + <kbd>~</kbd> — Soi toàn bộ hàm</h4>
+          <p style="font-size:0.9rem;margin:0">Bật/tắt chế độ hiển thị công thức cho cả bảng tính để thầy cô hoặc em rà soát nhanh xem ô nào chưa dùng hàm.</p>
+        </div>
+        <div class="card">
+          <h4>⬇️ <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>↓</kbd></h4>
+          <p style="font-size:0.9rem;margin:0">Khi đang ở ô đầu cột, nhấn tổ hợp này để bôi đen một mạch xuống tận cuối cột có dữ liệu mà không cần kéo chuột.</p>
+        </div>
+        <div class="card">
+          <h4>🔢 Thanh công cụ <code>.0</code> / <code>.00</code></h4>
+          <p style="font-size:0.9rem;margin:0">Sau khi tính <code>AVERAGE</code> ra <code>8.625</code>, dùng nút giảm chữ số thập phân để hiển thị gọn đẹp thành <code>8.6</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 16: CLASS PROJECT -->
+    <div id="step-class-project" class="step" data-x="4200" data-y="3800" data-z="0">
+      <div class="eyebrow">Sản phẩm thực hành tại lớp (25 phút)</div>
+      <h2>Dự Án: Bảng Tổng Kết Điểm Học Kỳ Lớp 7A</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h4 style="color:var(--emerald-600);margin-bottom:8px">📋 Cấu trúc bảng cần tạo</h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0">
+            <li>Tên tệp: <code>Tong_Ket_Diem_HK1_[TenEm]</code></li>
+            <li>Danh sách <b>6 học sinh</b> (Cột B: Họ tên), <b>4 môn</b> (Toán, Văn, Anh, Tin ở cột C–F).</li>
+            <li>Cột G: <b>Tổng điểm</b> dùng <code>=SUM(C3:F3)</code> + kéo Fill Handle.</li>
+            <li>Cột H: <b>Điểm TB</b> dùng <code>=AVERAGE(C3:F3)</code>, làm tròn 1 số thập phân.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--emerald-50);border-color:#a7f3d0">
+          <h4 style="color:#065f46;margin-bottom:8px">📊 Khu vực Thống kê cuối bảng</h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0;color:#065f46">
+            <li><b>Điểm TB cao nhất lớp:</b> dùng <code>=MAX(H3:H8)</code></li>
+            <li><b>Điểm TB thấp nhất lớp:</b> dùng <code>=MIN(H3:H8)</code></li>
+            <li><b>Số bài đã có điểm Tin:</b> dùng <code>=COUNT(F3:F8)</code></li>
+            <li><b>Tổng sĩ số ghi danh:</b> dùng <code>=COUNTA(B3:B8)</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 17: HOMEWORK -->
+    <div id="step-homework" class="step" data-x="2800" data-y="3800" data-z="150" data-rotate-x="-15">
+      <div class="eyebrow">Nhiệm vụ về nhà</div>
+      <h2>Phiếu Bài Tập Buổi 04 (5 Chủ Đề + Rubric 30đ)</h2>
+      <div class="card" style="margin-top:8px">
+        <p style="font-size:1rem">
+          Sau buổi học, em mở <b>Phiếu Bài Tập Buổi 04</b> để hoàn thành các bài luyện tập:
+        </p>
+        <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft)">
+          <li><b>Chủ đề 1:</b> Luyện gõ nhanh cú pháp Bộ 5 Hàm &amp; <code>COUNTA</code> (có máy chấm tự động).</li>
+          <li><b>Chủ đề 2:</b> Hoàn thiện Bảng Tổng kết Điểm Học kỳ + kiểm tra bẫy Ô trống vs Số <code>0</code>.</li>
+          <li><b>Chủ đề 3:</b> Thống kê Doanh thu Căng-tin trường học bằng AutoSum <code>Σ</code>.</li>
+          <li><b>Chủ đề 4 &amp; 5:</b> Bắt lỗi hàm (<code>#NAME?</code>, <code>#ERROR!</code>) &amp; Tự chấm điểm theo Rubric 30 điểm.</li>
+        </ul>
+        <a href="buoi-04-bai-tap.html" class="btn-hud active" style="padding:10px 20px;font-size:0.92rem">📝 Mở Phiếu Bài Tập Buổi 04 ➔</a>
+      </div>
+    </div>
+
+    <!-- STEP 18: QUIZ -->
+    <div id="step-quiz" class="step" data-x="1400" data-y="3800" data-z="200">
+      <div class="eyebrow">Kiểm tra nhanh cuối buổi</div>
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <span class="badge badge-emerald" id="quizCounterBadge">Câu hỏi 1 / 10</span>
+          <div class="quiz-dots" id="quizDotsWrap"></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:0.88rem;font-weight:800;color:var(--emerald-600)">Điểm: <span id="quizScoreNumber">0</span> / 10</span>
+            <button type="button" class="btn-sb" id="quizQuickRestartBtn" title="Làm lại từ đầu">↺ Làm lại</button>
+          </div>
+        </div>
+        <div class="quiz-q-title" id="quizQuestionText">Đang tải câu hỏi...</div>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+        <div class="quiz-feedback" id="quizFeedbackBox">
+          <span style="font-size:1.2rem">💡</span>
+          <span id="quizFeedbackText"></span>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:0.82rem;color:var(--muted)" id="quizStatusHint">Chọn một đáp án đúng nhất để tiếp tục.</span>
+          <button type="button" class="btn-hud active" id="quizNextBtn" style="display:none;padding:9px 18px">Câu tiếp theo ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 19: SUMMARY -->
+    <div id="step-summary" class="step dark" data-x="0" data-y="3800" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Tổng kết Buổi 04</div>
+      <h1>Chúc Mừng Em Làm Chủ Bộ 5 Hàm Kinh Điển!</h1>
+      <div class="grid-3" style="margin:18px 0">
+        <div class="card">
+          <span class="badge badge-emerald">SUM &amp; AVERAGE</span>
+          <p style="margin:8px 0 0;font-size:0.88rem">Tính tổng và trung bình cộng một vùng dữ liệu chỉ với 1 dòng lệnh.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">MAX &amp; MIN</span>
+          <p style="margin:8px 0 0;font-size:0.88rem">Truy tìm nhanh nhất giá trị lớn nhất và nhỏ nhất trong hàng trăm dòng.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">COUNT &amp; COUNTA</span>
+          <p style="margin:8px 0 0;font-size:0.88rem"><code>COUNT</code> chỉ đếm số; <code>COUNTA</code> đếm mọi ô có dữ liệu (cả chữ &amp; số).</p>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,0.4)">
+        <p style="margin:0;color:#e2e8f0">
+          🚀 <b>Hé lộ Buổi 05:</b> Khi kéo Fill Handle tính <i>Quy đổi ngoại tệ</i> hoặc <i>Giảm giá</i>, tại sao công thức bỗng nhảy sai hoặc báo <code>#DIV/0!</code>? Buổi sau em sẽ học bí kíp <b>Khóa ô bằng dấu <code>$</code> &amp; phím <kbd>F4</kbd></b>!
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 20: OVERVIEW -->
+    <div id="overview" class="step" data-x="2800" data-y="1800" data-z="7200" data-scale="7.5"></div>
+
+  </div>
+  </div>
+
+  <!-- TEACHER DRAWER -->
+  <aside class="drawer" id="teachingDrawer">
+    <div class="drawer-head">
+      <h3 style="margin:0">📋 Giáo Án Sư Phạm Buổi 04</h3>
+      <button type="button" id="drawerCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p><b>00–12p · Ôn tập &amp; Tình huống:</b> Nhắc lại dấu <code>=</code> và Fill Handle ở Buổi 03. Đặt vấn đề Trạm 3: nếu cộng 8 môn hoặc 40 học sinh bằng dấu <code>+</code> sẽ rất dài ➔ giới thiệu khái niệm Hàm.</p>
+      <p><b>12–35p · Cú pháp &amp; Bộ 5 Hàm:</b> Giải thích <code>=SUM(B3:F3)</code> và ý nghĩa dấu <code>:</code>. Phân biệt <code>AVERAGE</code> (không phải <code>AVG</code>), <code>MAX/MIN</code> và đặc biệt <code>COUNT</code> vs <code>COUNTA</code> tại Trạm 7.</p>
+      <p><b>35–58p · AutoSum Σ &amp; Sandbox:</b> Cho HS tự gõ <code>=SUM(C3:F3)</code> tại <b>Trạm 9 (Sandbox)</b>, bấm kéo Fill Handle, bật thống kê lớp và thử chỉnh điểm <code>+ / −</code> để quan sát <code>MAX</code>, <code>MIN</code> nhảy số.</p>
+      <p><b>58–85p · Bẫy Ô trống vs Số 0 &amp; Dự án tại lớp:</b> Nhấn mạnh Trạm 11 (để trống vs nhập 0). HS làm <i>Bảng Tổng kết Điểm Học kỳ</i> gồm 6 bạn × 4 môn + 4 dòng thống kê.</p>
+      <p><b>85–100p · Quiz &amp; Tổng kết:</b> Hoàn thành 10 câu Quiz tại Trạm 18 và giao Phiếu Bài tập Buổi 04 về nhà.</p>
+    </div>
+  </aside>
+
+  <!-- SHORTCUTS MODAL -->
+  <div class="modal" id="shortcutsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="margin:0">⌨️ Phím Tắt Điều Khiển Slide</h3>
+        <button type="button" id="modalCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+      </div>
+      <table style="width:100%;line-height:2.1;font-size:0.95rem">
+        <tr><td><kbd>→</kbd> hoặc <kbd>Space</kbd></td><td>Chuyển sang trạm tiếp theo</td></tr>
+        <tr><td><kbd>←</kbd></td><td>Quay lại trạm trước</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Bật / Tắt Toàn cảnh 3D</td></tr>
+        <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Phóng to / Thu nhỏ / Đặt lại 100% (hoặc Ctrl + Cuộn chuột)</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Mở / Đóng bảng phím tắt</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Thông báo</div>
+
+  <script src="assets/js/impress.js"></script>
+  <script>
+    const toastBox = document.getElementById('toastBox');
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastBox.textContent = msg;
+      toastBox.classList.add('show');
+      toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
+    }
+
+    const impressApi = impress();
+    impressApi.init();
+
+    const stations = [
+      "Trạm 1: Khởi động & Ôn tập",
+      "Trạm 2: Mục tiêu 100 phút",
+      "Trạm 3: Vì sao cần Hàm?",
+      "Trạm 4: Cú pháp Hàm chuẩn",
+      "Trạm 5: SUM & AVERAGE",
+      "Trạm 6: MAX & MIN",
+      "Trạm 7: COUNT vs COUNTA",
+      "Trạm 8: Nút AutoSum Σ",
+      "Trạm 9: Sandbox Bộ 5 Hàm",
+      "Trạm 10: Bí kíp Chọn Vùng",
+      "Trạm 11: Bẫy Ô Trống vs Số 0",
+      "Trạm 12: 4 Lỗi Hàm hay gặp",
+      "Trạm 13: Đoán kết quả Hàm",
+      "Trạm 14: Bác sĩ Sửa Hàm",
+      "Trạm 15: Combo Phím tắt",
+      "Trạm 16: Dự án tại lớp",
+      "Trạm 17: Bài tập về nhà",
+      "Trạm 18: Trắc nghiệm 10 câu",
+      "Trạm 19: Tổng kết bài học",
+      "Trạm 20: Toàn cảnh 3D"
+    ];
+
+    const jumpSelect = document.getElementById('stationJumpSelect');
+    document.addEventListener('impress:stepenter', (e) => {
+      const stepEl = e.target;
+      const allSteps = Array.from(document.querySelectorAll('#impress .step'));
+      const idx = allSteps.indexOf(stepEl);
+      if (stepEl.id === 'overview') {
+        document.getElementById('impress').classList.add('step-overview');
+        document.getElementById('overviewToggleBtn').classList.add('active');
+        document.getElementById('currentStationName').textContent = "🌌 Toàn cảnh không gian 3D";
+        document.getElementById('slideIndicator').textContent = "Overview";
+        document.getElementById('progressFill').style.width = "100%";
+        document.getElementById('progressPercent').textContent = "100%";
+      } else {
+        document.getElementById('impress').classList.remove('step-overview');
+        document.getElementById('overviewToggleBtn').classList.remove('active');
+        const num = idx + 1;
+        const pct = Math.round((num / allSteps.length) * 100);
+        document.getElementById('currentStationName').textContent = stations[idx] || `Trạm ${num}`;
+        document.getElementById('slideIndicator').textContent = `${num} / ${allSteps.length}`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+      }
+      if (jumpSelect && stepEl.id) jumpSelect.value = stepEl.id;
+      if (stepEl.id && location.hash !== `#/${stepEl.id}`) history.replaceState(null, '', `#/${stepEl.id}`);
+    });
+
+    document.getElementById('prevBtn').onclick = () => impressApi.prev();
+    document.getElementById('nextBtn').onclick = () => impressApi.next();
+    jumpSelect.onchange = (e) => impressApi.goto(e.target.value);
+    document.getElementById('overviewToggleBtn').onclick = () => {
+      drawer.classList.remove('open');
+      const isOv = document.getElementById('impress').classList.contains('step-overview');
+      impressApi.goto(isOv ? 'step-intro' : 'overview');
+    };
+
+    const drawer = document.getElementById('teachingDrawer');
+    document.getElementById('teachingDrawerBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('drawerCloseBtn').onclick = () => drawer.classList.remove('open');
+
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    document.getElementById('shortcutsBtn').onclick = () => { drawer.classList.remove('open'); shortcutsModal.classList.add('show'); };
+    document.getElementById('modalCloseBtn').onclick = () => shortcutsModal.classList.remove('show');
+    shortcutsModal.onclick = (e) => { if (e.target === shortcutsModal) shortcutsModal.classList.remove('show'); };
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === '?' || (e.key === '/' && e.shiftKey)) shortcutsModal.classList.toggle('show');
+      if (e.key === 'o' || e.key === 'O') {
+        const isOv = document.getElementById('impress').classList.contains('step-overview');
+        impressApi.goto(isOv ? 'step-intro' : 'overview');
+      }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); setSlideZoom(slideZoom + 0.1); }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); setSlideZoom(slideZoom - 0.1); }
+      if (e.key === '0') { e.preventDefault(); setSlideZoom(1); }
+    });
+
+    // SLIDE ZOOM IN / OUT
+    let slideZoom = 1;
+    const zoomStage = document.getElementById('zoomStage');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    function setSlideZoom(val) {
+      slideZoom = Math.min(1.6, Math.max(0.5, Math.round(val * 10) / 10));
+      zoomStage.style.transform = `scale(${slideZoom})`;
+      zoomResetBtn.textContent = `${Math.round(slideZoom * 100)}%`;
+    }
+    document.getElementById('zoomInBtn').onclick = () => setSlideZoom(slideZoom + 0.1);
+    document.getElementById('zoomOutBtn').onclick = () => setSlideZoom(slideZoom - 0.1);
+    zoomResetBtn.onclick = () => setSlideZoom(1);
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+        setSlideZoom(slideZoom + (e.deltaY < 0 ? 0.1 : -0.1));
+      }
+    }, { passive: false });
+
+    // REVEAL ANSWERS (CHALLENGE 1 & 2)
+    document.querySelectorAll('.reveal-btn').forEach(btn => {
+      const td = btn.parentElement;
+      const origLabel = btn.textContent;
+      const ans = btn.dataset.ans;
+      td.dataset.ans = ans;
+      td.dataset.origLabel = origLabel;
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${ans}</b>`;
+      };
+    });
+
+    document.querySelectorAll('.reveal-all-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const container = document.getElementById(btn.dataset.target);
+        container.querySelectorAll('td[data-ans]').forEach(td => {
+          td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`;
+        });
+      };
+    });
+
+    document.querySelectorAll('.hide-all-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const container = document.getElementById(btn.dataset.target);
+        container.querySelectorAll('td[data-ans]').forEach(td => {
+          const newBtn = document.createElement('button');
+          newBtn.type = 'button';
+          newBtn.className = 'reveal-btn';
+          newBtn.textContent = td.dataset.origLabel;
+          newBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`;
+          };
+          td.innerHTML = '';
+          td.appendChild(newBtn);
+        });
+      };
+    });
+
+    // INTERACTIVE SANDBOX (STEP 9)
+    const sbInitial = [
+      { row: 3, name: 'Nguyễn Minh An', scores: [8.5, 7.5, 9.0, 9.5] },
+      { row: 4, name: 'Trần Gia Bảo', scores: [7.0, 8.0, 6.5, 8.5] },
+      { row: 5, name: 'Lê Thảo Chi', scores: [9.5, 9.0, 9.5, 10.0] },
+      { row: 6, name: 'Phạm Hoàng Dũng', scores: [6.5, 7.0, 7.5, 'Nghỉ'] },
+      { row: 7, name: 'Vũ Ngọc Hà', scores: [8.0, 8.5, 8.0, 9.0] }
+    ];
+    let sbStudents = sbInitial.map(s => ({ ...s, scores: [...s.scores] }));
+    let sbRow3Active = false;
+    let sbFilledAll = false;
+    let sbStatsActive = false;
+    let sbShowFormulas = false;
+
+    const sbBody = document.getElementById('sbBody');
+    const sbInput = document.getElementById('sbFormulaInput');
+    const sbFeedback = document.getElementById('sbFeedback');
+
+    function calcStudent(scores) {
+      const nums = scores.filter(v => typeof v === 'number');
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const avg = nums.length ? sum / nums.length : 0;
+      return { sum: Number(sum.toFixed(1)), avg: Number(avg.toFixed(1)) };
+    }
+
+    function renderSandbox(flashRow = null) {
+      const avgs = [];
+      const rowsHtml = sbStudents.map((st, idx) => {
+        const hasFormula = (idx === 0 && sbRow3Active) || (idx > 0 && sbFilledAll);
+        const { sum, avg } = calcStudent(st.scores);
+        if (hasFormula) avgs.push(avg);
+        const flashCls = (flashRow === st.row || flashRow === 'all') ? ' flash' : '';
+
+        const scoreCells = st.scores.map((sc, sIdx) => {
+          if (sc === '') {
+            return `<td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td>`;
+          }
+          if (typeof sc !== 'number') {
+            return `<td class="num" style="color:#d97706">${sc}</td>`;
+          }
+          return `
+            <td class="num">
+              <button type="button" class="qty-btn" data-st="${idx}" data-sc="${sIdx}" data-delta="-0.5">−</button>
+              <span style="display:inline-block;min-width:28px">${sc.toFixed(1)}</span>
+              <button type="button" class="qty-btn" data-st="${idx}" data-sc="${sIdx}" data-delta="0.5">+</button>
+            </td>
+          `;
+        }).join('');
+
+        const sumCell = hasFormula
+          ? (sbShowFormulas ? `<code style="color:#1d4ed8">=SUM(C${st.row}:F${st.row})</code>` : sum.toFixed(1))
+          : `<span style="color:#94a3b8;font-weight:500">${idx === 0 ? '(Chưa nhập)' : '—'}</span>`;
+
+        const avgCell = (idx === 0 && sbFilledAll) || (idx > 0 && sbFilledAll)
+          ? (sbShowFormulas ? `<code style="color:#1d4ed8">=AVERAGE(C${st.row}:F${st.row})</code>` : avg.toFixed(1))
+          : `<span style="color:#94a3b8;font-weight:500">—</span>`;
+
+        return `
+          <tr>
+            <td class="row-num">${st.row}</td>
+            <td><b>${st.name}</b></td>
+            ${scoreCells}
+            <td class="calc-cell${flashCls}">${sumCell}</td>
+            <td class="calc-cell${flashCls}">${avgCell}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const maxAvg = avgs.length ? Math.max(...avgs).toFixed(1) : '—';
+      const minAvg = avgs.length ? Math.min(...avgs).toFixed(1) : '—';
+      const tinCount = sbStudents.filter(s => typeof s.scores[3] === 'number').length;
+      const totalStudents = sbStudents.length;
+
+      const statsRow = sbStatsActive ? `
+        <tr style="background:#ecfdf5">
+          <td class="row-num">8</td>
+          <td colspan="3" style="font-weight:800;color:#065f46">
+            🏆 TB Cao nhất: ${sbShowFormulas ? '<code>=MAX(H3:H7)</code>' : `<b style="color:#047857">${maxAvg}</b>`}
+            &nbsp;·&nbsp;
+            📉 Thấp nhất: ${sbShowFormulas ? '<code>=MIN(H3:H7)</code>' : `<b style="color:#e11d48">${minAvg}</b>`}
+          </td>
+          <td colspan="4" style="font-weight:800;color:#1e40af">
+            🔢 Có điểm Tin: ${sbShowFormulas ? '<code>=COUNT(F3:F7)</code>' : `<b>${tinCount}</b>`}
+            &nbsp;·&nbsp;
+            📝 Sĩ số: ${sbShowFormulas ? '<code>=COUNTA(B3:B7)</code>' : `<b>${totalStudents}</b>`}
+          </td>
+        </tr>
+      ` : '';
+
+      sbBody.innerHTML = rowsHtml + statsRow;
+
+      sbBody.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const stIdx = Number(btn.dataset.st);
+          const scIdx = Number(btn.dataset.sc);
+          const delta = Number(btn.dataset.delta);
+          const cur = sbStudents[stIdx].scores[scIdx];
+          sbStudents[stIdx].scores[scIdx] = Math.min(10, Math.max(0, Number((cur + delta).toFixed(1))));
+          renderSandbox(sbStudents[stIdx].row);
+          if (sbRow3Active) showToast('⚡ Điểm thay đổi ➔ SUM, AVERAGE, MAX, MIN tự nhảy!');
+        };
+      });
+    }
+
+    function applyG3Formula() {
+      const raw = sbInput.value.trim().toUpperCase().replace(/\s+/g, '');
+      if (raw === '=SUM(C3:F3)') {
+        sbRow3Active = true;
+        renderSandbox(3);
+        const { sum } = calcStudent(sbStudents[0].scores);
+        sbFeedback.innerHTML = `✅ <b>Chuẩn xác!</b> Ô <code>G3</code> đã tự tính Tổng = <b>${sum.toFixed(1)}</b>. Giờ bấm <b>⬇️ Kéo Fill Handle (Tổng &amp; TB)</b>!`;
+        showToast('✓ Hàm =SUM(C3:F3) chính xác!');
+      } else if (!raw.startsWith('=')) {
+        sbFeedback.innerHTML = '❌ <b>Thiếu dấu = ở đầu!</b> Hãy gõ <code>=SUM(C3:F3)</code>.';
+      } else if (raw.includes('+')) {
+        sbFeedback.innerHTML = '❌ Dùng dấu hai chấm <code>:</code> thay cho dấu <code>+</code> bên trong hàm: <code>=SUM(C3:F3)</code>.';
+      } else {
+        sbFeedback.innerHTML = '❌ Chưa chuẩn rồi! Gợi ý: Cộng từ C3 đến F3 ➔ gõ <code>=SUM(C3:F3)</code>.';
+      }
+    }
+
+    document.getElementById('sbApplyBtn').onclick = (e) => { e.stopPropagation(); applyG3Formula(); };
+    sbInput.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') applyG3Formula(); });
+    document.getElementById('sbHintBtn').onclick = (e) => { e.stopPropagation(); sbInput.value = '=SUM(C3:F3)'; applyG3Formula(); };
+
+    document.getElementById('sbFillSumBtn').onclick = (e) => {
+      e.stopPropagation();
+      if (!sbRow3Active) { sbInput.value = '=SUM(C3:F3)'; sbRow3Active = true; }
+      sbFilledAll = true;
+      document.getElementById('sbActiveCell').textContent = 'H3';
+      sbInput.value = '=AVERAGE(C3:F3)';
+      renderSandbox('all');
+      sbFeedback.innerHTML = '✨ <b>Đã kéo Fill Handle cho cả Tổng &amp; TB!</b> Để ý bạn Dũng (dòng 6) có chữ <code>"Nghỉ"</code> nên <code>AVERAGE</code> tự chia cho 3 môn. Bấm tiếp <b>📊 Tính MAX / MIN / COUNT / COUNTA</b>!';
+      showToast('⬇️ Đã tính SUM & AVERAGE toàn bảng!');
+    };
+
+    document.getElementById('sbStatsBtn').onclick = (e) => {
+      e.stopPropagation();
+      if (!sbFilledAll) { sbRow3Active = true; sbFilledAll = true; }
+      sbStatsActive = true;
+      renderSandbox('all');
+      sbFeedback.innerHTML = '🎉 <b>Hoàn hảo!</b> Chú ý <code>COUNT(F3:F7) = 4</code> (bỏ qua chữ "Nghỉ"), còn <code>COUNTA(B3:B7) = 5</code>. Thử bấm <b>+ / −</b> để thấy mọi chỉ số tự nhảy!';
+      showToast('📊 Đã bật Thống kê MAX / MIN / COUNT / COUNTA!');
+    };
+
+    const sbToggleBtn = document.getElementById('sbToggleFormulaBtn');
+    sbToggleBtn.onclick = (e) => {
+      e.stopPropagation();
+      sbShowFormulas = !sbShowFormulas;
+      sbToggleBtn.classList.toggle('on', sbShowFormulas);
+      sbToggleBtn.textContent = sbShowFormulas ? '🔢 Hiện lại Kết quả' : '👁️ Soi công thức (Ctrl+~)';
+      renderSandbox();
+    };
+
+    const sbTrapBtn = document.getElementById('sbTrapBtn');
+    const trapStates = ['Nghỉ', '', 0];
+    let trapIdx = 0;
+    sbTrapBtn.onclick = (e) => {
+      e.stopPropagation();
+      trapIdx = (trapIdx + 1) % trapStates.length;
+      const val = trapStates[trapIdx];
+      sbStudents[3].scores[3] = val;
+      if (!sbFilledAll) { sbRow3Active = true; sbFilledAll = true; sbStatsActive = true; }
+      const label = val === '' ? '(Trống)' : (val === 0 ? 'Số 0' : '"Nghỉ"');
+      sbTrapBtn.textContent = `🧪 Đổi ô Tin Dũng: ${label}`;
+      renderSandbox(6);
+      if (val === 0) {
+        sbFeedback.innerHTML = '⚠️ <b>Bẫy Số 0!</b> Điểm TB của Dũng tụt xuống vì chia 4 môn, còn <code>COUNT(F3:F7)</code> tăng lên <b>5</b>!';
+      } else if (val === '') {
+        sbFeedback.innerHTML = '✅ <b>Ô Trống!</b> <code>AVERAGE</code> bỏ qua ô trống (chia 3 môn) và <code>COUNT(F3:F7) = 4</code>.';
+      } else {
+        sbFeedback.innerHTML = '✅ <b>Chữ "Nghỉ"!</b> <code>AVERAGE</code> &amp; <code>COUNT</code> bỏ qua chữ, nhưng <code>COUNTA</code> vẫn đếm!';
+      }
+      showToast(`🧪 Ô Tin của Dũng ➔ ${label}`);
+    };
+
+    document.getElementById('sbResetBtn').onclick = (e) => {
+      e.stopPropagation();
+      sbStudents = sbInitial.map(s => ({ ...s, scores: [...s.scores] }));
+      sbRow3Active = false; sbFilledAll = false; sbStatsActive = false; sbShowFormulas = false;
+      trapIdx = 0;
+      sbTrapBtn.textContent = '🧪 Đổi ô Tin Dũng: "Nghỉ"';
+      sbToggleBtn.classList.remove('on');
+      sbToggleBtn.textContent = '👁️ Soi công thức (Ctrl+~)';
+      document.getElementById('sbActiveCell').textContent = 'G3';
+      sbInput.value = '';
+      renderSandbox();
+      sbFeedback.innerHTML = '👉 Bước 1: Gõ <code>=SUM(C3:F3)</code> vào ô <code>G3</code> rồi nhấn Enter (hoặc bấm <b>💡 Điền mẫu</b>).';
+      showToast('↺ Đã đặt lại Sandbox!');
+    };
+    renderSandbox();
+
+    // QUIZ ENGINE (10 QUESTIONS)
+    const quizQuestions = [
+      {
+        question: "Cú pháp nào dưới đây viết ĐÚNG chuẩn để tính tổng các ô từ B3 đến F3?",
+        options: [
+          "=SUM(B3+F3)",
+          "=SUM(B3:F3)",
+          "SUM(B3:F3)",
+          "=ADD(B3:F3)"
+        ],
+        answer: 1,
+        explain: "Hàm tính tổng là SUM, bắt buộc có dấu = ở đầu và dùng dấu hai chấm (:) để biểu thị vùng liên tục từ B3 đến F3."
+      },
+      {
+        question: "Trong Google Sheets, để tính điểm TRUNG BÌNH CỘNG của vùng C3:F3, em dùng hàm nào?",
+        options: [
+          "=AVG(C3:F3)",
+          "=AVERAGE(C3:F3)",
+          "=MEAN(C3:F3)",
+          "=SUM(C3:F3)/2"
+        ],
+        answer: 1,
+        explain: "Google Sheets dùng tên đầy đủ là AVERAGE. Nếu gõ =AVG(...) sẽ bị báo lỗi #NAME?."
+      },
+      {
+        question: "Hàm =MAX(H3:H30) có công dụng gì?",
+        options: [
+          "Tính tổng từ H3 đến H30",
+          "Tìm giá trị lớn nhất trong vùng H3:H30",
+          "Tìm giá trị nhỏ nhất trong vùng H3:H30",
+          "Đếm số ô có dữ liệu trong H3:H30"
+        ],
+        answer: 1,
+        explain: "MAX (Maximum) dùng để tìm con số lớn nhất trong một dải ô, ví dụ Điểm TB cao nhất lớp."
+      },
+      {
+        question: "Sự khác nhau cốt lõi giữa hàm COUNT và COUNTA là gì?",
+        options: [
+          "COUNT đếm chữ, COUNTA đếm số",
+          "COUNT chỉ đếm ô chứa SỐ; COUNTA đếm mọi ô KHÔNG RỖNG (cả Chữ lẫn Số)",
+          "COUNT nhanh hơn COUNTA",
+          "Không có sự khác nhau nào"
+        ],
+        answer: 1,
+        explain: "COUNT chỉ đếm các ô chứa số, còn COUNTA (Count All) đếm tất cả các ô có dữ liệu (không phân biệt chữ hay số)."
+      },
+      {
+        question: "Nếu cột B (từ B3 đến B10) chứa Họ tên của 8 học sinh (dữ liệu dạng Chữ), hàm =COUNT(B3:B10) trả về kết quả nào?",
+        options: [
+          "8",
+          "0",
+          "#VALUE!",
+          "1"
+        ],
+        answer: 1,
+        explain: "Vì Họ tên là dạng Chữ (Text) nên COUNT bỏ qua hết và trả về 0. Muốn đếm sĩ số theo tên phải dùng =COUNTA(B3:B10)."
+      },
+      {
+        question: "Vùng C3:F3 có giá trị: 8, 9, 10 và ô F3 ĐỂ TRỐNG. Hàm =AVERAGE(C3:F3) sẽ trả về kết quả là bao nhiêu?",
+        options: [
+          "6.75 (chia cho 4)",
+          "9 (chia cho 3)",
+          "#DIV/0!",
+          "27"
+        ],
+        answer: 1,
+        explain: "Hàm AVERAGE tự động bỏ qua ô trống, chỉ lấy (8 + 9 + 10) chia cho 3 ô có số = 9."
+      },
+      {
+        question: "Cũng vùng C3:F3 với 3 môn đầu là 8, 9, 10, nhưng ô F3 bị nhập số 0 thay vì để trống. Kết quả của =AVERAGE(C3:F3) lúc này là:",
+        options: [
+          "9 (chia cho 3)",
+          "6.75 (chia cho 4)",
+          "0",
+          "#VALUE!"
+        ],
+        answer: 1,
+        explain: "Số 0 là một giá trị số hợp lệ nên AVERAGE vẫn tính cả ô F3 vào phép chia 4: (8+9+10+0)/4 = 6.75."
+      },
+      {
+        question: "Biểu tượng nút AutoSum trên thanh công cụ Google Sheets có hình gì?",
+        options: [
+          "fx",
+          "Σ (Chữ Sigma)",
+          "%",
+          "$"
+        ],
+        answer: 1,
+        explain: "Nút Σ (Sigma) nằm ở thanh công cụ cho phép chèn nhanh SUM, AVERAGE, COUNT, MAX, MIN chỉ bằng 1 cú nhấp chuột."
+      },
+      {
+        question: "Công thức =SUM(C3,F3) khác với =SUM(C3:F3) ở điểm nào?",
+        options: [
+          "Không khác gì nhau",
+          "=SUM(C3,F3) chỉ cộng đúng 2 ô C3 và F3; còn =SUM(C3:F3) cộng cả 4 ô C3, D3, E3, F3",
+          "=SUM(C3,F3) bị lỗi #NAME?",
+          "=SUM(C3:F3) chỉ cộng 2 ô đầu cuối"
+        ],
+        answer: 1,
+        explain: "Dấu phẩy (,) liệt kê các ô rời rạc, còn dấu hai chấm (:) lấy toàn bộ dải ô liên tục từ ô đầu đến ô cuối."
+      },
+      {
+        question: "Khi gõ =AVARAGE(C3:F3) rồi nhấn Enter, Google Sheets báo lỗi #NAME?. Nguyên nhân là gì?",
+        options: [
+          "Vùng C3:F3 bị trống",
+          "Viết sai chính tả tên hàm (đúng phải là AVERAGE)",
+          "Quên kẻ viền bảng",
+          "Cột quá hẹp"
+        ],
+        answer: 1,
+        explain: "#NAME? nghĩa là Google Sheets không nhận ra tên hàm do gõ sai chính tả. Mẹo: hãy gõ 2 chữ đầu rồi bấm Tab để chọn từ gợi ý!"
+      }
+    ];
+
+    let quizIndex = 0, quizScore = 0;
+    let quizAnswered = Array(quizQuestions.length).fill(false);
+    const quizDotsWrap = document.getElementById('quizDotsWrap');
+    function initQuizDots() {
+      quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}" style="cursor:pointer" title="Xem câu ${i + 1}">${i + 1}</div>`).join('');
+      quizDotsWrap.querySelectorAll('.quiz-dot').forEach((d, i) => {
+        d.onclick = (e) => { e.stopPropagation(); quizIndex = i; renderQuizStep(); };
+      });
+    }
+    initQuizDots();
+    function restartQuiz() {
+      quizIndex = 0; quizScore = 0; quizAnswered = Array(quizQuestions.length).fill(false);
+      document.getElementById('quizScoreNumber').textContent = '0';
+      initQuizDots();
+      renderQuizStep();
+    }
+    document.getElementById('quizQuickRestartBtn').onclick = (e) => { e.stopPropagation(); restartQuiz(); showToast('↺ Đã làm mới Quiz!'); };
+
+    function renderQuizStep() {
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quizCounterBadge').textContent = `Câu hỏi ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = `${quizIndex + 1}. ${q.question}`;
+      const optionsWrap = document.getElementById('quizOptionsWrap');
+      optionsWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'quiz-btn';
+        btn.innerHTML = `<span class="letter-badge">${letters[idx]}</span> <span>${opt}</span>`;
+        btn.onclick = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } handleAnswer(idx); };
+        optionsWrap.appendChild(btn);
+      });
+      document.getElementById('quizFeedbackBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      document.getElementById('quizStatusHint').textContent = 'Chọn một đáp án đúng nhất để tiếp tục.';
+      document.querySelectorAll('.quiz-dot').forEach((d, i) => d.classList.toggle('current', i === quizIndex));
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (quizAnswered[quizIndex]) return;
+      quizAnswered[quizIndex] = true;
+      const q = quizQuestions[quizIndex];
+      const buttons = document.querySelectorAll('#quizOptionsWrap .quiz-btn');
+      if (chosenIdx === q.answer) {
+        buttons[chosenIdx].classList.add('correct');
+        quizScore++;
+        document.getElementById('quizScoreNumber').textContent = quizScore;
+        document.getElementById(`qDot${quizIndex}`).classList.add('done');
+        showToast('🎉 Chính xác! Tuyệt vời!');
+      } else {
+        buttons[chosenIdx].classList.add('wrong');
+        buttons[q.answer].classList.add('correct');
+        const dot = document.getElementById(`qDot${quizIndex}`);
+        dot.style.background = '#f43f5e'; dot.style.color = '#ffffff';
+        showToast('Chưa chính xác, xem giải thích bên dưới nhé!');
+      }
+      buttons.forEach(b => { b.style.pointerEvents = 'none'; b.disabled = true; });
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      document.getElementById('quizFeedbackText').textContent = q.explain;
+      feedbackBox.style.display = 'flex';
+      feedbackBox.style.background = (chosenIdx === q.answer) ? '#ecfdf5' : '#fff1f2';
+      feedbackBox.style.color = (chosenIdx === q.answer) ? '#065f46' : '#9f1239';
+      feedbackBox.style.border = (chosenIdx === q.answer) ? '1px solid #a7f3d0' : '1px solid #fecdd3';
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (quizIndex === quizQuestions.length - 1) ? '🎉 Xem kết quả chung cuộc' : 'Câu tiếp theo ➔';
+      document.getElementById('quizStatusHint').textContent = 'Bấm nút bên phải để tiếp tục.';
+    }
+
+    const quizNextBtnEl = document.getElementById('quizNextBtn');
+    quizNextBtnEl.onclick = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (quizIndex < quizQuestions.length - 1) { quizIndex++; renderQuizStep(); }
+      else {
+        showToast(`🎉 Hoàn thành xuất sắc với ${quizScore}/${quizQuestions.length} điểm!`);
+        document.getElementById('quizOptionsWrap').innerHTML = `
+          <div style="text-align:center;padding:24px;background:#ecfdf5;border-radius:16px;border:2px solid #6ee7b7">
+            <div style="font-size:2.8rem;margin-bottom:6px">🏆</div>
+            <h3 style="color:#065f46;margin:0 0 8px">Hoàn Thành Thử Thách Buổi 04!</h3>
+            <p style="color:#047857;font-size:1.08rem;margin:0 0 16px">
+              Kết quả: <b>${quizScore} / ${quizQuestions.length}</b> (${Math.round((quizScore / quizQuestions.length) * 100)}%)
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px">
+              <button type="button" class="btn-hud" id="btnRestartQuiz" style="background:#059669;border:none;padding:10px 20px">↺ Làm lại</button>
+              <button type="button" class="btn-hud" onclick="impress().goto('step-summary')" style="background:#0f172a;border:none;padding:10px 20px">Sang Tổng Kết ➔</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('quizFeedbackBox').style.display = 'none';
+        quizNextBtnEl.style.display = 'none';
+        document.getElementById('quizStatusHint').textContent = 'Đã hoàn thành 10/10 câu hỏi!';
+        document.getElementById('btnRestartQuiz').onclick = (re) => {
+          if (re) { re.preventDefault(); re.stopPropagation(); }
+          restartQuiz();
+        };
+      }
+    };
+    renderQuizStep();
+  </script>
+</body>
+</html>
