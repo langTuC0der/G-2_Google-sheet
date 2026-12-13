@@ -227,7 +227,13 @@
         product: "Sản phẩm: Bảng Tổng kết Điểm Học kỳ",
         ready: true,
         slide: "buoi-04-bo-5-ham-kinh-dien.html",
-        homework: "buoi-04-bai-tap.html"
+        homework: "buoi-04-bai-tap.html",
+        homework2: "buoi-04-bai-tap-2.html",
+        homework2Label: "🟢 Cơ bản",
+        homework3: "buoi-04-bai-tap-3.html",
+        homework3Label: "🟡 Vận dụng",
+        homework4: "buoi-04-bai-tap-4.html",
+        homework4Label: "🔴 Mức Khó"
       },
       {
         num: "Buổi 05",
@@ -304,8 +310,9 @@
             ${s.ready ? `
               <a class="btn-sm solid" href="${s.slide}">▶ Slide 3D</a>
               <a class="btn-sm outline" href="${s.homework}">📝 Bài tập 1</a>
-              ${s.homework2 ? `<a class="btn-sm outline" href="${s.homework2}">🎯 Bài tập 2</a>` : ''}
-              ${s.homework3 ? `<a class="btn-sm outline" href="${s.homework3}">🚀 Bài tập 3</a>` : ''}
+              ${s.homework2 ? `<a class="btn-sm outline" href="${s.homework2}">${s.homework2Label || '🎯 Bài tập 2'}</a>` : ''}
+              ${s.homework3 ? `<a class="btn-sm outline" href="${s.homework3}">${s.homework3Label || '🚀 Bài tập 3'}</a>` : ''}
+              ${s.homework4 ? `<a class="btn-sm outline" href="${s.homework4}">${s.homework4Label || '🔥 Bài tập 4'}</a>` : ''}
             ` : `
               <span class="btn-sm disabled">Đang phát triển theo lộ trình</span>
             `}
