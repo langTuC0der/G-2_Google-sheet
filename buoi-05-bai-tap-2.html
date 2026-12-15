@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 2 (Mức Cơ Bản) · Quy Đổi Giá Truyện &amp; Đồ Dùng USD · Buổi 05</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46;
+    }
+    .progress-track { width: 100px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); background: white; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+
+    .container { max-width: 980px; margin: 24px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #065f46 0%, #0f172a 90%); color: white;
+      padding: 28px 32px; border-radius: 22px; margin-bottom: 22px;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 760px; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15,23,42,.04);
+    }
+    .section h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--navy); }
+    .task-list { display: grid; gap: 10px; }
+    .task-item {
+      display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item.done { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    .banner { background: #065f46 !important; color: #fff !important; text-align: center; font-size: 0.95rem; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .fx { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; color: #047857; background: #f0fdf4; }
+    .sum-row td { background: #ecfdf5; font-weight: 900; color: #065f46; }
+    .tip-box {
+      margin-top: 14px; padding: 14px 18px; border-radius: 13px; background: #ecfdf5;
+      border: 1px solid #a7f3d0; color: #065f46; font-size: 0.9rem;
+    }
+    @media print { .topbar, .btn { display: none; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>🟢 Bài Tập 2 (Cơ Bản) · Quy Đổi Giá Đồ Dùng Từ USD (Buổi 05)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 5 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-05-bai-tap.html">📄 Phiếu tổng hợp</a>
+      <a class="btn" href="buoi-05-bai-tap-3.html">🟡 Mức Vận dụng</a>
+      <a class="btn" href="buoi-05-dia-chi-tuong-doi-tuyet-doi.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(16,185,129,.25);color:#6ee7b7;padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">MỨC ĐỘ 1 · CƠ BẢN · BUỔI 05</span>
+      <h1>Quy Đổi Giá Món Đồ Yêu Thích Từ USD Sang VNĐ</h1>
+      <p>
+        Làm quen thao tác khóa cố định <b>1 ô tham số duy nhất</b> (Tỷ giá USD ở <code>C2</code>) bằng phím <kbd>F4</kbd> để kéo Fill Handle hàng loạt mà không bị trượt ô.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B05_CoBan_QuyDoiUSD_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Nhập ô Tỷ giá:</b> Tại ô <code>B2</code> gõ chữ <code>Tỷ giá USD:</code>, tại ô <code>C2</code> nhập số <code>25000</code> và định dạng tiền tệ <code>₫</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Nhập danh sách 5 món đồ (dòng 5–9):</b> Nhập Tên món ở cột A và Giá USD ở cột B theo bảng mẫu bên dưới.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Quy đổi sang VNĐ (Cột C):</b> Tại ô <code>C5</code> viết công thức lấy Giá USD nhân với ô Tỷ giá <code>C2</code> (nhớ bấm <kbd>F4</kbd> khóa ô Tỷ giá trước khi nhấn Enter!), sau đó kéo Fill Handle xuống <code>C9</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Dòng Tổng cộng (Dòng 10):</b> Dùng hàm tính tổng cho cột Giá USD (<code>B10</code>) và cột Giá VNĐ (<code>C10</code>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Kiểm tra tính động:</b> Thử sửa ô <code>C2</code> từ <code>25000</code> thành <code>26000</code> để chắc chắn toàn bộ cột C tự nhảy số chính xác.</div></label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Kết Quả Mong Đợi (Khi Tỷ giá = 25.000 ₫)</h2>
+      <table>
+        <thead>
+          <tr><th colspan="3" class="banner">BẢNG QUY ĐỔI GIÁ ĐỒ DÙNG TỪ USD SANG VNĐ</th></tr>
+          <tr>
+            <th>A · Tên món đồ</th>
+            <th style="text-align:right">B · Giá USD</th>
+            <th style="text-align:right">C · Giá VNĐ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bộ truyện tranh Doraemon (5 tập)</td><td class="num">$8</td><td class="fx">200.000 ₫</td></tr>
+          <tr><td>Bình giữ nhiệt thể thao</td><td class="num">$14</td><td class="fx">350.000 ₫</td></tr>
+          <tr><td>Balo chống gù</td><td class="num">$24</td><td class="fx">600.000 ₫</td></tr>
+          <tr><td>Chuột không dây học tập</td><td class="num">$12</td><td class="fx">300.000 ₫</td></tr>
+          <tr><td>Đèn bàn chống cận</td><td class="num">$18</td><td class="fx">450.000 ₫</td></tr>
+          <tr class="sum-row">
+            <td>TỔNG CỘNG (Dòng 10)</td>
+            <td style="text-align:right">$76</td>
+            <td style="text-align:right">1.900.000 ₫</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        💡 <b>Tự kiểm tra:</b> Nếu ở dòng 6 trở đi kết quả bị ra <code>0 ₫</code> hoặc báo lỗi, hãy nhấn <kbd>Ctrl + ~</kbd> để kiểm tra xem ô <code>C2</code> đã được khóa bằng dấu <code>$</code> chưa nhé!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+  </script>
+</body>
+</html>

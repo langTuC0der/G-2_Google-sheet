@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 4 (Mức Khó) · Ma Trận Bảng Cửu Chương 10×10 · Buổi 05</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --rose: #e11d48; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #be123c; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: #ffe4e6;
+      border: 1px solid #fecdd3; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #9f1239;
+    }
+    .progress-track { width: 100px; height: 7px; background: #fecdd3; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--rose); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); background: white; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+
+    .container { max-width: 1040px; margin: 24px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #881337 0%, #0f172a 90%); color: white;
+      padding: 28px 32px; border-radius: 22px; margin-bottom: 22px;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 820px; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15,23,42,.04);
+    }
+    .section h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--navy); }
+    .task-list { display: grid; gap: 10px; }
+    .task-item {
+      display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item.done { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    .banner { background: #9f1239 !important; color: #fff !important; font-size: 0.95rem; }
+    .hdr-col { background: #fef3c7; color: #92400e; font-weight: 800; }
+    .hdr-row { background: #ede9fe; color: #5b21b6; font-weight: 800; }
+    .fx { font-weight: 800; color: #047857; background: #f0fdf4; }
+    .tip-box {
+      margin-top: 14px; padding: 14px 18px; border-radius: 13px; background: #fff1f2;
+      border: 1px solid #fecdd3; color: #9f1239; font-size: 0.9rem;
+    }
+    @media print { .topbar, .btn { display: none; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>🔴 Bài Tập 4 (Mức Khó) · Ma Trận Bảng Cửu Chương 10×10 (Buổi 05)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 5 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-05-bai-tap-2.html">🟢 Mức Cơ bản</a>
+      <a class="btn" href="buoi-05-bai-tap-3.html">🟡 Mức Vận dụng</a>
+      <a class="btn" href="buoi-05-dia-chi-tuong-doi-tuyet-doi.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(244,63,94,.25);color:#fecdd3;padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">MỨC ĐỘ 3 · KHÓ (NÂNG CAO) · BUỔI 05</span>
+      <h1>Thử Thách Boss: Viết 1 Công Thức Duy Nhất Lấp Đầy 100 Ô!</h1>
+      <p>
+        Làm chủ <b>Địa chỉ Hỗn hợp</b> (chỉ khóa Cột hoặc chỉ khóa Dòng) để xây dựng <b>Bảng Cửu Chương 10×10</b> chỉ bằng đúng <b>1 công thức</b> tại ô đầu tiên rồi kéo cả sang ngang lẫn xuống dưới!
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B05_Kho_CuuChuong_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Tạo khung hàng và cột:</b> Tại hàng 2 (từ <code>B2</code> đến <code>K2</code>) nhập dãy số từ <code>1</code> đến <code>10</code> (dùng Fill Handle). Tại cột A (từ <code>A3</code> đến <code>A12</code>) nhập dãy số từ <code>1</code> đến <code>10</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Thử thách 1 công thức duy nhất tại <code>B3</code>:</b> Suy nghĩ xem thừa số ở cột A cần khóa cột hay khóa dòng, và thừa số ở hàng 2 cần khóa cột hay khóa dòng. Hãy viết đúng 1 công thức nhân tại ô <code>B3</code>!</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Kéo Fill Handle 2 chiều:</b> Kéo công thức từ <code>B3</code> sang phải hết ô <code>K3</code>, sau đó giữ nguyên vùng đang bôi đen <code>B3:K3</code> và kéo thẳng xuống dòng <code>12</code> để hoàn thiện toàn bộ 100 ô!</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Kiểm tra chéo:</b> Đối chiếu kết quả ô <code>K12</code> (phải ra <b>100</b>) và ô <code>F7</code> (5 × 5 = <b>25</b>). Nếu ra số khổng lồ hàng triệu, nghĩa là em đã quên khóa hỗn hợp!</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Thống kê Tổng ma trận (Ô <code>L13</code>):</b> Ở ô <code>L13</code>, viết hàm tính tổng toàn bộ 100 ô từ <code>B3</code> đến <code>K12</code> (kết quả chuẩn phải ra đúng <b>3.025</b>!).</div></label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Kết Quả Mong Đợi (Minh Họa 6×6 Đầu Tiên)</h2>
+      <table>
+        <thead>
+          <tr><th colspan="8" class="banner">MA TRẬN BẢNG CỬU CHƯƠNG TỰ ĐỘNG (1 CÔNG THỨC DUY NHẤT)</th></tr>
+          <tr>
+            <th>A \ B–K</th><th>B (1)</th><th>C (2)</th><th>D (3)</th><th>E (4)</th><th>F (5)</th><th>...</th><th>K (10)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hdr-row">2 (Hàng tiêu đề)</td><td class="hdr-col">1</td><td class="hdr-col">2</td><td class="hdr-col">3</td><td class="hdr-col">4</td><td class="hdr-col">5</td><td class="hdr-col">...</td><td class="hdr-col">10</td>
+          </tr>
+          <tr><td class="hdr-row">3 (Số 1)</td><td class="fx">1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>...</td><td>10</td></tr>
+          <tr><td class="hdr-row">4 (Số 2)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>...</td><td>20</td></tr>
+          <tr><td class="hdr-row">5 (Số 3)</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>...</td><td>30</td></tr>
+          <tr><td class="hdr-row">6 (Số 4)</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>...</td><td>40</td></tr>
+          <tr><td class="hdr-row">7 (Số 5)</td><td>5</td><td>10</td><td>15</td><td>20</td><td class="fx">25</td><td>...</td><td>50</td></tr>
+          <tr><td class="hdr-row">...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+          <tr><td class="hdr-row">12 (Số 10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>...</td><td class="fx">100</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        🧠 <b>Thử thách Mở rộng:</b> Nếu tạo thêm một Sheet 2 làm <b>Bảng Tính Giá Vé Xem Phim</b> (Hàng tiêu đề là 3 loại ghế: <i>Thường, VIP, Sweetbox</i>; Cột tiêu đề là 4 khung giờ: <i>Sáng, Trưa, Chiều, Tối</i>), em hãy áp dụng đúng tư duy Địa chỉ Hỗn hợp vừa học để tính bảng giá cộng phụ thu chỉ bằng 1 công thức!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+  </script>
+</body>
+</html>

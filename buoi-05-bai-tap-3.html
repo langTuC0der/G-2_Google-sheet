@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 3 (Mức Vận Dụng) · Giảm Giá &amp; Tỷ Trọng Doanh Thu % · Buổi 05</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --amber: #d97706; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: #fef3c7;
+      border: 1px solid #fde68a; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #92400e;
+    }
+    .progress-track { width: 100px; height: 7px; background: #fde68a; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--amber); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); background: white; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+
+    .container { max-width: 980px; margin: 24px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #78350f 0%, #0f172a 90%); color: white;
+      padding: 28px 32px; border-radius: 22px; margin-bottom: 22px;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 780px; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15,23,42,.04);
+    }
+    .section h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--navy); }
+    .task-list { display: grid; gap: 10px; }
+    .task-item {
+      display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item.done { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    .banner { background: #92400e !important; color: #fff !important; text-align: center; font-size: 0.95rem; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .fx { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; color: #047857; background: #f0fdf4; }
+    .sum-row td { background: #ecfdf5; font-weight: 900; color: #065f46; }
+    .tip-box {
+      margin-top: 14px; padding: 14px 18px; border-radius: 13px; background: #fffbeb;
+      border: 1px solid #fde68a; color: #92400e; font-size: 0.9rem;
+    }
+    @media print { .topbar, .btn { display: none; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>🟡 Bài Tập 3 (Vận Dụng) · Giảm Giá &amp; Tỷ Trọng Doanh Thu % (Buổi 05)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 6 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-05-bai-tap-2.html">🟢 Mức Cơ bản</a>
+      <a class="btn" href="buoi-05-bai-tap-4.html">🔴 Mức Khó</a>
+      <a class="btn" href="buoi-05-dia-chi-tuong-doi-tuyet-doi.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(245,158,11,.25);color:#fde68a;padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">MỨC ĐỘ 2 · VẬN DỤNG · BUỔI 05</span>
+      <h1>Hóa Đơn Đồng Phục CLB &amp; Phân Tích Tỷ Trọng Doanh Thu <code>%</code></h1>
+      <p>
+        Vận dụng khóa tuyệt đối cho <b>2 loại ô khác nhau</b>: ô tham số giảm giá ở đầu bảng (<code>C2</code>) và ô Tổng doanh thu ở cuối bảng (<code>C10</code>) để tính tỷ trọng đóng góp mà không bị lỗi <code>#DIV/0!</code>.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B05_VanDung_TyTrong_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Nhập ô Giảm giá:</b> Tại ô <code>B2</code> gõ <code>Mức giảm giá:</code>, tại ô <code>C2</code> nhập <code>10%</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Nhập 5 mặt hàng (dòng 5–9):</b> Nhập Tên hàng (Cột A) và Doanh thu gốc (Cột B) theo bảng mẫu.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Tính Thực thu sau giảm giá (Cột C):</b> Tại <code>C5</code> viết công thức tính số tiền còn lại sau khi trừ mức giảm ở <code>C2</code> (nhớ dùng ngoặc <code>()</code> và khóa ô giảm giá!), rồi kéo Fill Handle xuống <code>C9</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Dòng Tổng cộng (Dòng 10):</b> Dùng hàm tính tổng cho cột B (<code>B10</code>) và cột C (<code>C10</code>).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Tính Tỷ trọng % từng món (Cột D):</b> Tại <code>D5</code> viết công thức lấy Thực thu của món chia cho Tổng thực thu ở <code>C10</code> (nhớ khóa cứng mẫu số!), kéo xuống <code>D9</code> và định dạng phần trăm <code>%</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Kiểm chứng tổng tỷ trọng (Ô <code>D10</code>):</b> Tính tổng cột D từ <code>D5</code> đến <code>D9</code>, kết quả phải bằng đúng <b>100%</b>.</div></label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Kết Quả Mong Đợi (Mức giảm = 10%)</h2>
+      <table>
+        <thead>
+          <tr><th colspan="4" class="banner">BÁO CÁO DOANH THU &amp; TỶ TRỌNG ĐÓNG GÓP CLB</th></tr>
+          <tr>
+            <th>A · Mặt hàng</th>
+            <th style="text-align:right">B · Doanh thu gốc</th>
+            <th style="text-align:right">C · Thực thu (-10%)</th>
+            <th style="text-align:right">D · Tỷ trọng %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Áo đồng phục lớp</td><td class="num">160.000 ₫</td><td class="fx">144.000 ₫</td><td class="fx">16.0%</td></tr>
+          <tr><td>Balo CLB</td><td class="num">300.000 ₫</td><td class="fx">270.000 ₫</td><td class="fx">30.0%</td></tr>
+          <tr><td>Bình nước in tên</td><td class="num">140.000 ₫</td><td class="fx">126.000 ₫</td><td class="fx">14.0%</td></tr>
+          <tr><td>Mũ lưỡi trai</td><td class="num">100.000 ₫</td><td class="fx">90.000 ₫</td><td class="fx">10.0%</td></tr>
+          <tr><td>Sổ tay bìa cứng</td><td class="num">300.000 ₫</td><td class="fx">270.000 ₫</td><td class="fx">30.0%</td></tr>
+          <tr class="sum-row">
+            <td>TỔNG CỘNG (Dòng 10)</td>
+            <td style="text-align:right">1.000.000 ₫</td>
+            <td style="text-align:right">900.000 ₫</td>
+            <td style="text-align:right">100.0%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        🚀 <b>Thử thách Tư duy:</b> Nếu em đổi ô giảm giá <code>C2</code> từ <code>10%</code> lên <code>25%</code>, cột <b>Thực thu (C)</b> thay đổi, nhưng cột <b>Tỷ trọng % (D)</b> có thay đổi không? Hãy tự sửa trên Google Sheets và giải thích vì sao!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+  </script>
+</body>
+</html>
