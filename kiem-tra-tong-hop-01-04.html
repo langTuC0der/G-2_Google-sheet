@@ -104,7 +104,7 @@
       <strong>📝 Kiểm Tra Tổng Hợp (Buổi 01–04)</strong>
     </div>
     <div class="score-pill">
-      <span id="totalScorePill">Tổng điểm: 0 / 50 đ (TN: 0/20 · TH: 0/30)</span>
+      <span id="totalScorePill">Tổng điểm: 0 / 100 đ (TN: 0/20 · TH: 0/80)</span>
     </div>
     <button type="button" class="btn" onclick="window.print()">🖨️ In đề thi</button>
   </header>
@@ -119,9 +119,10 @@
       </p>
       <div class="quick-nav">
         <a class="quick-chip" href="#part-a">Phần A: Trắc nghiệm (20đ)</a>
-        <a class="quick-chip" href="#part-b">Phần B: Thực hành Google Sheets (30đ)</a>
-        <a class="quick-chip" href="#sample-table">Bảng đối chiếu kết quả</a>
-        <a class="quick-chip" href="#rubric">Rubric chấm điểm (50đ)</a>
+        <a class="quick-chip" href="#part-b">Bài 1: Sheet BanHang (35đ)</a>
+        <a class="quick-chip" href="#part-b2">Bài 2: Sheet NguyenLieu (25đ)</a>
+        <a class="quick-chip" href="#part-b3">Bài 3: Sheet PhanCong (20đ)</a>
+        <a class="quick-chip" href="#rubric">Rubric chấm điểm (100đ)</a>
       </div>
     </section>
 
@@ -142,8 +143,8 @@
     <!-- PHẦN B: THỰC HÀNH -->
     <section class="section" id="part-b">
       <div class="section-head">
-        <h2>💻 Phần B: Thực Hành Đề Tài Thực Tế Trên Google Sheets (30 Điểm)</h2>
-        <span class="badge badge-amber">Thời gian: 40 phút</span>
+        <h2>💻 Phần B · Bài Thực Hành 1: Sheet <code>BanHang</code> (35 Điểm)</h2>
+        <span class="badge badge-amber">Tổng Phần B: 80 điểm (3 Sheet Tabs)</span>
       </div>
       <p>Em tạo tệp Google Sheets mới tên <code>KiemTra_GD3_B1_4_[TenEm]</code> và hoàn thành các yêu cầu quản lý <b>Gian hàng Hội chợ Ẩm thực Lớp 7A</b> dưới đây (<i>không dùng hàm ngoài chương trình 4 buổi đầu</i>):</p>
 
@@ -202,10 +203,92 @@
       </table>
     </section>
 
+    <!-- BÀI THỰC HÀNH 2: NGUYÊN LIỆU -->
+    <section class="section" id="part-b2">
+      <div class="section-head">
+        <h2>🛒 Bài Thực Hành 2: Sheet <code>NguyenLieu</code> — Chi Phí &amp; Dự Toán (25 Điểm)</h2>
+        <span class="badge badge-blue">Kiểm tra Buổi 02, 03, 04</span>
+      </div>
+      <p>Trong cùng tệp Google Sheets trên, em bấm dấu <code>+</code> góc dưới trái để tạo thêm Sheet thứ 2 đặt tên là <code>NguyenLieu</code> và thực hiện:</p>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>1. Nhập &amp; Định dạng (Buổi 02):</b> Gộp ô tiêu đề dòng 1, nhập 5 nhóm nguyên liệu (dòng 3–7) với Số lượng, Đơn giá và Ngân sách dự kiến; định dạng tiền tệ <code>₫</code>, kẻ viền và căn lề chuẩn.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>2. Tính Thành tiền thực tế &amp; Chênh lệch (Buổi 03):</b> Tại cột D, viết công thức tính <b>Số lượng × Đơn giá</b>; tại cột F, viết công thức tính <b>Ngân sách dự kiến − Thành tiền thực tế</b> (kéo Fill Handle cho cả 5 dòng).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>3. Thống kê Chi phí (Buổi 04):</b> Ở dòng 8–11, dùng hàm tính <b>Tổng chi phí thực tế</b>, <b>Tổng dự kiến</b>, <b>Tổng chênh lệch</b>, <b>Món nguyên liệu tốn tiền nhất</b>, <b>Ít tiền nhất</b> và <b>Chi phí TB mỗi loại</b>.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="6" class="banner">BẢNG DỰ TOÁN &amp; CHI PHÍ MUA NGUYÊN LIỆU HỘI CHỢ</th></tr>
+          <tr>
+            <th>A · Nhóm nguyên liệu</th>
+            <th style="text-align:right">B · Số lượng</th>
+            <th style="text-align:right">C · Đơn giá</th>
+            <th style="text-align:right">D · Thực tế</th>
+            <th style="text-align:right">E · Dự kiến</th>
+            <th style="text-align:right">F · Chênh lệch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Trà &amp; Sữa đặc</td><td class="num">10</td><td class="num">45.000 ₫</td><td class="fx">450.000 ₫</td><td class="num">500.000 ₫</td><td class="fx">50.000 ₫</td></tr>
+          <tr><td>Bánh tráng &amp; Khô bò</td><td class="num">8</td><td class="num">50.000 ₫</td><td class="fx">400.000 ₫</td><td class="num">380.000 ₫</td><td class="fx" style="color:#e11d48">-20.000 ₫</td></tr>
+          <tr><td>Cá viên &amp; Dầu ăn</td><td class="num">5</td><td class="num">60.000 ₫</td><td class="fx">300.000 ₫</td><td class="num">300.000 ₫</td><td class="fx">0 ₫</td></tr>
+          <tr><td>Chanh sả &amp; Đường</td><td class="num">4</td><td class="num">25.000 ₫</td><td class="fx">100.000 ₫</td><td class="num">120.000 ₫</td><td class="fx">20.000 ₫</td></tr>
+          <tr><td>Ly, ống hút, hộp</td><td class="num">2</td><td class="num">75.000 ₫</td><td class="fx">150.000 ₫</td><td class="num">150.000 ₫</td><td class="fx">0 ₫</td></tr>
+          <tr class="sum-row">
+            <td colspan="3" style="text-align:right">TỔNG CỘNG (Dòng 8):</td>
+            <td style="text-align:right">1.400.000 ₫</td>
+            <td style="text-align:right">1.450.000 ₫</td>
+            <td style="text-align:right">50.000 ₫</td>
+          </tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Nguyên liệu tốn tiền nhất (Dòng 9):</td><td class="fx">450.000 ₫</td><td colspan="2"></td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Nguyên liệu ít tiền nhất (Dòng 10):</td><td class="fx">100.000 ₫</td><td colspan="2"></td></tr>
+          <tr><td colspan="3" style="text-align:right;font-weight:700">Chi phí trung bình mỗi loại (Dòng 11):</td><td class="fx">280.000 ₫</td><td colspan="2"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BÀI THỰC HÀNH 3: PHÂN CÔNG -->
+    <section class="section" id="part-b3">
+      <div class="section-head">
+        <h2>👥 Bài Thực Hành 3: Sheet <code>PhanCong</code> — Chấm Công &amp; Bẫy Dữ Liệu (20 Điểm)</h2>
+        <span class="badge badge-rose">Kiểm tra chuyên sâu Buổi 04</span>
+      </div>
+      <p>Tạo thêm Sheet thứ 3 đặt tên là <code>PhanCong</code> theo dõi số giờ trực 3 ca của 6 bạn (chú ý có đủ cả số <code>0</code>, chữ <code>"Xin phép"</code> và ô trống):</p>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>1. Tính Tổng giờ &amp; Trung bình/ca:</b> Ở cột E tính Tổng giờ của từng bạn; ở cột F tính Trung bình số giờ mỗi ca đã trực (làm tròn 1 số thập phân).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>2. Xử lý bẫy <code>COUNT</code> vs <code>COUNTA</code> (Dòng 9–12):</b> Dùng hàm phù hợp để đếm: <b>Tổng thành viên đăng ký</b> (6), <b>Số bạn có trực Ca Trưa</b> (3 — tính cả số <code>0</code>), <b>Số bạn đã báo trạng thái Ca Chiều</b> (5 — tính cả chữ <code>"Xin phép"</code>), và tìm <b>Tổng giờ cao nhất</b> (12).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>3. Giải thích lỗi thực tế:</b> Quan sát ô <code>F8</code> của Quốc Khánh (3 ca đều trống nên hàm trung bình báo <code>#DIV/0!</code>) và ghi chú ngắn bên cạnh lý do vì sao lỗi này xuất hiện.</div></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="6" class="banner">BẢNG CHẤM CÔNG GIỜ TRỰC HỘI CHỢ (3 CA)</th></tr>
+          <tr>
+            <th>A · Họ tên</th>
+            <th style="text-align:right">B · Ca Sáng</th>
+            <th style="text-align:right">C · Ca Trưa</th>
+            <th style="text-align:right">D · Ca Chiều</th>
+            <th style="text-align:right">E · Tổng giờ</th>
+            <th style="text-align:right">F · TB/ca</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nguyễn Minh An</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="fx">10</td><td class="fx">3.3</td></tr>
+          <tr><td>Trần Gia Bảo</td><td class="num">3</td><td class="num" style="color:#e11d48">0</td><td class="num">4</td><td class="fx">7</td><td class="fx">2.3</td></tr>
+          <tr><td>Lê Thảo Chi</td><td class="num">4</td><td class="num">4</td><td class="num" style="color:#d97706">Xin phép</td><td class="fx">8</td><td class="fx">4.0</td></tr>
+          <tr><td>Phạm Hoàng Dũng</td><td class="num">3</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="num">3</td><td class="fx">6</td><td class="fx">3.0</td></tr>
+          <tr><td>Vũ Ngọc Hà</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="fx">12</td><td class="fx">4.0</td></tr>
+          <tr><td>Đỗ Quốc Khánh</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="fx">0</td><td class="fx" style="color:#e11d48">#DIV/0!</td></tr>
+          <tr><td colspan="5" style="text-align:right;font-weight:700">Tổng số thành viên đăng ký (theo cột Họ tên · Dòng 9):</td><td class="fx">6</td></tr>
+          <tr><td colspan="5" style="text-align:right;font-weight:700">Số bạn có dữ liệu số ở Ca Trưa (Dòng 10):</td><td class="fx">3</td></tr>
+          <tr><td colspan="5" style="text-align:right;font-weight:700">Số bạn đã xác nhận trạng thái Ca Chiều (Dòng 11):</td><td class="fx">5</td></tr>
+          <tr><td colspan="5" style="text-align:right;font-weight:700">Tổng giờ trực cao nhất đội (Dòng 12):</td><td class="fx">12</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <!-- RUBRIC -->
     <section class="section" id="rubric">
       <div class="section-head">
-        <h2>🏆 Bảng Điểm Tổng Kết (50 Điểm = 20đ Trắc Nghiệm + 30đ Thực Hành)</h2>
+        <h2>🏆 Bảng Điểm Tổng Kết (100 Điểm = 20đ Trắc Nghiệm + 80đ Thực Hành)</h2>
         <span class="badge" id="finalRankBadge">Chưa chấm</span>
       </div>
       <table>
@@ -216,26 +299,26 @@
           <tr>
             <td><b>Phần A · Trắc nghiệm 10 câu</b></td>
             <td style="text-align:center;font-weight:800">20 đ</td>
-            <td>Chấm tự động từ Phần A phía trên.</td>
+            <td>Chấm tự động từ Phần A phía trên (2 đ/câu).</td>
             <td style="text-align:center;font-weight:800;color:#1e40af" id="partAScoreCell">0 đ</td>
           </tr>
           <tr>
-            <td><b>B1 · Nhập liệu &amp; Định dạng (Buổi 01–02)</b></td>
-            <td style="text-align:center;font-weight:800">8 đ</td>
-            <td>Đổi tên Sheet, Merge, Wrap Text, nhập số thuần, định dạng <code>₫</code>, <code>%</code>, căn lề, kẻ viền sạch đẹp.</td>
-            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="8" value="0" style="width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
+            <td><b>Phần B · Bài 1: Sheet <code>BanHang</code></b></td>
+            <td style="text-align:center;font-weight:800">35 đ</td>
+            <td>Nhập liệu chuẩn, định dạng <code>₫</code>/<code>%</code>, công thức giảm giá <code>()</code>, Bộ 5 Hàm + <code>COUNTA</code>, Lãi ròng &amp; Chia 4 tổ.</td>
+            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="35" value="0" style="width:66px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
           </tr>
           <tr>
-            <td><b>B2 · Phép toán &amp; Fill Handle (Buổi 03)</b></td>
-            <td style="text-align:center;font-weight:800">10 đ</td>
-            <td>Tính đúng Thành tiền có giảm giá bằng ngoặc <code>()</code>, kéo Fill Handle, tính Lãi ròng &amp; Chia 4 tổ.</td>
-            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="10" value="0" style="width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
+            <td><b>Phần B · Bài 2: Sheet <code>NguyenLieu</code></b></td>
+            <td style="text-align:center;font-weight:800">25 đ</td>
+            <td>Công thức nhân/trừ + Fill Handle, Tổng thực tế/dự kiến/chênh lệch, <code>MAX</code>, <code>MIN</code>, <code>AVERAGE</code>, định dạng sạch đẹp.</td>
+            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="25" value="0" style="width:66px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
           </tr>
           <tr>
-            <td><b>B3 · Bộ 5 Hàm &amp; <code>COUNTA</code> (Buổi 04)</b></td>
-            <td style="text-align:center;font-weight:800">12 đ</td>
-            <td>Dùng chuẩn <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code>, <code>COUNTA</code>; xử lý đúng ô trống và chữ.</td>
-            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="12" value="0" style="width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
+            <td><b>Phần B · Bài 3: Sheet <code>PhanCong</code></b></td>
+            <td style="text-align:center;font-weight:800">20 đ</td>
+            <td>Tính Tổng giờ &amp; TB/ca, phân biệt chuẩn <code>COUNT</code> vs <code>COUNTA</code>, hiểu đúng bẫy số <code>0</code>, ô trống &amp; <code>#DIV/0!</code>.</td>
+            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="20" value="0" style="width:66px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
           </tr>
         </tbody>
       </table>
@@ -336,13 +419,13 @@
       });
       const total = partAScore + partBScore;
       document.getElementById('partAScoreCell').textContent = `${partAScore} đ`;
-      document.getElementById('totalScorePill').textContent = `Tổng điểm: ${total} / 50 đ (TN: ${partAScore}/20 · TH: ${partBScore}/30)`;
+      document.getElementById('totalScorePill').textContent = `Tổng điểm: ${total} / 100 đ (TN: ${partAScore}/20 · TH: ${partBScore}/80)`;
       const rankBadge = document.getElementById('finalRankBadge');
       if (total === 0) rankBadge.textContent = 'Chưa chấm';
-      else if (total >= 45) rankBadge.textContent = `🏆 Xuất sắc (${total}/50)`;
-      else if (total >= 35) rankBadge.textContent = `🌟 Giỏi (${total}/50)`;
-      else if (total >= 25) rankBadge.textContent = `👍 Đạt (${total}/50)`;
-      else rankBadge.textContent = `💪 Cần ôn thêm (${total}/50)`;
+      else if (total >= 90) rankBadge.textContent = `🏆 Xuất sắc (${total}/100)`;
+      else if (total >= 75) rankBadge.textContent = `🌟 Giỏi (${total}/100)`;
+      else if (total >= 50) rankBadge.textContent = `👍 Đạt (${total}/100)`;
+      else rankBadge.textContent = `💪 Cần ôn thêm (${total}/100)`;
     }
 
     document.getElementById('submitQuizBtn').onclick = () => {
