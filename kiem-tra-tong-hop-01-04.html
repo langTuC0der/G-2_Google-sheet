@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Kiểm Tra Tổng Hợp (Buổi 01–04) · Hội Chợ Ẩm Thực Lớp 7A · GĐ3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --blue: #2563eb; --amber: #d97706; --rose: #e11d48;
+      --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .score-pill {
+      display: flex; align-items: center; gap: 10px; background: var(--emerald-soft);
+      border: 1px solid #a7f3d0; padding: 6px 16px; border-radius: 99px; font-size: 0.85rem; font-weight: 800; color: #065f46;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line);
+      background: white; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+    .btn.primary:hover { background: var(--emerald-dark); color: white; }
+
+    .container { max-width: 1040px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 85%); color: white;
+      padding: 32px 36px; border-radius: 24px; margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, .22);
+    }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3vw, 2.25rem); }
+    .hero p { margin: 0 0 18px; color: #cbd5e1; max-width: 800px; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-chip {
+      padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); color: #e2e8f0; font-size: 0.78rem; font-weight: 700;
+    }
+    .quick-chip:hover { background: rgba(16,185,129,.35); color: white; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .section h2 { margin: 0; font-size: 1.28rem; color: var(--navy); }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; background: #d1fae5; color: #065f46; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    /* Quiz styles */
+    .q-card {
+      border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; background: #f8fafc;
+    }
+    .q-title { font-weight: 800; color: var(--navy); margin-bottom: 10px; font-size: 0.96rem; }
+    .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 720px) { .q-opts { grid-template-columns: 1fr; } }
+    .q-opt {
+      display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: white; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    }
+    .q-opt:hover { border-color: var(--emerald); background: #f0fdf4; }
+    .q-opt.correct-opt { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .q-opt.wrong-opt { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+    .q-explain { margin-top: 8px; font-size: 0.84rem; font-weight: 600; display: none; padding: 8px 12px; border-radius: 8px; }
+
+    /* Tasks & Tables */
+    .task-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+      border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item.done { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 800; color: var(--navy); }
+    .banner { background: #064e3b !important; color: #fff !important; text-align: center; font-size: 0.95rem; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .fx { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; color: #047857; background: #f0fdf4; }
+    .sum-row td { background: #ecfdf5; font-weight: 900; color: #065f46; }
+
+    @media print { .topbar, .btn { display: none; } body { background: white; } .section { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="index.html">🏠 Cổng GĐ3</a>
+      <strong>📝 Kiểm Tra Tổng Hợp (Buổi 01–04)</strong>
+    </div>
+    <div class="score-pill">
+      <span id="totalScorePill">Tổng điểm: 0 / 50 đ (TN: 0/20 · TH: 0/30)</span>
+    </div>
+    <button type="button" class="btn" onclick="window.print()">🖨️ In đề thi</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">BÀI KIỂM TRA ĐÁNH GIÁ CHẶNG 1 · BUỔI 01 – 04 · 60 PHÚT</span>
+      <h1>Đề Tài Thực Tế: Quản Lý Gian Hàng Hội Chợ Ẩm Thực Lớp 7A</h1>
+      <p>
+        Bài kiểm tra tổng hợp toàn bộ kiến thức 4 buổi đầu tiên: <b>Cấu trúc bảng tính (B01)</b>, <b>Nhập liệu chuẩn &amp; Định dạng (B02)</b>,
+        <b>Công thức `+ - * / ()` &amp; Fill Handle (B03)</b> và <b>Bộ 5 Hàm kinh điển + `COUNTA` (B04)</b>.
+      </p>
+      <div class="quick-nav">
+        <a class="quick-chip" href="#part-a">Phần A: Trắc nghiệm (20đ)</a>
+        <a class="quick-chip" href="#part-b">Phần B: Thực hành Google Sheets (30đ)</a>
+        <a class="quick-chip" href="#sample-table">Bảng đối chiếu kết quả</a>
+        <a class="quick-chip" href="#rubric">Rubric chấm điểm (50đ)</a>
+      </div>
+    </section>
+
+    <!-- PHẦN A: TRẮC NGHIỆM -->
+    <section class="section" id="part-a">
+      <div class="section-head">
+        <h2>🧠 Phần A: Trắc Nghiệm Tư Duy Dữ Liệu (10 Câu · 20 Điểm)</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge badge-blue" id="quizResultBadge">Chưa nộp bài</span>
+          <button type="button" class="btn primary" id="submitQuizBtn">✓ Nộp &amp; Chấm điểm</button>
+          <button type="button" class="btn" id="resetQuizBtn">↺ Làm lại</button>
+        </div>
+      </div>
+      <p style="margin-top:0;color:var(--muted)">Mỗi câu đúng được <b>2 điểm</b>. Chọn đáp án cho cả 10 câu rồi bấm <b>✓ Nộp &amp; Chấm điểm</b> để xem kết quả và lời giải.</p>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- PHẦN B: THỰC HÀNH -->
+    <section class="section" id="part-b">
+      <div class="section-head">
+        <h2>💻 Phần B: Thực Hành Đề Tài Thực Tế Trên Google Sheets (30 Điểm)</h2>
+        <span class="badge badge-amber">Thời gian: 40 phút</span>
+      </div>
+      <p>Em tạo tệp Google Sheets mới tên <code>KiemTra_GD3_B1_4_[TenEm]</code> và hoàn thành các yêu cầu quản lý <b>Gian hàng Hội chợ Ẩm thực Lớp 7A</b> dưới đây (<i>không dùng hàm ngoài chương trình 4 buổi đầu</i>):</p>
+
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>1. Khởi tạo &amp; Tổ chức bảng (Buổi 01–02):</b> Đổi tên Sheet 1 thành <code>BanHang</code>. Gộp ô (Merge) dòng 1 làm tiêu đề bảng; bật <b>Wrap Text</b> cho tiêu đề cột dòng 2; nhập đúng dữ liệu 6 món ở dòng 3–8 (nhập số thuần, không gõ chữ <code>đ</code> hay <code>%</code> dính vào số).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>2. Định dạng chuyên nghiệp (Buổi 02):</b> Định dạng cột Đơn giá &amp; Thành tiền theo tiền tệ <code>₫</code>, cột Giảm giá theo <code>%</code>, cột Đánh giá hiển thị 1 số thập phân; căn lề chuẩn (Chữ trái – Số phải), tô màu tiêu đề và kẻ viền toàn bảng.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>3. Tính Thành tiền sau giảm giá (Buổi 03):</b> Tại cột E (<code>E3</code>), viết công thức tính <b>Số lượng × Đơn giá × (1 − Giảm giá)</b> rồi kéo Fill Handle xuống <code>E7</code>. Riêng món <b>Kem cuộn Thái</b> (dòng 8) chưa bán được cái nào nên <b>để trống ô E8</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>4. Thống kê bằng Bộ 5 Hàm &amp; <code>COUNTA</code> (Buổi 04):</b> Ở khu vực cuối bảng (dòng 9–14), dùng hàm để tính tự động: <b>Tổng số lượng bán</b>, <b>Tổng doanh thu</b>, <b>Doanh thu TB mỗi món đã bán</b>, <b>Doanh thu cao nhất</b>, <b>Doanh thu thấp nhất</b>, <b>Số món đã có doanh thu</b> (ra 5) và <b>Tổng số món trong thực đơn</b> (ra 6).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>5. Điểm Đánh giá &amp; Bẫy Ô trống (Buổi 04):</b> Ở cuối cột F, dùng hàm tính <b>Điểm đánh giá trung bình</b> các món đã được chấm (bỏ qua chữ <code>"Chưa chấm"</code> và ô trống).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>6. Quyết toán Quỹ lớp (Buổi 03):</b> Nhập Chi phí thuê gian hàng <code>200.000 ₫</code> vào dòng 15. Dùng công thức tính <b>Tiền lãi ròng của lớp</b> (Tổng doanh thu − Chi phí) và <b>Tiền quỹ chia đều cho 4 tổ</b>.</div></label>
+      </div>
+    </section>
+
+    <!-- BẢNG MẪU ĐỐI CHIẾU -->
+    <section class="section" id="sample-table">
+      <div class="section-head">
+        <h2>👀 Bảng Số Liệu Đầu Vào &amp; Kết Quả Đối Chiếu (Tự Kiểm Tra)</h2>
+        <span class="badge badge-rose">Chỉ đối chiếu số, tự viết công thức</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th colspan="6" class="banner">BÁO CÁO BÁN HÀNG HỘI CHỢ ẨM THỰC LỚP 7A</th></tr>
+          <tr>
+            <th>A · Tên món</th>
+            <th style="text-align:right">B · Số lượng</th>
+            <th style="text-align:right">C · Đơn giá</th>
+            <th style="text-align:right">D · Giảm giá</th>
+            <th style="text-align:right">E · Thành tiền</th>
+            <th style="text-align:right">F · Đánh giá</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Trà sữa trân châu</td><td class="num">30</td><td class="num">20.000 ₫</td><td class="num">10%</td><td class="fx">540.000 ₫</td><td class="num">9.5</td></tr>
+          <tr><td>Bánh tráng trộn</td><td class="num">40</td><td class="num">15.000 ₫</td><td class="num">0%</td><td class="fx">600.000 ₫</td><td class="num">9.0</td></tr>
+          <tr><td>Cá viên chiên</td><td class="num">25</td><td class="num">20.000 ₫</td><td class="num">20%</td><td class="fx">400.000 ₫</td><td class="num">8.5</td></tr>
+          <tr><td>Nước chanh sả</td><td class="num">20</td><td class="num">10.000 ₫</td><td class="num">0%</td><td class="fx">200.000 ₫</td><td class="num">8.0</td></tr>
+          <tr><td>Xúc xích nướng</td><td class="num">15</td><td class="num">12.000 ₫</td><td class="num">0%</td><td class="fx">180.000 ₫</td><td class="num" style="color:#d97706">Chưa chấm</td></tr>
+          <tr><td>Kem cuộn Thái</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="num">25.000 ₫</td><td class="num">0%</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td><td class="num" style="color:#94a3b8;font-style:italic">(Trống)</td></tr>
+          <tr class="sum-row">
+            <td>TỔNG CỘNG (Dòng 9)</td>
+            <td style="text-align:right">130</td>
+            <td style="text-align:right">—</td>
+            <td style="text-align:right">—</td>
+            <td style="text-align:right">1.920.000 ₫</td>
+            <td style="text-align:right">TB: 8.8</td>
+          </tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Doanh thu trung bình mỗi món đã bán (Dòng 10):</td><td class="fx">384.000 ₫</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Doanh thu món cao nhất (Dòng 11):</td><td class="fx">600.000 ₫</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Doanh thu món thấp nhất (Dòng 12):</td><td class="fx">180.000 ₫</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Số món đã có doanh thu (Dòng 13):</td><td class="fx">5</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Tổng số món trong thực đơn (Dòng 14):</td><td class="fx">6</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Chi phí thuê gian hàng (Dòng 15):</td><td class="num">200.000 ₫</td><td></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:700">Tiền lãi ròng của lớp (Dòng 16):</td><td class="fx">1.720.000 ₫</td><td></td></tr>
+          <tr class="sum-row"><td colspan="4" style="text-align:right">Mỗi tổ nhận được (chia đều 4 tổ · Dòng 17):</td><td style="text-align:right">430.000 ₫</td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- RUBRIC -->
+    <section class="section" id="rubric">
+      <div class="section-head">
+        <h2>🏆 Bảng Điểm Tổng Kết (50 Điểm = 20đ Trắc Nghiệm + 30đ Thực Hành)</h2>
+        <span class="badge" id="finalRankBadge">Chưa chấm</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Hạng mục đánh giá (Kiến thức Buổi 01–04)</th><th style="width:110px;text-align:center">Tối đa</th><th>Tiêu chí đạt chuẩn</th><th style="width:110px;text-align:center">Điểm đạt</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Phần A · Trắc nghiệm 10 câu</b></td>
+            <td style="text-align:center;font-weight:800">20 đ</td>
+            <td>Chấm tự động từ Phần A phía trên.</td>
+            <td style="text-align:center;font-weight:800;color:#1e40af" id="partAScoreCell">0 đ</td>
+          </tr>
+          <tr>
+            <td><b>B1 · Nhập liệu &amp; Định dạng (Buổi 01–02)</b></td>
+            <td style="text-align:center;font-weight:800">8 đ</td>
+            <td>Đổi tên Sheet, Merge, Wrap Text, nhập số thuần, định dạng <code>₫</code>, <code>%</code>, căn lề, kẻ viền sạch đẹp.</td>
+            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="8" value="0" style="width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
+          </tr>
+          <tr>
+            <td><b>B2 · Phép toán &amp; Fill Handle (Buổi 03)</b></td>
+            <td style="text-align:center;font-weight:800">10 đ</td>
+            <td>Tính đúng Thành tiền có giảm giá bằng ngoặc <code>()</code>, kéo Fill Handle, tính Lãi ròng &amp; Chia 4 tổ.</td>
+            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="10" value="0" style="width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
+          </tr>
+          <tr>
+            <td><b>B3 · Bộ 5 Hàm &amp; <code>COUNTA</code> (Buổi 04)</b></td>
+            <td style="text-align:center;font-weight:800">12 đ</td>
+            <td>Dùng chuẩn <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code>, <code>COUNTA</code>; xử lý đúng ô trống và chữ.</td>
+            <td style="text-align:center"><input type="number" class="rubric-score" min="0" max="12" value="0" style="width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "1. (Buổi 01) Trong Google Sheets, mặc định khi nhập DỮ LIỆU CHỮ và DỮ LIỆU SỐ vào ô, chúng tự động căn lề thế nào?",
+        opts: ["Cả hai căn trái", "Chữ căn trái — Số căn phải", "Chữ căn phải — Số căn trái", "Cả hai căn giữa"],
+        ans: 1,
+        exp: "Chữ (Text) mặc định căn trái, còn Số (Number) mặc định căn phải. Đây là dấu hiệu nhận biết cực nhanh khi nhập nhầm số thành chữ."
+      },
+      {
+        q: "2. (Buổi 01) Địa chỉ vùng B2:D5 bao gồm bao nhiêu ô tất cả?",
+        opts: ["4 ô", "8 ô", "12 ô", "16 ô"],
+        ans: 2,
+        exp: "Từ cột B đến D có 3 cột (B, C, D); từ dòng 2 đến 5 có 4 dòng (2, 3, 4, 5) ➔ 3 × 4 = 12 ô."
+      },
+      {
+        q: "3. (Buổi 02) Tại sao khi nhập Đơn giá 20.000 đồng, ta chỉ nên gõ 20000 rồi bật định dạng Tiền tệ thay vì gõ 20000đ?",
+        opts: ["Vì gõ 20000đ sẽ bị biến thành chữ (Text) và gây lỗi #VALUE! khi nhân", "Vì Google Sheets cấm gõ chữ đ", "Vì gõ 20000đ mất nhiều thời gian hơn", "Không có sự khác nhau"],
+        ans: 0,
+        exp: "Gõ dính chữ 'đ' khiến ô thành chuỗi văn bản (Text), không thể dùng trong phép tính toán học."
+      },
+      {
+        q: "4. (Buổi 02) Để tiêu đề cột dài tự động xuống dòng gọn gàng trong 1 ô mà không bị tràn sang ô bên cạnh, em dùng tính năng nào?",
+        opts: ["Merge Cells", "Wrap Text", "Fill Color", "AutoSum"],
+        ans: 1,
+        exp: "Wrap Text (Ngắt dòng tự động) giúp chữ tự xuống dòng bên trong độ rộng của ô."
+      },
+      {
+        q: "5. (Buổi 03) Món Trà sữa có Số lượng ở B3, Đơn giá ở C3, Giảm giá (%) ở D3. Công thức nào tính ĐÚNG Thành tiền sau khi giảm?",
+        opts: ["=B3*C3-D3", "=B3*C3*(1-D3)", "B3*C3*(1-D3)", "=B3*C3*D3"],
+        ans: 1,
+        exp: "Cần có dấu = ở đầu và bọc (1-D3) trong ngoặc tròn để trừ phần giảm giá trước khi nhân."
+      },
+      {
+        q: "6. (Buổi 03) Ô E3 có công thức =B3*C3*(1-D3). Khi kéo Fill Handle xuống ô E4, công thức ở E4 sẽ tự động đổi thành gì?",
+        opts: ["=B3*C3*(1-D3)", "=B4*C4*(1-D4)", "=B4*C3*(1-D3)", "#ERROR!"],
+        ans: 1,
+        exp: "Fill Handle tự động tăng chỉ số dòng tương ứng từ 3 lên 4 cho toàn bộ ô tham chiếu tương đối."
+      },
+      {
+        q: "7. (Buổi 04) Để tính Tổng doanh thu của 6 món từ E3 đến E8, công thức nào viết ĐÚNG chuẩn?",
+        opts: ["=SUM(E3+E8)", "=SUM(E3:E8)", "=ADD(E3:E8)", "SUM(E3:E8)"],
+        ans: 1,
+        exp: "Hàm SUM dùng dấu hai chấm (:) để biểu thị dải ô liên tục từ E3 đến E8."
+      },
+      {
+        q: "8. (Buổi 04) Món thứ 6 (ô E8) để TRỐNG vì chưa bán được cái nào. Hàm =AVERAGE(E3:E8) sẽ chia tổng doanh thu cho mấy?",
+        opts: ["Chia cho 6", "Chia cho 5", "Báo lỗi #DIV/0!", "Ra kết quả 0"],
+        ans: 1,
+        exp: "Hàm AVERAGE tự động bỏ qua ô trống (E8), nên chỉ chia cho 5 món có dữ liệu số."
+      },
+      {
+        q: "9. (Buổi 04) Cột A (A3:A8) là Tên 6 món ăn. Hàm nào đếm ĐÚNG tổng số món trong thực đơn (= 6)?",
+        opts: ["=COUNT(A3:A8)", "=COUNTA(A3:A8)", "=SUM(A3:A8)", "=MAX(A3:A8)"],
+        ans: 1,
+        exp: "COUNT chỉ đếm số (sẽ ra 0 với cột Tên món); COUNTA đếm mọi ô không rỗng kể cả chữ."
+      },
+      {
+        q: "10. (Buổi 04) Cột F (F3:F8) có 4 ô điểm số, 1 ô chữ 'Chưa chấm' và 1 ô trống. Hàm =COUNT(F3:F8) trả về kết quả nào?",
+        opts: ["6", "5", "4", "0"],
+        ans: 2,
+        exp: "COUNT chỉ đếm các ô chứa giá trị số hợp lệ, bỏ qua cả chữ 'Chưa chấm' và ô trống ➔ kết quả là 4."
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    function renderQuiz() {
+      quizContainer.innerHTML = questions.map((item, idx) => `
+        <div class="q-card" id="qCard${idx}">
+          <div class="q-title">${item.q}</div>
+          <div class="q-opts">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="q-opt" id="q${idx}opt${oIdx}">
+                <input type="radio" name="q${idx}" value="${oIdx}">
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="q-explain" id="qExp${idx}"></div>
+        </div>
+      `).join('');
+    }
+    renderQuiz();
+
+    let partAScore = 0;
+    function updateAllScores() {
+      let partBScore = 0;
+      document.querySelectorAll('.rubric-score').forEach(inp => {
+        const max = Number(inp.max);
+        let val = Math.max(0, Math.min(max, Number(inp.value) || 0));
+        inp.value = val;
+        partBScore += val;
+      });
+      const total = partAScore + partBScore;
+      document.getElementById('partAScoreCell').textContent = `${partAScore} đ`;
+      document.getElementById('totalScorePill').textContent = `Tổng điểm: ${total} / 50 đ (TN: ${partAScore}/20 · TH: ${partBScore}/30)`;
+      const rankBadge = document.getElementById('finalRankBadge');
+      if (total === 0) rankBadge.textContent = 'Chưa chấm';
+      else if (total >= 45) rankBadge.textContent = `🏆 Xuất sắc (${total}/50)`;
+      else if (total >= 35) rankBadge.textContent = `🌟 Giỏi (${total}/50)`;
+      else if (total >= 25) rankBadge.textContent = `👍 Đạt (${total}/50)`;
+      else rankBadge.textContent = `💪 Cần ôn thêm (${total}/50)`;
+    }
+
+    document.getElementById('submitQuizBtn').onclick = () => {
+      let correctCount = 0;
+      questions.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+        const expEl = document.getElementById(`qExp${idx}`);
+        item.opts.forEach((_, oIdx) => {
+          const lbl = document.getElementById(`q${idx}opt${oIdx}`);
+          lbl.classList.remove('correct-opt', 'wrong-opt');
+        });
+        document.getElementById(`q${idx}opt${item.ans}`).classList.add('correct-opt');
+        if (chosen && Number(chosen.value) === item.ans) {
+          correctCount++;
+          expEl.style.background = '#ecfdf5'; expEl.style.color = '#065f46';
+          expEl.textContent = '✅ Chính xác! ' + item.exp;
+        } else {
+          if (chosen) document.getElementById(`q${idx}opt${chosen.value}`).classList.add('wrong-opt');
+          expEl.style.background = '#fff1f2'; expEl.style.color = '#9f1239';
+          expEl.textContent = '❌ Chưa đúng. ' + item.exp;
+        }
+        expEl.style.display = 'block';
+      });
+      partAScore = correctCount * 2;
+      document.getElementById('quizResultBadge').textContent = `Đạt ${correctCount}/10 câu (${partAScore}/20 đ)`;
+      updateAllScores();
+    };
+
+    document.getElementById('resetQuizBtn').onclick = () => {
+      partAScore = 0;
+      document.getElementById('quizResultBadge').textContent = 'Chưa nộp bài';
+      renderQuiz();
+      updateAllScores();
+    };
+
+    document.querySelectorAll('.rubric-score').forEach(inp => inp.addEventListener('input', updateAllScores));
+    document.querySelectorAll('.step-cb').forEach(cb => {
+      cb.addEventListener('change', () => cb.closest('.task-item').classList.toggle('done', cb.checked));
+    });
+  </script>
+</body>
+</html>
