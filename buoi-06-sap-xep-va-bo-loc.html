@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buổi 06: Sắp Xếp (Sort) &amp; Bộ Lọc Dữ Liệu (Filter) · GĐ3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --amber-500: #f59e0b;
+      --rose-500: #f43f5e;
+      --purple-600: #7c3aed;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-dark-bg: rgba(15, 23, 42, 0.95);
+      --radius-step: 26px;
+      --shadow-step: 0 25px 70px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 32px 85px rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #064e3b 0%, #0f172a 55%, #020617 100%);
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald-500); outline-offset: 2px; }
+
+    .impress-enabled { pointer-events: none; }
+    .impress-enabled #impress,
+    .impress-enabled .step,
+    .impress-enabled .hud,
+    .impress-enabled button,
+    .impress-enabled a,
+    .impress-enabled input,
+    .impress-enabled select,
+    .impress-enabled .modal,
+    .impress-enabled .drawer,
+    .impress-enabled .interactive-box { pointer-events: auto; }
+
+    #zoomStage {
+      position: fixed; inset: 0; pointer-events: none;
+      transform-origin: center center; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .zoom-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+    .zoom-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #ffffff; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; display: grid; place-items: center; transition: background 0.15s ease;
+    }
+    .zoom-btn:hover { background: var(--emerald-600); }
+    .zoom-label {
+      min-width: 48px; text-align: center; font-size: 0.8rem; font-weight: 800; color: #6ee7b7;
+      cursor: pointer; padding: 4px 6px; border-radius: 99px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .zoom-label:hover { background: rgba(16, 185, 129, 0.28); }
+    #impress { width: 100vw; height: 100vh; }
+
+    .step {
+      position: relative; width: 1100px; min-height: 640px; padding: 40px 48px; margin: 0 auto;
+      border-radius: var(--radius-step); background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: var(--shadow-step);
+      opacity: 0.16; filter: blur(1.5px);
+      transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+      display: flex; flex-direction: column; justify-content: center; cursor: default;
+    }
+    .step.active { opacity: 1; filter: none; box-shadow: var(--shadow-hover); }
+    .step.dark { background: var(--card-dark-bg); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .step.dark h1, .step.dark h2, .step.dark h3 { color: #ffffff; }
+    .step.dark p { color: #cbd5e1; }
+
+    #impress.step-overview .step { opacity: 0.88 !important; filter: none !important; cursor: pointer !important; }
+    #impress.step-overview .step:hover { transform: scale(1.04); border-color: var(--emerald-500); }
+    #overview.step {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      min-height: auto !important; padding: 0 !important; opacity: 1 !important; filter: none !important;
+      pointer-events: none !important;
+    }
+    .overview-banner {
+      top: 72px; left: 50%; transform: translateX(-50%);
+      display: none; text-align: center; width: min(860px, 92vw); padding: 14px 22px;
+      border-radius: 18px; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(16, 185, 129, 0.45); color: white; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    body.impress-on-overview .overview-banner { display: block; }
+
+    h1, h2, h3, h4 { margin-top: 0; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: 2.5rem; font-weight: 900; }
+    h2 { font-size: 1.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    h3 { font-size: 1.24rem; font-weight: 700; color: var(--navy-800); }
+    p { margin-top: 0; line-height: 1.6; color: var(--ink-soft); font-size: 1.02rem; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.92em; }
+    .step.dark code { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    kbd {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      font-family: monospace; font-size: 0.85em; font-weight: 700; color: var(--navy-900);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--emerald-600); margin-bottom: 10px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 99px; background: var(--emerald-500); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .step.dark .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+    .badge-emerald { background: var(--emerald-100); color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+    #impress .step .substep { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    #impress .step .substep.substep-visible { opacity: 1; transform: translateY(0); }
+
+    /* Fixed HUD */
+    .hud { position: fixed; z-index: 1000; pointer-events: auto; }
+    .hud-header {
+      top: 0; left: 0; right: 0; height: 62px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff;
+    }
+    .hud-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--emerald-600);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
+    }
+    .brand-title { font-size: 0.92rem; font-weight: 800; }
+    .brand-title span { display: block; font-size: 0.72rem; font-weight: 500; color: #6ee7b7; }
+    .hud-progress-wrap { flex: 1; max-width: 420px; margin: 0 24px; display: flex; flex-direction: column; gap: 5px; }
+    .hud-progress-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; }
+    .hud-progress-meta span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-progress-bar { height: 6px; background: rgba(255, 255, 255, 0.15); border-radius: 99px; overflow: hidden; }
+    .hud-progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.4s ease; }
+
+    .hud-top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-hud {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff; padding: 7px 13px; border-radius: 9px; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-hud:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-hud.active { background: var(--emerald-600); border-color: var(--emerald-500); }
+
+    .hud-bottom-bar {
+      bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .nav-arrow-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08); color: white; font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .nav-arrow-btn:hover { background: var(--emerald-600); }
+    .slide-badge-indicator { color: #e2e8f0; font-size: 0.84rem; font-weight: 800; min-width: 72px; text-align: center; }
+    .hud-select {
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 99px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; max-width: 240px;
+    }
+    .hud-select option { background: #0f172a; color: #ffffff; }
+
+    /* Sandbox Controls */
+    .sb-toolbar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+    .btn-sb {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff;
+      color: var(--navy-900); font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-sb:hover { border-color: var(--emerald-500); background: var(--emerald-50); }
+    .btn-sb.primary { background: var(--emerald-600); color: #ffffff; border-color: var(--emerald-600); }
+    .btn-sb.primary:hover { background: #047857; }
+    .btn-sb.warn { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .sb-select {
+      padding: 5px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+      font-size: 0.79rem; font-weight: 700; color: var(--navy-900); background: #fff; cursor: pointer;
+    }
+
+    .sb-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.83rem; }
+    .sb-table th, .sb-table td { border: 1px solid #cbd5e1; padding: 6px 9px; }
+    .sb-table th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+    .sb-table .col-hdr { background: #d1fae5; color: #065f46; }
+    .sb-table .row-num { background: #f1f5f9; color: #64748b; font-weight: 800; text-align: center; width: 34px; }
+    .sb-table .row-num.filtered { background: #dbeafe; color: #1d4ed8; }
+    .sb-table .num { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sb-table tr.broken td { background: #fff1f2 !important; color: #9f1239; }
+    .pill-gioi { background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+    .pill-kha { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+    .pill-can { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+
+    .reveal-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+      font-size: 0.82rem; font-weight: 700; color: var(--emerald-600); cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+
+    .mini-sheet { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.86rem; border-radius: 10px; overflow: hidden; }
+    .mini-sheet th, .mini-sheet td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+    .mini-sheet th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+
+    /* Quiz */
+    .quiz-card { background: #ffffff; border-radius: 18px; border: 1px solid var(--line); padding: 22px 26px; }
+    .quiz-dots { display: flex; gap: 6px; }
+    .quiz-dot {
+      width: 24px; height: 24px; border-radius: 6px; background: #e2e8f0; display: grid; place-items: center;
+      font-size: 0.74rem; font-weight: 800; color: var(--muted); transition: all 0.2s ease; cursor: pointer;
+    }
+    .quiz-dot.current { border: 2px solid var(--emerald-600); transform: scale(1.14); }
+    .quiz-dot.done { background: var(--emerald-500); color: white; }
+    .quiz-q-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; line-height: 1.4; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-btn {
+      width: 100%; text-align: left; padding: 11px 16px; border-radius: 11px;
+      border: 1px solid var(--line); background: #f8fafc; font-size: 0.93rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.16s ease;
+    }
+    .quiz-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+    .quiz-btn.correct { background: #ecfdf5 !important; border-color: var(--emerald-500) !important; color: #065f46 !important; }
+    .quiz-btn.wrong { background: #fff1f2 !important; border-color: var(--rose-500) !important; color: #9f1239 !important; }
+    .letter-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: white; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 0.85rem; font-weight: 800; color: var(--emerald-600); flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 11px; font-size: 0.9rem; font-weight: 600;
+      display: none; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+
+    /* Drawer & Modal & Toast */
+    .drawer {
+      position: fixed; top: 62px; bottom: 0; right: 0; width: 420px; background: white;
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25); z-index: 1050; transform: translateX(100%);
+      transition: transform 0.35s ease; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; font-size: 0.92rem; line-height: 1.6; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; place-items: center; padding: 20px;
+    }
+    .modal.show { display: grid; }
+    .modal-box { background: white; border-radius: 22px; padding: 28px 32px; max-width: 620px; width: 100%; position: relative; }
+
+    .toast {
+      position: fixed; bottom: 82px; right: 26px; z-index: 1500;
+      background: rgba(15, 23, 42, 0.95); color: white; padding: 11px 20px;
+      border-radius: 11px; font-size: 0.88rem; font-weight: 700;
+      opacity: 0; transform: translateY(15px); transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="impress-not-supported">
+
+  <!-- TOP HUD -->
+  <header class="hud hud-header">
+    <div class="hud-brand">
+      <div class="brand-icon">06</div>
+      <div class="brand-title">
+        BUỔI 06 · SẮP XẾP (SORT) &amp; BỘ LỌC (FILTER)
+        <span>GĐ3 · Kỹ năng Google Sheets THCS</span>
+      </div>
+    </div>
+
+    <div class="hud-progress-wrap">
+      <div class="hud-progress-meta">
+        <span id="currentStationName">Trạm 1: Khởi động &amp; Ôn tập</span>
+        <span id="progressPercent">5%</span>
+      </div>
+      <div class="hud-progress-bar">
+        <div id="progressFill" class="hud-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-top-actions">
+      <button type="button" class="btn-hud" id="overviewToggleBtn">🌌 Toàn cảnh</button>
+      <button type="button" class="btn-hud" id="teachingDrawerBtn">📋 Giáo án</button>
+      <button type="button" class="btn-hud" id="shortcutsBtn">⌨️ Phím tắt</button>
+      <a href="buoi-06-bai-tap.html" class="btn-hud" style="background:#059669;border-color:#10b981">📝 Phiếu bài tập</a>
+      <a href="index.html" class="btn-hud">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <!-- BOTTOM HUD -->
+  <footer class="hud hud-bottom-bar">
+    <button type="button" class="nav-arrow-btn" id="prevBtn">‹</button>
+    <div class="slide-badge-indicator" id="slideIndicator">1 / 20</div>
+    <button type="button" class="nav-arrow-btn" id="nextBtn">›</button>
+    <select class="hud-select" id="stationJumpSelect" aria-label="Nhảy nhanh tới trạm">
+      <option value="step-intro">Trạm 1: Khởi động</option>
+      <option value="step-goals">Trạm 2: Mục tiêu 100 phút</option>
+      <option value="step-situation">Trạm 3: Vì sao cần Sort &amp; Filter?</option>
+      <option value="step-sort-trap-svg">Trạm 4: Tai nạn Sort lệch dòng</option>
+      <option value="step-sort-basic">Trạm 5: Sort A→Z / Z→A</option>
+      <option value="step-sort-multi">Trạm 6: Sort nhiều cấp</option>
+      <option value="step-filter-svg">Trạm 7: Giải phẫu Bộ lọc (Filter)</option>
+      <option value="step-filter-types">Trạm 8: 3 Kiểu lọc thông minh</option>
+      <option value="step-sandbox">Trạm 9: Sandbox Sort &amp; Filter</option>
+      <option value="step-filter-views">Trạm 10: Filter vs Filter Views</option>
+      <option value="step-hidden-rows">Trạm 11: Bẫy "Mất dữ liệu" khi lọc</option>
+      <option value="step-common-errors">Trạm 12: 4 Lỗi hay gặp</option>
+      <option value="step-challenge-1">Trạm 13: Đoán kết quả Sort/Filter</option>
+      <option value="step-challenge-2">Trạm 14: Bác sĩ Sửa lỗi</option>
+      <option value="step-tips">Trạm 15: Mẹo quản lý bảng lớn</option>
+      <option value="step-class-project">Trạm 16: Dự án tại lớp</option>
+      <option value="step-homework">Trạm 17: Bài tập về nhà</option>
+      <option value="step-quiz">Trạm 18: Trắc nghiệm 10 câu</option>
+      <option value="step-summary">Trạm 19: Tổng kết bài học</option>
+      <option value="overview">Trạm 20: Toàn cảnh 3D</option>
+    </select>
+    <span class="zoom-divider"></span>
+    <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ slide (Phím -)">−</button>
+    <button type="button" class="zoom-label" id="zoomResetBtn" title="Đặt lại 100% (Phím 0)">100%</button>
+    <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to slide (Phím +)">+</button>
+  </footer>
+
+  <!-- OVERVIEW FIXED BANNER -->
+  <div class="hud overview-banner" id="overviewBanner">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="text-align:left">
+        <span class="badge badge-emerald" style="margin-bottom:4px">SƠ ĐỒ 20 TRẠM KHÔNG GIAN 3D</span>
+        <div style="font-size:1.05rem;font-weight:800;color:#fff">Toàn Cảnh Buổi 06 · Sắp Xếp (Sort) &amp; Bộ Lọc (Filter)</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-hud active" onclick="impressApi.goto('step-intro')">Trạm 1: Khởi động</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-sort-trap-svg')">Trạm 4: Lỗi lệch dòng</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-sandbox')">Trạm 9: Sandbox</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-quiz')">Trạm 18: Trắc nghiệm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D CANVAS -->
+  <div id="zoomStage">
+  <div id="impress" data-transition-duration="900">
+
+    <!-- STEP 1: INTRO -->
+    <div id="step-intro" class="step dark" data-x="0" data-y="0" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Giai đoạn 3 · Buổi 06 · Google Sheets</div>
+      <h1>Sắp Xếp (<code>Sort</code>) &amp; Bộ Lọc Dữ Liệu (<code>Filter</code>)</h1>
+      <p style="font-size:1.12rem;max-width:820px">
+        Khi bảng tính có tới 40 học sinh hay 500 món hàng, mắt thường không thể dò từng dòng để tìm Top 3 điểm cao nhất hoặc lọc riêng các bạn Tổ 2!
+        Hôm nay em sẽ làm chủ <b>Sort nhiều cấp</b>, <b>Create a Filter</b> và <b>Filter Views</b> để xây dựng <b>Bảng Xếp Hạng Thành Tích Lớp</b> chuyên nghiệp!
+      </p>
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <span class="badge badge-emerald">PHẦN 1</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Sort Chuẩn Không Lệch Dòng</h4>
+          <p style="font-size:0.86rem;margin:0">Sắp xếp tăng/giảm A→Z, Z→A &amp; sắp xếp nhiều cấp độ.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">PHẦN 2</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Bộ Lọc Thông Minh (Filter)</h4>
+          <p style="font-size:0.86rem;margin:0">Lọc theo giá trị, theo điều kiện số/chữ và theo màu sắc.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">PHẦN 3</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Filter Views Làm Nhóm</h4>
+          <p style="font-size:0.86rem;margin:0">Xem dữ liệu theo cách riêng mà không làm loạn màn hình bạn khác!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: GOALS -->
+    <div id="step-goals" class="step" data-x="1400" data-y="0" data-z="0">
+      <div class="eyebrow">Mục tiêu 100 phút</div>
+      <h2>Hôm Nay Em Sẽ Làm Chủ Những Gì?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep">
+          <h3>🧠 Tư duy tổ chức &amp; an toàn dữ liệu</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:0">
+            <li>Hiểu vì sao <b>không bao giờ</b> chỉ bôi đen 1 cột điểm rồi bấm Sort.</li>
+            <li>Nhận biết dòng bị <b>ẩn tạm thời</b> khi lọc (không phải bị xóa mất dữ liệu!).</li>
+            <li>Phân biệt khi nào dùng <code>Create a filter</code> vs <code>Filter views</code>.</li>
+          </ul>
+        </div>
+        <div class="card substep">
+          <h3>🛠️ Kỹ năng thao tác thực chiến</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:0">
+            <li>Sắp xếp nhiều cấp: ví dụ <b>Tổ (A→Z)</b> rồi <b>Điểm TB (cao → thấp)</b>.</li>
+            <li>Tạo bộ lọc theo <b>Checkboxes</b>, <b>Điều kiện (&ge; 8.5)</b> và <b>Màu sắc</b>.</li>
+            <li>Hoàn thiện <b>Bảng Xếp Hạng Thành Tích Lớp 7A</b> với 2 Filter Views riêng.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: SITUATION -->
+    <div id="step-situation" class="step" data-x="2800" data-y="0" data-z="-200" data-rotate-y="-15">
+      <div class="eyebrow">Tình huống thực tế</div>
+      <h2>Cô Giáo Nhờ Em Tìm Nhanh Trong Bảng Điểm 40 Bạn!</h2>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card" style="border-top:5px solid var(--emerald-600)">
+          <span class="badge badge-emerald">YÊU CẦU 1</span>
+          <h4 style="margin:10px 0 6px">Ai đứng Top 3 lớp?</h4>
+          <p style="font-size:0.88rem;margin:0">Xếp lại bảng từ điểm cao nhất xuống thấp nhất trong 1 giây bằng <b>Sort Z→A</b>.</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--blue-600)">
+          <span class="badge badge-blue">YÊU CẦU 2</span>
+          <h4 style="margin:10px 0 6px">Chỉ hiện bạn Tổ 2!</h4>
+          <p style="font-size:0.88rem;margin:0">Tạm ẩn các tổ khác để đọc báo cáo Tổ 2 nhanh gọn bằng <b>Filter</b>.</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--amber-500)">
+          <span class="badge badge-amber">YÊU CẦU 3</span>
+          <h4 style="margin:10px 0 6px">Tìm bạn &lt; 7.0 để kèm</h4>
+          <p style="font-size:0.88rem;margin:0">Dùng <b>Filter by condition</b> (Nhỏ hơn 7.0) hoặc lọc theo ô tô màu vàng!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: SORT TRAP SVG -->
+    <div id="step-sort-trap-svg" class="step" data-x="4200" data-y="0" data-z="0" data-rotate="10">
+      <div class="eyebrow">Cảnh báo cực kỳ quan trọng</div>
+      <h2>Tai Nạn Kinh Điển: Sort 1 Cột Làm Lệch Dòng Dữ Liệu!</h2>
+      <svg viewBox="0 0 960 320" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#ffffff">
+        <!-- Left: Wrong -->
+        <rect x="25" y="20" width="440" height="280" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+        <text x="245" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#9f1239">❌ SAI: Chỉ bôi đen cột Điểm rồi Sort</text>
+        <rect x="60" y="76" width="180" height="40" fill="#fecdd3" stroke="#f43f5e"/>
+        <text x="150" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#881337">Họ tên (Đứng im)</text>
+        <rect x="240" y="76" width="190" height="40" fill="#fda4af" stroke="#f43f5e"/>
+        <text x="335" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#881337">Điểm (Bị đảo!)</text>
+        <rect x="60" y="116" width="180" height="46" fill="#fff" stroke="#fda4af"/>
+        <text x="150" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Nguyễn Minh An</text>
+        <rect x="240" y="116" width="190" height="46" fill="#ffe4e6" stroke="#f43f5e"/>
+        <text x="335" y="145" text-anchor="middle" font-size="14" font-weight="800" fill="#be123c">9.5 (Của Chi!)</text>
+        <rect x="60" y="162" width="180" height="46" fill="#fff" stroke="#fda4af"/>
+        <text x="150" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Lê Thảo Chi</text>
+        <rect x="240" y="162" width="190" height="46" fill="#ffe4e6" stroke="#f43f5e"/>
+        <text x="335" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#be123c">6.2 (Của An!)</text>
+        <text x="245" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#9f1239">⚠️ Hậu quả: Tên một đằng, điểm một nẻo!</text>
+        <text x="245" y="274" text-anchor="middle" font-size="13" fill="#881337">Bảng điểm hỏng hoàn toàn nếu quên Ctrl+Z</text>
+
+        <!-- Right: Right -->
+        <rect x="495" y="20" width="440" height="280" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+        <text x="715" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">✅ ĐÚNG: Sort cả bảng (hoặc dùng Filter)</text>
+        <rect x="530" y="76" width="180" height="40" fill="#a7f3d0" stroke="#10b981"/>
+        <text x="620" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">Họ tên (Đi kèm)</text>
+        <rect x="710" y="76" width="190" height="40" fill="#a7f3d0" stroke="#10b981"/>
+        <text x="805" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">Điểm TB (Giảm ↓)</text>
+        <rect x="530" y="116" width="180" height="46" fill="#fff" stroke="#6ee7b7"/>
+        <text x="620" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Lê Thảo Chi</text>
+        <rect x="710" y="116" width="190" height="46" fill="#d1fae5" stroke="#10b981"/>
+        <text x="805" y="145" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">9.5 ✅</text>
+        <rect x="530" y="162" width="180" height="46" fill="#fff" stroke="#6ee7b7"/>
+        <text x="620" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Nguyễn Minh An</text>
+        <rect x="710" y="162" width="190" height="46" fill="#d1fae5" stroke="#10b981"/>
+        <text x="805" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">6.2 ✅</text>
+        <text x="715" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">🔒 Cả dòng dữ liệu luôn đi liền với nhau!</text>
+        <text x="715" y="274" text-anchor="middle" font-size="13" fill="#047857">Mẹo: Tích "Data has header row" trước khi Sort</text>
+      </svg>
+    </div>
+
+    <!-- STEP 5: SORT BASIC -->
+    <div id="step-sort-basic" class="step" data-x="5600" data-y="0" data-z="200" data-rotate-y="20">
+      <div class="eyebrow">Kỹ năng 1</div>
+      <h2>Sắp Xếp Cơ Bản: <code>A → Z</code> &amp; <code>Z → A</code></h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card">
+          <span class="badge badge-emerald">DẠNG CHỮ (TEXT)</span>
+          <h4 style="margin:10px 0 6px">Bảng chữ cái A→Z</h4>
+          <p style="font-size:0.88rem;margin:0">Xếp danh sách lớp theo thứ tự tên (An → Bảo → Chi → Dũng) hoặc ngược lại Z→A.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">DẠNG SỐ (NUMBER)</span>
+          <h4 style="margin:10px 0 6px">Tăng dần / Giảm dần</h4>
+          <p style="font-size:0.88rem;margin:0"><b>A→Z:</b> nhỏ nhất lên đầu (0 → 10).<br><b>Z→A:</b> lớn nhất lên đầu (10 → 0).</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">NGÀY THÁNG (DATE)</span>
+          <h4 style="margin:10px 0 6px">Cũ nhất / Mới nhất</h4>
+          <p style="font-size:0.88rem;margin:0">Xếp nhật ký chi tiêu hoặc lịch nộp bài theo thời gian sớm nhất / gần nhất.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;background:#f8fafc">
+        <p style="margin:0;font-size:0.9rem">
+          💡 <b>Đường dẫn trên Google Sheets:</b> Vào menu <code>Data</code> (Dữ liệu) ➔ <code>Sort sheet</code> (sắp xếp cả trang) hoặc <code>Sort range</code> (chỉ sắp xếp vùng bảng đã chọn — an toàn nhất khi trang có tiêu đề lớn ở trên!).
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 6: SORT MULTI -->
+    <div id="step-sort-multi" class="step" data-x="5600" data-y="1300" data-z="0" data-rotate-x="-15">
+      <div class="eyebrow">Kỹ năng 2 · Sort nâng cao</div>
+      <h2>Sắp Xếp Nhiều Cấp (<code>Sort by ... Then by ...</code>)</h2>
+      <p>Khi muốn xếp danh sách theo <b>Tổ tăng dần</b>, và <i>bên trong từng Tổ</i> xếp <b>Điểm TB giảm dần</b>:</p>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep" style="border-left:5px solid var(--emerald-600)">
+          <h4 style="color:#065f46;margin-bottom:8px">4 bước thực hiện chuẩn</h4>
+          <ol style="padding-left:20px;line-height:1.85;font-size:0.9rem;margin:0;color:var(--ink-soft)">
+            <li>Bôi đen <b>toàn bộ bảng</b> (gồm cả hàng tiêu đề).</li>
+            <li>Vào <code>Data ➔ Sort range ➔ Advanced range sorting options</code>.</li>
+            <li>Tích chọn ✅ <b>Data has header row</b> (Dữ liệu có hàng tiêu đề).</li>
+            <li>Chọn <b>Sort by: Tổ (A→Z)</b> ➔ bấm <b>Add another sort column</b> ➔ chọn <b>Điểm TB (Z→A)</b> ➔ <b>Sort</b>!</li>
+          </ol>
+        </div>
+        <div class="card substep" style="background:#0f172a;color:#f8fafc">
+          <h4 style="color:#6ee7b7;margin-bottom:8px">Kết quả sau khi Sort 2 cấp</h4>
+          <table class="mini-sheet" style="color:#1e293b">
+            <thead><tr><th>Tổ (↑)</th><th>Họ tên</th><th>Điểm TB (↓)</th></tr></thead>
+            <tbody>
+              <tr><td style="text-align:center">Tổ 1</td><td>Lê Thảo Chi</td><td style="text-align:right;font-weight:800;color:#047857">9.5</td></tr>
+              <tr><td style="text-align:center">Tổ 1</td><td>Nguyễn Minh An</td><td style="text-align:right">8.2</td></tr>
+              <tr><td style="text-align:center">Tổ 2</td><td>Vũ Ngọc Hà</td><td style="text-align:right;font-weight:800;color:#047857">8.9</td></tr>
+              <tr><td style="text-align:center">Tổ 2</td><td>Trần Gia Bảo</td><td style="text-align:right">6.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7: FILTER SVG -->
+    <div id="step-filter-svg" class="step" data-x="4200" data-y="1300" data-z="-200" data-rotate-y="-20">
+      <div class="eyebrow">Kỹ năng 3 · Bộ lọc dữ liệu</div>
+      <h2>Giải Phẫu Nút Phễu <code>Create a Filter</code></h2>
+      <svg viewBox="0 0 960 300" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#ffffff">
+        <!-- Toolbar -->
+        <rect x="30" y="20" width="900" height="54" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="58" y="53" font-size="15" font-weight="700" fill="#64748b">Menu: Data ➔ Create a filter  |  Biểu tượng trên thanh công cụ:</text>
+        <rect x="530" y="28" width="46" height="38" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="553" y="54" text-anchor="middle" font-size="20" font-weight="900" fill="#047857">▽</text>
+        <text x="596" y="53" font-size="14" font-weight="700" fill="#047857">Bấm 1 lần để bật / tắt phễu lọc</text>
+
+        <!-- Filtered header -->
+        <rect x="30" y="96" width="540" height="44" fill="#065f46"/>
+        <text x="72" y="124" font-size="14" font-weight="800" fill="#fff">Dòng</text>
+        <text x="150" y="124" font-size="14" font-weight="800" fill="#fff">Tổ  ▽</text>
+        <text x="275" y="124" font-size="14" font-weight="800" fill="#fff">Họ tên  ▽</text>
+        <text x="455" y="124" font-size="14" font-weight="800" fill="#fde68a">Điểm TB  ▼</text>
+
+        <!-- Rows with skipped numbers in blue -->
+        <rect x="30" y="140" width="80" height="42" fill="#dbeafe" stroke="#93c5fd"/>
+        <text x="70" y="167" text-anchor="middle" font-size="14" font-weight="900" fill="#1d4ed8">2</text>
+        <rect x="110" y="140" width="460" height="42" fill="#ecfdf5" stroke="#cbd5e1"/>
+        <text x="145" y="167" font-size="14" font-weight="700" fill="#0f172a">Tổ 1 &nbsp;&nbsp;&nbsp;&nbsp; Lê Thảo Chi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 9.5</text>
+
+        <rect x="30" y="182" width="80" height="42" fill="#dbeafe" stroke="#93c5fd"/>
+        <text x="70" y="209" text-anchor="middle" font-size="14" font-weight="900" fill="#1d4ed8">5</text>
+        <rect x="110" y="182" width="460" height="42" fill="#ecfdf5" stroke="#cbd5e1"/>
+        <text x="145" y="209" font-size="14" font-weight="700" fill="#0f172a">Tổ 2 &nbsp;&nbsp;&nbsp;&nbsp; Vũ Ngọc Hà &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8.9</text>
+
+        <rect x="30" y="224" width="80" height="42" fill="#dbeafe" stroke="#93c5fd"/>
+        <text x="70" y="251" text-anchor="middle" font-size="14" font-weight="900" fill="#1d4ed8">8</text>
+        <rect x="110" y="224" width="460" height="42" fill="#ecfdf5" stroke="#cbd5e1"/>
+        <text x="145" y="251" font-size="14" font-weight="700" fill="#0f172a">Tổ 3 &nbsp;&nbsp;&nbsp;&nbsp; Đỗ Quốc Khánh &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 9.1</text>
+
+        <!-- Callout box -->
+        <rect x="595" y="96" width="335" height="170" rx="14" fill="#0f172a"/>
+        <text x="620" y="130" font-size="15" font-weight="800" fill="#6ee7b7">🔍 Dấu hiệu nhận biết đang lọc:</text>
+        <text x="620" y="162" font-size="13.5" fill="#cbd5e1">1. Số dòng (2, 5, 8) đổi màu XANH</text>
+        <text x="620" y="186" font-size="13.5" fill="#cbd5e1">   và nhảy cóc (3, 4, 6, 7 đang ẩn).</text>
+        <text x="620" y="216" font-size="13.5" fill="#cbd5e1">2. Cột đang lọc đổi biểu tượng ▽ → ▼</text>
+        <text x="620" y="246" font-size="13.5" font-weight="700" fill="#fbbf24">✅ Không hề xóa mất dòng nào!</text>
+      </svg>
+    </div>
+
+    <!-- STEP 8: FILTER TYPES -->
+    <div id="step-filter-types" class="step" data-x="2800" data-y="1300" data-z="150">
+      <div class="eyebrow">3 Vũ khí lọc mạnh mẽ</div>
+      <h2>3 Kiểu Lọc Thông Minh Trong Google Sheets</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card substep" style="border-top:5px solid var(--emerald-600)">
+          <span class="badge badge-emerald">1. FILTER BY VALUES</span>
+          <h4 style="margin:10px 0 6px">Lọc theo Giá trị</h4>
+          <p style="font-size:0.88rem;margin:0">Bỏ tích những mục không cần xem, chỉ tích chọn đúng <b>Tổ 2</b> hoặc <b>Xếp loại: Giỏi</b>.</p>
+        </div>
+        <div class="card substep" style="border-top:5px solid var(--blue-600)">
+          <span class="badge badge-blue">2. FILTER BY CONDITION</span>
+          <h4 style="margin:10px 0 6px">Lọc theo Điều kiện</h4>
+          <p style="font-size:0.88rem;margin:0">Tự động lọc mọi dòng <i>Lớn hơn hoặc bằng 8.5</i>, <i>Nhỏ hơn 7.0</i>, <i>Chứa chữ "Nguyễn"</i> hoặc <i>Ô đang trống</i>!</p>
+        </div>
+        <div class="card substep" style="border-top:5px solid var(--amber-500)">
+          <span class="badge badge-amber">3. FILTER BY COLOR</span>
+          <h4 style="margin:10px 0 6px">Lọc theo Màu sắc</h4>
+          <p style="font-size:0.88rem;margin:0">Chỉ hiện các ô được tô màu nền vàng (cần chú ý) hoặc chữ màu đỏ mà không cần nhớ giá trị.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 9: INTERACTIVE SANDBOX -->
+    <div id="step-sandbox" class="step" data-x="1400" data-y="1300" data-z="250" data-scale="1.05">
+      <div class="eyebrow">Thực hành trực tiếp trên Slide</div>
+      <h2 style="margin-bottom:8px">Sandbox: Bảng Xếp Hạng Thành Tích Lớp 7A</h2>
+      <div class="interactive-box">
+        <div class="sb-toolbar">
+          <button type="button" class="btn-sb" id="sbSortAscBtn">↑ Điểm tăng</button>
+          <button type="button" class="btn-sb primary" id="sbSortDescBtn">↓ Điểm giảm</button>
+          <button type="button" class="btn-sb" id="sbSortMultiBtn">🔀 Sort 2 cấp (Tổ ↑ → Điểm ↓)</button>
+          <select class="sb-select" id="sbGroupFilter" aria-label="Lọc theo Tổ">
+            <option value="all">▽ Tổ: Tất cả</option>
+            <option value="Tổ 1">▼ Tổ 1</option>
+            <option value="Tổ 2">▼ Tổ 2</option>
+            <option value="Tổ 3">▼ Tổ 3</option>
+          </select>
+          <select class="sb-select" id="sbCondFilter" aria-label="Lọc theo điều kiện điểm">
+            <option value="all">▽ Điều kiện: Tất cả</option>
+            <option value="high">▼ Điểm ≥ 8.5 (Giỏi)</option>
+            <option value="low">▼ Điểm &lt; 7.0 (Cần kèm)</option>
+          </select>
+          <button type="button" class="btn-sb warn" id="sbBrokenSortBtn">⚠️ Demo Sort lệch dòng</button>
+          <button type="button" class="btn-sb" id="sbResetBtn">↺ Đặt lại</button>
+        </div>
+
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th>Dòng</th>
+              <th class="col-hdr">Tổ ▽</th>
+              <th class="col-hdr">Họ và tên ▽</th>
+              <th class="col-hdr">Điểm TB ▽</th>
+              <th class="col-hdr">Trạng thái màu ▽</th>
+            </tr>
+          </thead>
+          <tbody id="sbBody"></tbody>
+        </table>
+        <div id="sbFeedback" style="margin-top:8px;font-size:0.86rem;font-weight:700;color:#065f46">
+          📊 Đang hiển thị <b>8 / 8</b> học sinh. Hãy thử bấm <b>🔀 Sort 2 cấp</b>, lọc theo <b>Tổ</b> hoặc bấm <b>⚠️ Demo Sort lệch dòng</b>!
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 10: FILTER VIEWS -->
+    <div id="step-filter-views" class="step" data-x="0" data-y="1300" data-z="200">
+      <div class="eyebrow">Kỹ năng 4 · Làm việc nhóm chuyên nghiệp</div>
+      <h2><code>Create a Filter</code> vs <code>Filter Views</code></h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:5px solid var(--rose-500);background:#fff1f2">
+          <span class="badge badge-rose">CREATE A FILTER (LỌC CHUNG)</span>
+          <h4 style="margin:10px 0 6px;color:#9f1239">Mọi người đều bị đổi màn hình!</h4>
+          <p style="font-size:0.89rem;margin:0;color:#881337">Nếu em và 3 bạn lớp trưởng mở chung 1 file Google Sheets, khi em lọc <i>Tổ 2</i> thì màn hình của 3 bạn kia cũng tự bị ẩn hết tổ 1 và tổ 3!</p>
+        </div>
+        <div class="card" style="border-left:5px solid var(--emerald-600);background:var(--emerald-50)">
+          <span class="badge badge-emerald">FILTER VIEWS (CHẾ ĐỘ XEM RIÊNG)</span>
+          <h4 style="margin:10px 0 6px;color:#065f46">Ai xem nấy lọc, không làm phiền nhau!</h4>
+          <p style="font-size:0.89rem;margin:0;color:#065f46">Vào <code>Data ➔ Change view ➔ Create filter view</code>. Đặt tên riêng như <i>"Top Giỏi"</i>, <i>"Tổ 2"</i> — lưu lại dùng mãi, màn hình bạn khác vẫn giữ nguyên!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 11: HIDDEN ROWS -->
+    <div id="step-hidden-rows" class="step" data-x="0" data-y="2600" data-z="0">
+      <div class="eyebrow">Trấn an &amp; Xử lý đúng</div>
+      <h2>Bẫy Tâm Lý: "Ơ, Dữ Liệu Của Em Bị Xóa Mất Rồi!"</h2>
+      <div class="card" style="margin-top:10px;border-left:5px solid var(--blue-600)">
+        <p style="font-size:1rem;margin-bottom:8px"><b>Đừng hoảng!</b> Khi em thấy bảng từ 40 bạn bỗng chỉ còn 5 bạn, 99% là em đang bật Filter!</p>
+        <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin:0">
+          <li><b>Kiểm tra nhanh:</b> Nhìn cột số thứ tự dòng bên trái — nếu số dòng đổi màu xanh và nhảy cóc (<code>2, 7, 14...</code>) thì dữ liệu chỉ đang <b>ẩn tạm thời</b>.</li>
+          <li><b>Cách hiện lại tất cả:</b> Bấm vào biểu tượng phễu đậm <code>▼</code> trên tiêu đề cột ➔ chọn <b>Select all</b> (hoặc <code>None</code> cho Condition) ➔ <b>OK</b>.</li>
+          <li><b>Hoặc tắt hẳn bộ lọc:</b> Vào <code>Data ➔ Remove filter</code> (Xóa bộ lọc).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 12: COMMON ERRORS -->
+    <div id="step-common-errors" class="step" data-x="1400" data-y="2600" data-z="-150" data-rotate-x="15">
+      <div class="eyebrow">Chẩn đoán &amp; Khắc phục</div>
+      <h2>4 Lỗi Kinh Điển Khi Dùng Sort &amp; Filter</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4 style="color:#9f1239;margin-bottom:6px">1. Sort 1 cột làm lệch dữ liệu</h4>
+          <p style="font-size:0.88rem;margin:0">Chỉ chọn cột Điểm rồi Sort ➔ tên &amp; điểm bị ghép sai. Bấm <kbd>Ctrl+Z</kbd> ngay và chọn cả bảng!</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--amber-500)">
+          <h4 style="color:#92400e;margin-bottom:6px">2. Dòng tiêu đề bị nhảy xuống cuối bảng</h4>
+          <p style="font-size:0.88rem;margin:0">Do quên tích <b>Data has header row</b> trong hộp thoại <code>Sort range</code>.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--blue-600)">
+          <h4 style="color:#1e40af;margin-bottom:6px">3. Gửi file cho cô nhưng thiếu mất học sinh</h4>
+          <p style="font-size:0.88rem;margin:0">Vì quên tắt bộ lọc trước khi gửi bài nên cô chỉ nhìn thấy vài dòng đang lọc.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--purple-600)">
+          <h4 style="color:#5b21b6;margin-bottom:6px">4. Dùng Filter chung khi làm nhóm</h4>
+          <p style="font-size:0.88rem;margin:0">Khi nhiều bạn cùng sửa 1 bảng tính, hãy dùng <b>Filter Views</b> thay cho <code>Create a filter</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 13: CHALLENGE 1 -->
+    <div id="step-challenge-1" class="step" data-x="2800" data-y="2600" data-z="0" data-rotate-y="15">
+      <div class="eyebrow">Thử thách nhanh 1</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin-bottom:6px">Chọn Đúng Công Cụ Sort Hay Filter?</h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-sb reveal-all-btn" data-target="step-challenge-1">👁️ Hiện tất cả</button>
+          <button type="button" class="btn-sb hide-all-btn" data-target="step-challenge-1">↺ Ẩn lại</button>
+        </div>
+      </div>
+      <table class="mini-sheet" style="margin-top:8px">
+        <thead>
+          <tr><th>Yêu cầu thực tế</th><th>Nên dùng tính năng nào?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Xếp cả lớp 40 bạn từ điểm TB cao nhất đến thấp nhất</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Sort Z → A theo cột Điểm TB">👁️ Xem đáp án</button></td>
+          </tr>
+          <tr>
+            <td>Chỉ hiển thị riêng các học sinh thuộc Tổ 3</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Filter by values (chỉ tích Tổ 3)">👁️ Xem đáp án</button></td>
+          </tr>
+          <tr>
+            <td>Xếp theo Tổ tăng dần, trong từng Tổ xếp Điểm giảm dần</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Sort nhiều cấp (Tổ ↑ → Điểm ↓)">👁️ Xem đáp án</button></td>
+          </tr>
+          <tr>
+            <td>Hai bạn cùng xem 1 file nhưng mỗi bạn muốn lọc 1 tổ khác nhau</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Tạo Filter Views riêng">👁️ Xem đáp án</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 14: CHALLENGE 2 -->
+    <div id="step-challenge-2" class="step" data-x="4200" data-y="2600" data-z="200">
+      <div class="eyebrow">Thử thách nhanh 2 · Bác sĩ Sửa lỗi</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin-bottom:6px">Bắt Bệnh &amp; Cách Khắc Phục Nhanh</h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-sb reveal-all-btn" data-target="step-challenge-2">👁️ Hiện tất cả</button>
+          <button type="button" class="btn-sb hide-all-btn" data-target="step-challenge-2">↺ Ẩn lại</button>
+        </div>
+      </div>
+      <table class="mini-sheet" style="margin-top:8px">
+        <thead>
+          <tr><th>Sự cố xảy ra</th><th>Cách xử lý chuẩn</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dòng tiêu đề "Họ tên | Điểm" bị xếp lẫn vào giữa bảng</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Ctrl+Z → Tích 'Data has header row' khi Sort">🩺 Chẩn đoán</button></td>
+          </tr>
+          <tr>
+            <td>Số dòng nhảy 2, 5, 9 và tưởng mất dữ liệu các bạn khác</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Filter đang bật → Xóa lọc / Remove filter">🩺 Chẩn đoán</button></td>
+          </tr>
+          <tr>
+            <td>Chỉ chọn cột Điểm bấm Sort nên bạn An bị ghép điểm bạn Chi</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Ctrl+Z ngay → Chọn toàn bộ bảng trước khi Sort">🩺 Chẩn đoán</button></td>
+          </tr>
+          <tr>
+            <td>Muốn tìm nhanh các ô đã được cô tô nền vàng</td>
+            <td style="text-align:center"><button type="button" class="reveal-btn" data-ans="Filter by color → Fill color → Chọn màu vàng">🩺 Chẩn đoán</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 15: TIPS -->
+    <div id="step-tips" class="step" data-x="5600" data-y="2600" data-z="0" data-rotate-z="-10">
+      <div class="eyebrow">Thao tác chuyên nghiệp</div>
+      <h2>3 Mẹo Quản Lý Bảng Dữ Liệu Lớn Như Chuyên Gia</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card">
+          <span class="badge badge-emerald">MẸO 1 · ĐÓNG BĂNG</span>
+          <h4 style="margin:10px 0 6px">Freeze dòng tiêu đề</h4>
+          <p style="font-size:0.88rem;margin:0">Vào <code>View ➔ Freeze ➔ 1 row</code> để khi cuộn xuống dòng 100 vẫn luôn thấy tên cột &amp; phễu lọc.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">MẸO 2 · ĐẶT TÊN VIEW</span>
+          <h4 style="margin:10px 0 6px">Đặt tên rõ nghĩa</h4>
+          <p style="font-size:0.88rem;margin:0">Khi tạo <code>Filter View</code>, đổi tên thành <i>"HS Gioi &gt;= 8.5"</i> hoặc <i>"Can kem - To 2"</i> để cả nhóm dễ tìm lại.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">MẸO 3 · XÓA NHANH</span>
+          <h4 style="margin:10px 0 6px">Chữ "Tất cả" trước khi nộp</h4>
+          <p style="font-size:0.88rem;margin:0">Luôn kiểm tra không còn biểu tượng phễu đậm <code>▼</code> trước khi gửi bảng báo cáo cho thầy cô.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 16: CLASS PROJECT -->
+    <div id="step-class-project" class="step" data-x="4200" data-y="3800" data-z="0">
+      <div class="eyebrow">Sản phẩm thực hành tại lớp (25 phút)</div>
+      <h2>Dự Án: Quản Lý Bảng Xếp Hạng Thành Tích Lớp 7A</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h4 style="color:var(--emerald-600);margin-bottom:8px">📋 Yêu cầu xây dựng bảng</h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0">
+            <li>Tên tệp: <code>Bang_Xep_Hang_7A_[TenEm]</code></li>
+            <li>Danh sách <b>10 học sinh</b> thuộc 3 tổ (<code>Tổ 1</code>, <code>Tổ 2</code>, <code>Tổ 3</code>), gồm: Tổ, Họ tên, Điểm TB, Xếp loại (tô màu xanh lá / xanh dương / vàng).</li>
+            <li>Thực hiện <b>Sort 2 cấp</b>: Tổ (A→Z) → Điểm TB (Z→A).</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--emerald-50);border-color:#a7f3d0">
+          <h4 style="color:#065f46;margin-bottom:8px">🔎 Tạo 2 Filter Views lưu sẵn</h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0;color:#065f46">
+            <li><b>View 1 — Top Giỏi:</b> Lọc theo điều kiện Điểm TB &ge; <code>8.5</code>.</li>
+            <li><b>View 2 — Cần hỗ trợ:</b> Lọc theo màu vàng (hoặc Điểm TB &lt; <code>7.0</code>).</li>
+            <li>Kiểm tra lại khi thoát Filter View, toàn bộ 10 bạn vẫn hiện đầy đủ!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 17: HOMEWORK -->
+    <div id="step-homework" class="step" data-x="2800" data-y="3800" data-z="150" data-rotate-x="-15">
+      <div class="eyebrow">Nhiệm vụ về nhà</div>
+      <h2>Bộ 4 Phiếu Bài Tập Buổi 06 (Tổng Hợp &amp; 3 Mức Độ)</h2>
+      <div class="card" style="margin-top:8px">
+        <p style="font-size:1rem">Sau buổi học, em rèn luyện thêm qua 4 phiếu bài tập (không gợi ý đáp án sẵn):</p>
+        <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft)">
+          <li><b>Phiếu tổng hợp:</b> 6 câu tự kiểm tra tư duy Sort/Filter, sản phẩm Bảng Xếp hạng &amp; Rubric 30đ.</li>
+          <li><b>🟢 Mức Cơ bản:</b> Sắp xếp 1 cấp &amp; Lọc theo giá trị trên danh sách Tủ sách lớp.</li>
+          <li><b>🟡 Mức Vận dụng:</b> Sort 2 cấp &amp; Lọc điều kiện/màu sắc trên Bảng Thành tích.</li>
+          <li><b>🔴 Mức Khó:</b> Xây dựng hệ thống đa góc nhìn <code>Filter Views</code> kết hợp hàm thống kê B04.</li>
+        </ul>
+        <a href="buoi-06-bai-tap.html" class="btn-hud active" style="padding:10px 20px;font-size:0.92rem">📝 Mở Phiếu Bài Tập Buổi 06 ➔</a>
+      </div>
+    </div>
+
+    <!-- STEP 18: QUIZ -->
+    <div id="step-quiz" class="step" data-x="1400" data-y="3800" data-z="200">
+      <div class="eyebrow">Kiểm tra nhanh cuối buổi</div>
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <span class="badge badge-emerald" id="quizCounterBadge">Câu hỏi 1 / 10</span>
+          <div class="quiz-dots" id="quizDotsWrap"></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:0.88rem;font-weight:800;color:var(--emerald-600)">Điểm: <span id="quizScoreNumber">0</span> / 10</span>
+            <button type="button" class="btn-sb" id="quizQuickRestartBtn" title="Làm lại từ đầu">↺ Làm lại</button>
+          </div>
+        </div>
+        <div class="quiz-q-title" id="quizQuestionText">Đang tải câu hỏi...</div>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+        <div class="quiz-feedback" id="quizFeedbackBox">
+          <span style="font-size:1.2rem">💡</span>
+          <span id="quizFeedbackText"></span>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:0.82rem;color:var(--muted)" id="quizStatusHint">Chọn một đáp án đúng nhất để tiếp tục.</span>
+          <button type="button" class="btn-hud active" id="quizNextBtn" style="display:none;padding:9px 18px">Câu tiếp theo ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 19: SUMMARY -->
+    <div id="step-summary" class="step dark" data-x="0" data-y="3800" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Tổng kết Buổi 06</div>
+      <h1>Chúc Mừng Em Làm Chủ Sort &amp; Filter!</h1>
+      <div class="grid-3" style="margin:18px 0">
+        <div class="card">
+          <span class="badge badge-emerald">SORT AN TOÀN</span>
+          <p style="margin:8px 0 0;font-size:0.88rem">Luôn chọn cả bảng + tích <i>Data has header row</i> để không bao giờ bị lệch dòng.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">FILTER ĐA NĂNG</span>
+          <p style="margin:8px 0 0;font-size:0.88rem">Lọc theo Giá trị, Điều kiện hoặc Màu sắc — dữ liệu chỉ ẩn tạm, không hề bị mất.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">FILTER VIEWS</span>
+          <p style="margin:8px 0 0;font-size:0.88rem">Xem &amp; lọc dữ liệu theo góc nhìn riêng khi làm việc nhóm trên cùng 1 trang tính.</p>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,0.4)">
+        <p style="margin:0;color:#e2e8f0">
+          🚀 <b>Hé lộ Buổi 07:</b> Làm sao để Google Sheets tự động điền chữ <b>"Đạt" / "Cần cố gắng"</b> hoặc tự xếp loại <b>Giỏi / Khá / Trung bình</b> dựa vào điểm số? Buổi sau em sẽ bước vào thế giới <b>Tư duy Logic với Hàm <code>IF</code>, <code>AND</code>, <code>OR</code></b>!
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 20: OVERVIEW -->
+    <div id="overview" class="step" data-x="2800" data-y="1800" data-z="7200" data-scale="7.5"></div>
+
+  </div>
+  </div>
+
+  <!-- TEACHER DRAWER -->
+  <aside class="drawer" id="teachingDrawer">
+    <div class="drawer-head">
+      <h3 style="margin:0">📋 Giáo Án Sư Phạm Buổi 06</h3>
+      <button type="button" id="drawerCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p><b>00–12p · Khởi động &amp; Tình huống:</b> Hỏi lại cách dùng hàm <code>MAX/MIN</code> ở Buổi 04–05 để tìm điểm cao nhất. Đặt tình huống Trạm 3: muốn xếp hạng cả 40 bạn thì làm sao?</p>
+      <p><b>12–35p · Sort an toàn &amp; Sort nhiều cấp:</b> Nhấn mạnh SVG Trạm 4 (tai nạn Sort 1 cột lệch dòng). Dạy kỹ <i>Data has header row</i> và Sort 2 cấp (Tổ ↑ → Điểm ↓).</p>
+      <p><b>35–58p · Filter &amp; Sandbox Trạm 9:</b> Cho HS tự thao tác trên <b>Sandbox Trạm 9</b>: bấm Sort tăng/giảm, Sort 2 cấp, lọc Tổ, lọc Điều kiện &ge; 8.5 và bấm <b>⚠️ Demo Sort lệch dòng</b> để nhớ sâu.</p>
+      <p><b>58–85p · Filter Views &amp; Dự án tại lớp:</b> Phân biệt <code>Create a filter</code> vs <code>Filter views</code>. HS làm <i>Bảng Xếp Hạng Lớp 7A</i> (10 bạn, 3 tổ, Sort 2 cấp, 2 Filter Views).</p>
+      <p><b>85–100p · Quiz &amp; Tổng kết:</b> Hoàn thành 10 câu Quiz tại Trạm 18 và giao bộ 4 Phiếu Bài tập Buổi 06.</p>
+    </div>
+  </aside>
+
+  <!-- SHORTCUTS MODAL -->
+  <div class="modal" id="shortcutsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="margin:0">⌨️ Phím Tắt Điều Khiển Slide</h3>
+        <button type="button" id="modalCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button>
+      </div>
+      <table style="width:100%;line-height:2.1;font-size:0.95rem">
+        <tr><td><kbd>→</kbd> hoặc <kbd>Space</kbd></td><td>Chuyển sang trạm tiếp theo</td></tr>
+        <tr><td><kbd>←</kbd></td><td>Quay lại trạm trước</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Bật / Tắt Toàn cảnh 3D</td></tr>
+        <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Phóng to / Thu nhỏ / Đặt lại 100% (hoặc Ctrl + Cuộn chuột)</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Mở / Đóng bảng phím tắt</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Thông báo</div>
+
+  <script src="assets/js/impress.js"></script>
+  <script>
+    const toastBox = document.getElementById('toastBox');
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastBox.textContent = msg;
+      toastBox.classList.add('show');
+      toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
+    }
+
+    const impressApi = impress();
+    impressApi.init();
+
+    const stations = [
+      "Trạm 1: Khởi động & Ôn tập",
+      "Trạm 2: Mục tiêu 100 phút",
+      "Trạm 3: Vì sao cần Sort & Filter?",
+      "Trạm 4: Tai nạn Sort lệch dòng",
+      "Trạm 5: Sort A→Z / Z→A",
+      "Trạm 6: Sort nhiều cấp",
+      "Trạm 7: Giải phẫu Bộ lọc (Filter)",
+      "Trạm 8: 3 Kiểu lọc thông minh",
+      "Trạm 9: Sandbox Sort & Filter",
+      "Trạm 10: Filter vs Filter Views",
+      "Trạm 11: Bẫy Mất dữ liệu khi lọc",
+      "Trạm 12: 4 Lỗi hay gặp",
+      "Trạm 13: Đoán kết quả Sort/Filter",
+      "Trạm 14: Bác sĩ Sửa lỗi",
+      "Trạm 15: Mẹo quản lý bảng lớn",
+      "Trạm 16: Dự án tại lớp",
+      "Trạm 17: Bài tập về nhà",
+      "Trạm 18: Trắc nghiệm 10 câu",
+      "Trạm 19: Tổng kết bài học",
+      "Trạm 20: Toàn cảnh 3D"
+    ];
+
+    const jumpSelect = document.getElementById('stationJumpSelect');
+    document.addEventListener('impress:stepenter', (e) => {
+      const stepEl = e.target;
+      const allSteps = Array.from(document.querySelectorAll('#impress .step'));
+      const idx = allSteps.indexOf(stepEl);
+      if (stepEl.id === 'overview') {
+        document.getElementById('impress').classList.add('step-overview');
+        document.getElementById('overviewToggleBtn').classList.add('active');
+        document.getElementById('currentStationName').textContent = "🌌 Toàn cảnh không gian 3D";
+        document.getElementById('slideIndicator').textContent = "Overview";
+        document.getElementById('progressFill').style.width = "100%";
+        document.getElementById('progressPercent').textContent = "100%";
+      } else {
+        document.getElementById('impress').classList.remove('step-overview');
+        document.getElementById('overviewToggleBtn').classList.remove('active');
+        const num = idx + 1;
+        const pct = Math.round((num / allSteps.length) * 100);
+        document.getElementById('currentStationName').textContent = stations[idx] || `Trạm ${num}`;
+        document.getElementById('slideIndicator').textContent = `${num} / ${allSteps.length}`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+      }
+      if (jumpSelect && stepEl.id) jumpSelect.value = stepEl.id;
+      if (stepEl.id && location.hash !== `#/${stepEl.id}`) history.replaceState(null, '', `#/${stepEl.id}`);
+    });
+
+    document.getElementById('prevBtn').onclick = () => impressApi.prev();
+    document.getElementById('nextBtn').onclick = () => impressApi.next();
+    jumpSelect.onchange = (e) => impressApi.goto(e.target.value);
+    const drawer = document.getElementById('teachingDrawer');
+    document.getElementById('overviewToggleBtn').onclick = () => {
+      drawer.classList.remove('open');
+      const isOv = document.getElementById('impress').classList.contains('step-overview');
+      impressApi.goto(isOv ? 'step-intro' : 'overview');
+    };
+    document.getElementById('teachingDrawerBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('drawerCloseBtn').onclick = () => drawer.classList.remove('open');
+
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    document.getElementById('shortcutsBtn').onclick = () => { drawer.classList.remove('open'); shortcutsModal.classList.add('show'); };
+    document.getElementById('modalCloseBtn').onclick = () => shortcutsModal.classList.remove('show');
+    shortcutsModal.onclick = (e) => { if (e.target === shortcutsModal) shortcutsModal.classList.remove('show'); };
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === '?' || (e.key === '/' && e.shiftKey)) shortcutsModal.classList.toggle('show');
+      if (e.key === 'o' || e.key === 'O') {
+        const isOv = document.getElementById('impress').classList.contains('step-overview');
+        impressApi.goto(isOv ? 'step-intro' : 'overview');
+      }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); setSlideZoom(slideZoom + 0.1); }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); setSlideZoom(slideZoom - 0.1); }
+      if (e.key === '0') { e.preventDefault(); setSlideZoom(1); }
+    });
+
+    // SLIDE ZOOM
+    let slideZoom = 1;
+    const zoomStage = document.getElementById('zoomStage');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    function setSlideZoom(val) {
+      slideZoom = Math.min(1.6, Math.max(0.5, Math.round(val * 10) / 10));
+      zoomStage.style.transform = `scale(${slideZoom})`;
+      zoomResetBtn.textContent = `${Math.round(slideZoom * 100)}%`;
+    }
+    document.getElementById('zoomInBtn').onclick = () => setSlideZoom(slideZoom + 0.1);
+    document.getElementById('zoomOutBtn').onclick = () => setSlideZoom(slideZoom - 0.1);
+    zoomResetBtn.onclick = () => setSlideZoom(1);
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) { e.preventDefault(); setSlideZoom(slideZoom + (e.deltaY < 0 ? 0.1 : -0.1)); }
+    }, { passive: false });
+
+    // REVEAL / HIDE ANSWERS (CHALLENGE 1 & 2)
+    document.querySelectorAll('.reveal-btn').forEach(btn => {
+      const td = btn.parentElement;
+      td.dataset.ans = btn.dataset.ans;
+      td.dataset.origLabel = btn.textContent;
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`;
+      };
+    });
+    document.querySelectorAll('.reveal-all-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        document.getElementById(btn.dataset.target).querySelectorAll('td[data-ans]').forEach(td => {
+          td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`;
+        });
+      };
+    });
+    document.querySelectorAll('.hide-all-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        document.getElementById(btn.dataset.target).querySelectorAll('td[data-ans]').forEach(td => {
+          const newBtn = document.createElement('button');
+          newBtn.type = 'button'; newBtn.className = 'reveal-btn'; newBtn.textContent = td.dataset.origLabel;
+          newBtn.onclick = (ev) => { ev.stopPropagation(); td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`; };
+          td.innerHTML = ''; td.appendChild(newBtn);
+        });
+      };
+    });
+
+    // SANDBOX SORT & FILTER (STEP 9)
+    const sbOriginal = [
+      { row: 2, group: 'Tổ 2', name: 'Trần Gia Bảo', score: 6.8 },
+      { row: 3, group: 'Tổ 1', name: 'Lê Thảo Chi', score: 9.5 },
+      { row: 4, group: 'Tổ 3', name: 'Đỗ Quốc Khánh', score: 9.1 },
+      { row: 5, group: 'Tổ 1', name: 'Nguyễn Minh An', score: 8.2 },
+      { row: 6, group: 'Tổ 2', name: 'Vũ Ngọc Hà', score: 8.9 },
+      { row: 7, group: 'Tổ 3', name: 'Phạm Hoàng Dũng', score: 6.4 },
+      { row: 8, group: 'Tổ 2', name: 'Bùi Hải Yến', score: 7.8 },
+      { row: 9, group: 'Tổ 1', name: 'Ngô Đức Anh', score: 8.6 }
+    ];
+    let sbRows = sbOriginal.map(r => ({ ...r }));
+    let sbBroken = false;
+    const sbBody = document.getElementById('sbBody');
+    const sbGroupFilter = document.getElementById('sbGroupFilter');
+    const sbCondFilter = document.getElementById('sbCondFilter');
+    const sbFeedback = document.getElementById('sbFeedback');
+
+    function statusBadge(score) {
+      if (score >= 8.5) return '<span class="pill-gioi">Giỏi</span>';
+      if (score >= 7.0) return '<span class="pill-kha">Khá</span>';
+      return '<span class="pill-can">Cần kèm</span>';
+    }
+
+    function renderSandbox() {
+      const grp = sbGroupFilter.value;
+      const cond = sbCondFilter.value;
+      const isFiltered = grp !== 'all' || cond !== 'all';
+
+      const visible = sbRows.filter(r => {
+        if (grp !== 'all' && r.group !== grp) return false;
+        if (cond === 'high' && r.score < 8.5) return false;
+        if (cond === 'low' && r.score >= 7.0) return false;
+        return true;
+      });
+
+      sbBody.innerHTML = visible.map(r => `
+        <tr class="${sbBroken ? 'broken' : ''}">
+          <td class="row-num${isFiltered ? ' filtered' : ''}">${r.row}</td>
+          <td style="text-align:center;font-weight:700">${r.group}</td>
+          <td><b>${r.name}</b></td>
+          <td class="num">${r.score.toFixed(1)}${sbBroken ? ' ⚠️' : ''}</td>
+          <td style="text-align:center">${sbBroken ? '<span style="color:#be123c;font-weight:800">Lệch dòng!</span>' : statusBadge(r.score)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:18px">Không có học sinh nào khớp bộ lọc hiện tại.</td></tr>`;
+
+      if (sbBroken) {
+        sbFeedback.innerHTML = '💥 <b>Tai nạn Sort 1 cột!</b> Điểm đã bị đảo xuống giảm dần nhưng Tên &amp; Tổ đứng im ➔ <i>Trần Gia Bảo</i> bị gắn nhầm điểm <code>9.5</code> của <i>Lê Thảo Chi</i>! Bấm <b>↺ Đặt lại</b> ngay!';
+      } else {
+        sbFeedback.innerHTML = `📊 Đang hiển thị <b>${visible.length} / ${sbOriginal.length}</b> học sinh${isFiltered ? ' <span style="color:#1d4ed8">(Số dòng màu xanh = đang bật Filter, dữ liệu chỉ ẩn tạm thời!)</span>' : '.'}`;
+      }
+    }
+
+    document.getElementById('sbSortAscBtn').onclick = (e) => {
+      e.stopPropagation(); sbBroken = false;
+      sbRows.sort((a, b) => a.score - b.score);
+      renderSandbox(); showToast('↑ Đã sắp xếp Điểm TB tăng dần!');
+    };
+    document.getElementById('sbSortDescBtn').onclick = (e) => {
+      e.stopPropagation(); sbBroken = false;
+      sbRows.sort((a, b) => b.score - a.score);
+      renderSandbox(); showToast('↓ Đã sắp xếp Điểm TB giảm dần!');
+    };
+    document.getElementById('sbSortMultiBtn').onclick = (e) => {
+      e.stopPropagation(); sbBroken = false;
+      sbRows.sort((a, b) => a.group.localeCompare(b.group, 'vi') || (b.score - a.score));
+      renderSandbox(); showToast('🔀 Đã Sort 2 cấp: Tổ ↑ → Điểm TB ↓!');
+    };
+    sbGroupFilter.onchange = () => { sbBroken = false; renderSandbox(); };
+    sbCondFilter.onchange = () => { sbBroken = false; renderSandbox(); };
+    document.getElementById('sbBrokenSortBtn').onclick = (e) => {
+      e.stopPropagation();
+      const sortedScores = sbOriginal.map(r => r.score).sort((a, b) => b - a);
+      sbRows = sbOriginal.map((r, i) => ({ ...r, score: sortedScores[i] }));
+      sbBroken = true;
+      sbGroupFilter.value = 'all'; sbCondFilter.value = 'all';
+      renderSandbox(); showToast('⚠️ Đã mô phỏng lỗi Sort 1 cột lệch dòng!');
+    };
+    document.getElementById('sbResetBtn').onclick = (e) => {
+      e.stopPropagation();
+      sbRows = sbOriginal.map(r => ({ ...r }));
+      sbBroken = false;
+      sbGroupFilter.value = 'all'; sbCondFilter.value = 'all';
+      renderSandbox(); showToast('↺ Đã đặt lại bảng!');
+    };
+    renderSandbox();
+
+    // QUIZ ENGINE (10 QUESTIONS)
+    const quizQuestions = [
+      {
+        question: "Trong Google Sheets, để sắp xếp điểm số từ CAO NHẤT xuống THẤP NHẤT, em chọn kiểu Sort nào?",
+        options: ["Sort A → Z", "Sort Z → A", "Create a filter", "Freeze row"],
+        answer: 1,
+        explain: "Với dữ liệu số, A→Z xếp tăng dần (nhỏ đến lớn), còn Z→A xếp giảm dần (lớn nhất lên đầu)."
+      },
+      {
+        question: "Điều gì xảy ra nếu em CHỈ bôi đen 1 cột Điểm rồi bấm Sort (không chọn cột Họ tên)?",
+        options: [
+          "Google Sheets tự hiểu và kéo cả họ tên theo",
+          "Cột Điểm bị đảo nhưng Họ tên đứng im ➔ lệch dòng, ghép sai điểm của học sinh",
+          "Cả bảng bị xóa sạch",
+          "Không có gì thay đổi"
+        ],
+        answer: 1,
+        explain: "Sort riêng 1 cột khiến dữ liệu cột đó tách khỏi các cột còn lại, làm sai lệch hoàn toàn bảng điểm."
+      },
+      {
+        question: "Trong hộp thoại 'Sort range → Advanced range sorting options', cần tích ô nào để dòng tiêu đề không bị xếp lẫn xuống cuối bảng?",
+        options: ["Freeze header", "Data has header row", "Filter by color", "Keep formatting"],
+        answer: 1,
+        explain: "Tích 'Data has header row' báo cho Google Sheets biết dòng đầu tiên là tên cột nên phải giữ nguyên ở trên cùng."
+      },
+      {
+        question: "Khi muốn xếp theo Tổ tăng dần, rồi bên trong mỗi Tổ xếp Điểm TB giảm dần, em dùng tính năng nào?",
+        options: [
+          "Sort 1 cột hai lần ngẫu nhiên",
+          "Sort nhiều cấp (Add another sort column)",
+          "Filter by color",
+          "Wrap Text"
+        ],
+        answer: 1,
+        explain: "Sort nhiều cấp cho phép đặt tiêu chí ưu tiên 1 (Tổ A→Z) và tiêu chí phụ 2 (Điểm TB Z→A)."
+      },
+      {
+        question: "Khi bật bộ lọc (Filter) để chỉ xem riêng Tổ 2, các bạn Tổ 1 và Tổ 3 có bị xóa mất không?",
+        options: [
+          "Có, bị xóa vĩnh viễn",
+          "Không, chúng chỉ bị ẩn tạm thời cho tới khi tắt/xóa bộ lọc",
+          "Bị chuyển sang Sheet mới",
+          "Bị đổi màu chữ thành trắng"
+        ],
+        answer: 1,
+        explain: "Filter không bao giờ xóa dữ liệu — dấu hiệu là số dòng bên trái đổi màu xanh và nhảy cóc."
+      },
+      {
+        question: "Muốn chỉ hiển thị các học sinh có Điểm TB lớn hơn hoặc bằng 8.5, em dùng kiểu lọc nào?",
+        options: ["Filter by values", "Filter by condition", "Filter by color", "Sort A → Z"],
+        answer: 1,
+        explain: "Filter by condition cho phép lọc theo quy tắc so sánh số như >=, <, giữa 2 giá trị, hoặc chứa chữ."
+      },
+      {
+        question: "Cô giáo đã tô nền vàng cho một số học sinh cần lưu ý. Cách lọc nhanh nhất chỉ để xem các bạn đó là:",
+        options: ["Sort Z → A", "Filter by color (Fill color)", "Gõ tay lại danh sách", "Dùng hàm COUNT"],
+        answer: 1,
+        explain: "Filter by color lọc trực tiếp theo màu nền (Fill color) hoặc màu chữ (Text color) của ô."
+      },
+      {
+        question: "Dấu hiệu nào cho biết một bảng tính ĐANG bật bộ lọc và có dòng bị ẩn?",
+        options: [
+          "Số dòng bên trái chuyển màu xanh dương và nhảy số (VD: 2, 5, 8)",
+          "Nền bảng đổi màu xám",
+          "Thanh công thức biến mất",
+          "Tên file đổi màu đỏ"
+        ],
+        answer: 0,
+        explain: "Khi lọc đang chạy, số thứ tự các dòng hiển thị đổi sang màu xanh và bỏ qua các số dòng đang bị ẩn."
+      },
+      {
+        question: "Khi 3 bạn lớp trưởng cùng mở chung 1 file Google Sheets và mỗi bạn muốn lọc 1 tổ riêng mà không làm loạn màn hình người khác, nên dùng gì?",
+        options: ["Create a filter", "Filter views (Chế độ xem bộ lọc)", "Sort sheet", "Copy ra 3 file riêng"],
+        answer: 1,
+        explain: "Filter views tạo chế độ xem & lọc cá nhân, không làm thay đổi màn hình của người khác đang mở cùng file."
+      },
+      {
+        question: "Để đưa danh sách quay lại đầy đủ tất cả các dòng sau khi lọc xong, em làm gì?",
+        options: [
+          "Nhấn Delete xóa bảng",
+          "Tắt bộ lọc (Remove filter) hoặc chọn Select all trong phễu lọc ▼",
+          "Đóng trình duyệt rồi mở lại",
+          "Gõ thêm các dòng bị ẩn"
+        ],
+        answer: 1,
+        explain: "Bấm Remove filter hoặc chọn Select all trong cột đang lọc (biểu tượng ▼) sẽ hiển thị lại toàn bộ dữ liệu gốc."
+      }
+    ];
+
+    let quizIndex = 0, quizScore = 0;
+    let quizAnswered = Array(quizQuestions.length).fill(false);
+    const quizDotsWrap = document.getElementById('quizDotsWrap');
+    function initQuizDots() {
+      quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}" title="Xem câu ${i + 1}">${i + 1}</div>`).join('');
+      quizDotsWrap.querySelectorAll('.quiz-dot').forEach((d, i) => {
+        d.onclick = (e) => { e.stopPropagation(); quizIndex = i; renderQuizStep(); };
+      });
+    }
+    initQuizDots();
+    function restartQuiz() {
+      quizIndex = 0; quizScore = 0; quizAnswered = Array(quizQuestions.length).fill(false);
+      document.getElementById('quizScoreNumber').textContent = '0';
+      initQuizDots();
+      renderQuizStep();
+    }
+    document.getElementById('quizQuickRestartBtn').onclick = (e) => { e.stopPropagation(); restartQuiz(); showToast('↺ Đã làm mới Quiz!'); };
+
+    function renderQuizStep() {
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quizCounterBadge').textContent = `Câu hỏi ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = `${quizIndex + 1}. ${q.question}`;
+      const optionsWrap = document.getElementById('quizOptionsWrap');
+      optionsWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'quiz-btn';
+        btn.innerHTML = `<span class="letter-badge">${letters[idx]}</span> <span>${opt}</span>`;
+        btn.onclick = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } handleAnswer(idx); };
+        optionsWrap.appendChild(btn);
+      });
+      document.getElementById('quizFeedbackBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      document.getElementById('quizStatusHint').textContent = 'Chọn một đáp án đúng nhất để tiếp tục.';
+      document.querySelectorAll('.quiz-dot').forEach((d, i) => d.classList.toggle('current', i === quizIndex));
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (quizAnswered[quizIndex]) return;
+      quizAnswered[quizIndex] = true;
+      const q = quizQuestions[quizIndex];
+      const buttons = document.querySelectorAll('#quizOptionsWrap .quiz-btn');
+      if (chosenIdx === q.answer) {
+        buttons[chosenIdx].classList.add('correct');
+        quizScore++;
+        document.getElementById('quizScoreNumber').textContent = quizScore;
+        document.getElementById(`qDot${quizIndex}`).classList.add('done');
+        showToast('🎉 Chính xác! Tuyệt vời!');
+      } else {
+        buttons[chosenIdx].classList.add('wrong');
+        buttons[q.answer].classList.add('correct');
+        const dot = document.getElementById(`qDot${quizIndex}`);
+        dot.style.background = '#f43f5e'; dot.style.color = '#ffffff';
+        showToast('Chưa chính xác, xem giải thích bên dưới nhé!');
+      }
+      buttons.forEach(b => { b.style.pointerEvents = 'none'; b.disabled = true; });
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      document.getElementById('quizFeedbackText').textContent = q.explain;
+      feedbackBox.style.display = 'flex';
+      feedbackBox.style.background = (chosenIdx === q.answer) ? '#ecfdf5' : '#fff1f2';
+      feedbackBox.style.color = (chosenIdx === q.answer) ? '#065f46' : '#9f1239';
+      feedbackBox.style.border = (chosenIdx === q.answer) ? '1px solid #a7f3d0' : '1px solid #fecdd3';
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (quizIndex === quizQuestions.length - 1) ? '🎉 Xem kết quả chung cuộc' : 'Câu tiếp theo ➔';
+      document.getElementById('quizStatusHint').textContent = 'Bấm nút bên phải để tiếp tục.';
+    }
+
+    const quizNextBtnEl = document.getElementById('quizNextBtn');
+    quizNextBtnEl.onclick = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (quizIndex < quizQuestions.length - 1) { quizIndex++; renderQuizStep(); }
+      else {
+        showToast(`🎉 Hoàn thành xuất sắc với ${quizScore}/${quizQuestions.length} điểm!`);
+        document.getElementById('quizOptionsWrap').innerHTML = `
+          <div style="text-align:center;padding:24px;background:#ecfdf5;border-radius:16px;border:2px solid #6ee7b7">
+            <div style="font-size:2.8rem;margin-bottom:6px">🏆</div>
+            <h3 style="color:#065f46;margin:0 0 8px">Hoàn Thành Thử Thách Buổi 06!</h3>
+            <p style="color:#047857;font-size:1.08rem;margin:0 0 16px">
+              Kết quả: <b>${quizScore} / ${quizQuestions.length}</b> (${Math.round((quizScore / quizQuestions.length) * 100)}%)
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px">
+              <button type="button" class="btn-hud" id="btnRestartQuiz" style="background:#059669;border:none;padding:10px 20px">↺ Làm lại</button>
+              <button type="button" class="btn-hud" onclick="impressApi.goto('step-summary')" style="background:#0f172a;border:none;padding:10px 20px">Sang Tổng Kết ➔</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('quizFeedbackBox').style.display = 'none';
+        quizNextBtnEl.style.display = 'none';
+        document.getElementById('quizStatusHint').textContent = 'Đã hoàn thành 10/10 câu hỏi!';
+        document.getElementById('btnRestartQuiz').onclick = (re) => {
+          if (re) { re.preventDefault(); re.stopPropagation(); }
+          restartQuiz();
+        };
+      }
+    };
+    renderQuizStep();
+  </script>
+</body>
+</html>

@@ -12,7 +12,8 @@ Hệ thống học liệu & slide tương tác 3D Impress.js cho khóa học **K
 | **Buổi 04** | Bộ 5 Hàm kinh điển (SUM, AVERAGE, MAX, MIN, COUNT) | [Bài giảng 3D](buoi-04-bo-5-ham-kinh-dien.html) · [Phiếu tổng hợp](buoi-04-bai-tap.html) · [Cơ bản](buoi-04-bai-tap-2.html) · [Vận dụng](buoi-04-bai-tap-3.html) · [Khó](buoi-04-bai-tap-4.html) | ✅ Sẵn sàng |
 | **Kiểm tra 01–04** | Đánh giá chặng 1: Quản lý Gian hàng Hội chợ Lớp 7A | [Đề kiểm tra tổng hợp (100đ: 20đ TN + 80đ TH)](kiem-tra-tong-hop-01-04.html) | ✅ Sẵn sàng |
 | **Buổi 05** | Địa chỉ Tương đối & Tuyệt đối (`$` và phím `F4`) | [Bài giảng 3D](buoi-05-dia-chi-tuong-doi-tuyet-doi.html) · [Phiếu tổng hợp](buoi-05-bai-tap.html) · [Cơ bản](buoi-05-bai-tap-2.html) · [Vận dụng](buoi-05-bai-tap-3.html) · [Khó](buoi-05-bai-tap-4.html) | ✅ Sẵn sàng |
-| **Buổi 06 – 12** | Sort & Filter, Logic `IF`, `SUMIF`, Biểu đồ, `VLOOKUP`, Dashboard | Xem lộ trình trong [PM_Google_Sheets_THCS.md](PM_Google_Sheets_THCS.md) | 🔜 Sắp ra mắt |
+| **Buổi 06** | Sắp xếp (Sort) & Bộ lọc dữ liệu (Filter) | [Bài giảng 3D](buoi-06-sap-xep-va-bo-loc.html) · [Phiếu tổng hợp](buoi-06-bai-tap.html) · [Cơ bản](buoi-06-bai-tap-2.html) · [Vận dụng](buoi-06-bai-tap-3.html) · [Khó](buoi-06-bai-tap-4.html) | ✅ Sẵn sàng |
+| **Buổi 07 – 12** | Logic `IF`, `SUMIF`, Conditional Formatting, Biểu đồ, `VLOOKUP`, Dashboard | Xem lộ trình trong [PM_Google_Sheets_THCS.md](PM_Google_Sheets_THCS.md) | 🔜 Sắp ra mắt |
 | **Cổng Trung Tâm** | Bảng điều khiển khóa học GĐ3 | [Cổng trung tâm GĐ3](index.html) | ✅ Sẵn sàng |
 
 ## 🛠️ Công nghệ

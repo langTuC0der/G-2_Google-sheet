@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 3 (Mức Vận Dụng) · Sort 2 Cấp &amp; Lọc Điều Kiện · Buổi 06</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5;
+      --amber: #d97706; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px; background: #fef3c7;
+      border: 1px solid #fde68a; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #92400e;
+    }
+    .progress-track { width: 100px; height: 7px; background: #fde68a; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--amber); transition: width 0.3s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); background: white; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+
+    .container { max-width: 980px; margin: 24px auto 70px; padding: 0 20px; }
+    .hero {
+      background: linear-gradient(135deg, #78350f 0%, #0f172a 90%); color: white;
+      padding: 28px 32px; border-radius: 22px; margin-bottom: 22px;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 780px; }
+
+    .section {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15,23,42,.04);
+    }
+    .section h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--navy); }
+    .task-list { display: grid; gap: 10px; }
+    .task-item {
+      display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #f8fafc; cursor: pointer;
+    }
+    .task-item.done { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    .banner { background: #92400e !important; color: #fff !important; text-align: center; font-size: 0.95rem; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .tip-box {
+      margin-top: 14px; padding: 14px 18px; border-radius: 13px; background: #fffbeb;
+      border: 1px solid #fde68a; color: #92400e; font-size: 0.9rem;
+    }
+    @media print { .topbar, .btn { display: none; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong>🟡 Bài Tập 3 (Vận Dụng) · Sort 2 Cấp &amp; Lọc Điều Kiện / Màu Sắc (Buổi 06)</strong>
+      <div class="progress-pill">
+        <span id="progressText">0 / 6 nhiệm vụ (0%)</span>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="buoi-06-bai-tap-2.html">🟢 Mức Cơ bản</a>
+      <a class="btn" href="buoi-06-bai-tap-4.html">🔴 Mức Khó</a>
+      <a class="btn" href="buoi-06-sap-xep-va-bo-loc.html">◀ Slide 3D</a>
+      <a class="btn primary" href="index.html">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(245,158,11,.25);color:#fde68a;padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:800">MỨC ĐỘ 2 · VẬN DỤNG · BUỔI 06</span>
+      <h1>Quản Lý Bảng Doanh Thu Hội Chợ Trường (3 Khối)</h1>
+      <p>
+        Vận dụng sắp xếp nhiều cấp độ, lọc kết hợp theo điều kiện số và lọc theo màu sắc đánh dấu để lập báo cáo nhanh cho ban tổ chức.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B06_VanDung_HoiCho_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1 · Nhập bảng 9 gian hàng:</b> Nhập đúng dữ liệu mẫu bên dưới và tô nền vàng cho 2 gian hàng đang ghi chú <i>Chưa nộp quỹ</i>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2 · Sort 2 cấp:</b> Sắp xếp toàn bộ bảng theo <b>Khối tăng dần</b>, sau đó bên trong mỗi khối xếp <b>Doanh thu giảm dần</b>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3 · Lọc theo điều kiện số:</b> Bật bộ lọc để chỉ hiện những gian hàng có doanh thu <b>lớn hơn hoặc bằng 1.500.000 ₫</b> (còn đúng 4 gian hàng).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4 · Lọc kết hợp:</b> Trong khi vẫn giữ điều kiện ở Bước 3, lọc thêm chỉ hiển thị <b>Khối 7</b>. Quan sát còn mấy dòng?</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 5 · Lọc theo màu sắc:</b> Xóa các bộ lọc trước, sau đó lọc theo màu nền vàng để tìm nhanh danh sách các lớp chưa nộp quỹ.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 6 · Hoàn thiện nộp bài:</b> Xóa toàn bộ điều kiện lọc để hiện đủ 9 gian hàng và đóng băng dòng tiêu đề.</div></label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>👀 2. Bảng Dữ Liệu Đầu Vào (9 Gian Hàng)</h2>
+      <table>
+        <thead>
+          <tr><th colspan="4" class="banner">BÁO CÁO DOANH THU HỘI CHỢ TRƯỜNG</th></tr>
+          <tr>
+            <th>Khối</th>
+            <th>Lớp / Gian hàng</th>
+            <th style="text-align:right">Doanh thu</th>
+            <th>Trạng thái quỹ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Khối 7</td><td>7A · Trà sữa</td><td class="num">1.850.000 ₫</td><td>Đã nộp</td></tr>
+          <tr><td>Khối 6</td><td>6B · Đồ chơi gỗ</td><td class="num">950.000 ₫</td><td style="background:#fef3c7">Chưa nộp quỹ</td></tr>
+          <tr><td>Khối 8</td><td>8A · Sách cũ</td><td class="num">2.100.000 ₫</td><td>Đã nộp</td></tr>
+          <tr><td>Khối 7</td><td>7C · Bánh tráng</td><td class="num">1.200.000 ₫</td><td>Đã nộp</td></tr>
+          <tr><td>Khối 6</td><td>6A · Nước ép</td><td class="num">1.550.000 ₫</td><td>Đã nộp</td></tr>
+          <tr><td>Khối 8</td><td>8B · Cây cảnh</td><td class="num">1.350.000 ₫</td><td style="background:#fef3c7">Chưa nộp quỹ</td></tr>
+          <tr><td>Khối 7</td><td>7B · Cá viên</td><td class="num">1.720.000 ₫</td><td>Đã nộp</td></tr>
+          <tr><td>Khối 6</td><td>6C · Thủ công</td><td class="num">880.000 ₫</td><td>Đã nộp</td></tr>
+          <tr><td>Khối 8</td><td>8C · Đồ ăn vặt</td><td class="num">1.480.000 ₫</td><td>Đã nộp</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        🚀 <b>Câu hỏi Tư duy:</b> Sau khi em lọc chỉ hiện 2 lớp chưa nộp quỹ, nếu dùng hàm tính tổng toàn cột Doanh thu ở cuối bảng, giá trị tổng đó có thay đổi theo số dòng đang hiện không? Hãy tự thử kiểm chứng trên Google Sheets!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.step-cb');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} nhiệm vụ (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.task-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+  </script>
+</body>
+</html>
