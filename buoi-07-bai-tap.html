@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ Bài Tập Thực Hành Buổi 07 (5 Chủ Đề) · Google Sheets THCS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root { --navy: #0f172a; --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ecfdf5; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f7f9; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.9em; }
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .progress-pill { display: flex; align-items: center; gap: 10px; background: var(--emerald-soft); border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; color: #065f46; }
+    .progress-track { width: 110px; height: 7px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.3s ease; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.83rem; border: 1px solid var(--line); background: white; cursor: pointer; }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn.primary { background: var(--emerald); color: white; border-color: var(--emerald); }
+    .container { max-width: 1020px; margin: 26px auto 70px; padding: 0 20px; }
+    .hero { background: linear-gradient(135deg, #064e3b 0%, #0f172a 85%); color: white; padding: 32px 36px; border-radius: 24px; margin-bottom: 24px; }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .hero p { margin: 0 0 18px; color: #cbd5e1; max-width: 780px; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-chip { padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: #e2e8f0; font-size: 0.78rem; font-weight: 700; }
+    .section { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04); }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .section h2 { margin: 0; font-size: 1.25rem; color: var(--navy); }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; background: #d1fae5; color: #065f46; }
+    .badge-blue { background: #dbeafe; color: #1e40af; } .badge-amber { background: #fef3c7; color: #92400e; } .badge-rose { background: #ffe4e6; color: #9f1239; }
+    .task-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .task-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; cursor: pointer; }
+    .task-item.done { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .task-item input { width: 19px; height: 19px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 800; color: var(--navy); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .drill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 760px) { .drill-grid { grid-template-columns: 1fr; } }
+    .drill-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #f8fafc; }
+    .drill-row { display: flex; gap: 8px; margin-top: 8px; }
+    .drill-input { flex: 1; padding: 7px 11px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-family: monospace; font-weight: 800; font-size: 0.88rem; color: #1d4ed8; }
+    .drill-status { margin-top: 6px; font-size: 0.8rem; font-weight: 700; min-height: 18px; }
+    .bug-row { cursor: pointer; } .bug-row:hover { background: #fff1f2; } .fix-cell { font-weight: 700; color: var(--muted); }
+    @media print { .topbar, .btn { display: none; } body { background: white; } .section { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="index.html">🏠 Cổng GĐ3</a>
+      <a class="btn primary" href="buoi-07-ham-if-and-or.html">🎬 Mở Slide Buổi 07</a>
+      <a class="btn" href="buoi-07-bai-tap-2.html">🟢 Cơ bản</a>
+      <a class="btn" href="buoi-07-bai-tap-3.html">🟡 Vận dụng</a>
+      <a class="btn" href="buoi-07-bai-tap-4.html">🔴 Khó</a>
+    </div>
+    <div class="progress-pill">
+      <span id="progressText">0 / 6 nhiệm vụ (0%)</span>
+      <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    </div>
+    <button type="button" class="btn" onclick="window.print()">🖨️ In phiếu</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">GIAI ĐOẠN 3 · BUỔI 07 · TƯ DUY LOGIC VỚI HÀM IF, AND, OR</span>
+      <h1>Bộ Bài Tập Thực Hành: Hàm <code>IF</code>, <code>AND</code> &amp; <code>OR</code></h1>
+      <p>Luyện tập viết biểu thức so sánh, hàm <code>IF</code> đơn, <code>IF</code> lồng nhau và kết hợp <code>AND</code> / <code>OR</code> trong Hệ thống Xếp loại Học lực &amp; Cảnh báo Ngân sách.</p>
+      <div class="quick-nav">
+        <a class="quick-chip" href="#cd1">1. Gõ nhanh IF/AND/OR</a>
+        <a class="quick-chip" href="#cd2">2. Xếp loại Học lực</a>
+        <a class="quick-chip" href="#cd3">3. Cảnh báo Ngân sách</a>
+        <a class="quick-chip" href="#cd4">4. Bác sĩ Sửa lỗi IF</a>
+      </div>
+    </section>
+
+    <section class="section" id="cd1">
+      <div class="section-head">
+        <h2>⚡ Chủ đề 1: Luyện Gõ Nhanh <code>IF</code>, <code>AND</code>, <code>OR</code> (Máy Chấm Tự Động)</h2>
+        <div style="display:flex;align-items:center;gap:8px"><span class="badge">4 câu gõ nhanh</span><button type="button" class="btn" id="resetDrillsBtn">↺ Xóa làm lại</button></div>
+      </div>
+      <p>Với dòng 3 gồm: <code>C3</code> là <b>Điểm TB</b>, <code>D3</code> là <b>Hạnh kiểm</b>, <code>E3</code> là <b>Số buổi nghỉ</b>:</p>
+      <div class="drill-grid" id="formulaDrills">
+        <div class="drill-card" data-ans='=IF(C3>=5,"Đạt","Chưa đạt")'>
+          <div><b>1.</b> Nếu <code>C3</code> từ 5 trở lên trả về <code>"Đạt"</code>, ngược lại <code>"Chưa đạt"</code>:</div>
+          <div class="drill-row"><input type="text" class="drill-input" placeholder="Gõ công thức bắt đầu bằng ="><button type="button" class="btn primary check-btn">Kiểm tra</button></div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans='=IF(C3>=9,50000,0)'>
+          <div><b>2.</b> Nếu <code>C3</code> từ 9 trở lên thưởng <code>50000</code> (dạng số), ngược lại <code>0</code>:</div>
+          <div class="drill-row"><input type="text" class="drill-input" placeholder="Gõ công thức bắt đầu bằng ="><button type="button" class="btn primary check-btn">Kiểm tra</button></div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans='=IF(AND(C3>=8.5,D3="Tốt"),"Học bổng","Không")'>
+          <div><b>3.</b> Nếu <code>C3 &gt;= 8.5</code> VÀ <code>D3 = "Tốt"</code> ghi <code>"Học bổng"</code>, ngược lại <code>"Không"</code>:</div>
+          <div class="drill-row"><input type="text" class="drill-input" placeholder="Gõ công thức bắt đầu bằng ="><button type="button" class="btn primary check-btn">Kiểm tra</button></div>
+          <div class="drill-status"></div>
+        </div>
+        <div class="drill-card" data-ans='=IF(OR(C3<5,E3>3),"Cảnh báo","Ổn")'>
+          <div><b>4.</b> Nếu <code>C3 &lt; 5</code> HOẶC <code>E3 &gt; 3</code> ghi <code>"Cảnh báo"</code>, ngược lại <code>"Ổn"</code>:</div>
+          <div class="drill-row"><input type="text" class="drill-input" placeholder="Gõ công thức bắt đầu bằng ="><button type="button" class="btn primary check-btn">Kiểm tra</button></div>
+          <div class="drill-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cd2">
+      <div class="section-head">
+        <h2>🎓 Chủ đề 2: Sheet <code>XepLoaiHocLuc</code></h2>
+        <span class="badge badge-blue">Sản phẩm chính Buổi 07</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo tệp <code>BaiTap_Buoi07_Logic_[TenEm]</code>, nhập bảng 6 học sinh gồm Họ tên, Điểm TB, Hạnh kiểm và Số buổi nghỉ.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Tạo cột <b>Xếp loại</b> tự động theo 4 mức: từ <code>8.0</code> trở lên là <i>Giỏi</i>, từ <code>6.5</code> là <i>Khá</i>, từ <code>5.0</code> là <i>Trung bình</i>, dưới <code>5.0</code> là <i>Yếu</i>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3:</b> Tạo cột <b>Học bổng</b> (đạt cả Điểm TB &ge; 8.5 và Hạnh kiểm Tốt) và cột <b>Nhắc nhở</b> (Điểm TB &lt; 5 hoặc nghỉ &gt; 3 buổi).</div></label>
+      </div>
+      <table>
+        <thead><tr><th>Họ và tên</th><th class="num">Điểm TB</th><th>Hạnh kiểm</th><th class="num">Nghỉ</th><th>Xếp loại</th><th>Học bổng</th><th>Nhắc nhở</th></tr></thead>
+        <tbody>
+          <tr><td>Lê Thảo Chi</td><td class="num">9.2</td><td>Tốt</td><td class="num">0</td><td>Giỏi</td><td>Học bổng</td><td>Ổn</td></tr>
+          <tr><td>Nguyễn Minh An</td><td class="num">8.6</td><td>Khá</td><td class="num">1</td><td>Giỏi</td><td>Không</td><td>Ổn</td></tr>
+          <tr><td>Vũ Ngọc Hà</td><td class="num">7.4</td><td>Tốt</td><td class="num">2</td><td>Khá</td><td>Không</td><td>Ổn</td></tr>
+          <tr><td>Trần Gia Bảo</td><td class="num">5.8</td><td>Tốt</td><td class="num">4</td><td>Trung bình</td><td>Không</td><td>Cần nhắc nhở</td></tr>
+          <tr><td>Phạm Hoàng Dũng</td><td class="num">4.5</td><td>Khá</td><td class="num">2</td><td>Yếu</td><td>Không</td><td>Cần nhắc nhở</td></tr>
+          <tr><td>Đỗ Quốc Khánh</td><td class="num">8.5</td><td>Tốt</td><td class="num">1</td><td>Giỏi</td><td>Học bổng</td><td>Ổn</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="cd3">
+      <div class="section-head">
+        <h2>💰 Chủ đề 3: Sheet <code>CanhBaoNganSach</code></h2>
+        <span class="badge badge-amber">Kết hợp khóa $ Buổi 05</span>
+      </div>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Tạo thêm Sheet thứ 2 đặt tên <code>CanhBaoNganSach</code>. Để ô ngân sách tối đa/tuần ở đầu bảng là <code>200.000 ₫</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Nhập 4 tuần chi tiêu thực tế: <code>180.000</code>, <code>235.000</code>, <code>200.000</code>, <code>215.000</code>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3:</b> Viết 1 công thức tự động ở cột Trạng thái (kéo Fill Handle được) ghi <i>"Vượt ngân sách"</i> nếu chi lớn hơn ngân sách chuẩn, ngược lại ghi <i>"An toàn"</i>.</div></label>
+      </div>
+    </section>
+
+    <section class="section" id="cd4">
+      <div class="section-head">
+        <h2>🩺 Chủ đề 4: Bác Sĩ Sửa Lỗi Hàm <code>IF</code> (Nhấp Để Xem Đáp Án)</h2>
+        <span class="badge badge-rose">4 ca bệnh</span>
+      </div>
+      <table>
+        <thead><tr><th>Công thức bị lỗi</th><th>Cách chữa</th></tr></thead>
+        <tbody>
+          <tr class="bug-row" data-fix='Thiếu dấu ngoặc kép quanh chữ. Sửa thành =IF(C3>=5, "Đạt", "Trượt").'><td>Gõ <code>=IF(C3&gt;=5, Đạt, Trượt)</code> bị báo <code>#NAME?</code></td><td class="fix-cell">❓ Bấm để xem cách chữa</td></tr>
+          <tr class="bug-row" data-fix='Đang xét >=5 trước >=8 nên điểm 9.5 bị nhận là "Trung bình". Đổi thứ tự xét >=8 trước!'><td>Gõ <code>=IF(C3&gt;=5, "TB", IF(C3&gt;=8, "Giỏi", "Yếu"))</code> làm bạn 9.5 bị xếp loại TB</td><td class="fix-cell">❓ Bấm để xem cách chữa</td></tr>
+          <tr class="bug-row" data-fix='Bên trong AND phải viết đầy đủ phép so sánh D3="Tốt", không ghi mỗi chữ "Tốt".'><td>Gõ <code>=IF(AND(C3&gt;=8.5, "Tốt"), "Thưởng", "Không")</code> bị lỗi <code>#VALUE!</code></td><td class="fix-cell">❓ Bấm để xem cách chữa</td></tr>
+          <tr class="bug-row" data-fix='Bỏ ngoặc kép quanh số để SUM cộng được: =IF(C3>=9, 50000, 0).'><td>Gõ <code>=IF(C3&gt;=9, "50000", "0")</code> nhưng hàm <code>SUM</code> cột thưởng lại ra <code>0</code></td><td class="fix-cell">❓ Bấm để xem cách chữa</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>🏆 Tự Chấm Điểm Theo Rubric Buổi 07 (Tổng 30 Điểm)</h2>
+        <span class="badge" id="rubricTotalBadge" style="font-size:0.9rem;padding:6px 14px">Tổng: 0 / 30 điểm</span>
+      </div>
+      <table>
+        <thead><tr><th>Tiêu chí</th><th style="width:120px;text-align:center">Tối đa</th><th>Mức đạt chuẩn</th><th style="width:120px;text-align:center">Điểm đạt</th></tr></thead>
+        <tbody>
+          <tr><td>1. Viết đúng IF đơn &amp; IF lồng 4 mức</td><td style="text-align:center;font-weight:800">12 đ</td><td>Đúng thứ tự từ cao xuống thấp, đủ ngoặc đóng và dấu ngoặc kép.</td><td style="text-align:center"><input type="number" class="rubric-score" min="0" max="12" value="0" style="width:64px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td></tr>
+          <tr><td>2. Kết hợp chuẩn AND &amp; OR</td><td style="text-align:center;font-weight:800">10 đ</td><td>Xét đúng Học bổng &amp; Nhắc nhở trên cả 6 học sinh.</td><td style="text-align:center"><input type="number" class="rubric-score" min="0" max="10" value="0" style="width:64px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td></tr>
+          <tr><td>3. Cảnh báo ngân sách &amp; Thẩm mỹ</td><td style="text-align:center;font-weight:800">8 đ</td><td>Khóa đúng ô ngân sách bằng <code>$</code>, định dạng tiền tệ <code>₫</code> sạch đẹp.</td><td style="text-align:center"><input type="number" class="rubric-score" min="0" max="8" value="0" style="width:64px;padding:5px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;text-align:center"></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const cbs = document.querySelectorAll('.step-cb'), pt = document.getElementById('progressText'), pb = document.getElementById('progressBar');
+    function up() { const d = Array.from(cbs).filter(c=>c.checked).length, t = cbs.length, p = Math.round(d/t*100); pt.textContent = `${d} / ${t} nhiệm vụ (${p}%)`; pb.style.width = `${p}%`; }
+    cbs.forEach(cb => cb.addEventListener('change', () => { cb.closest('.task-item').classList.toggle('done', cb.checked); up(); }));
+
+    document.querySelectorAll('#formulaDrills .drill-card').forEach(card => {
+      const valid = card.dataset.ans.split('|').map(a => a.toUpperCase().replace(/\s+/g,''));
+      const inp = card.querySelector('.drill-input'), btn = card.querySelector('.check-btn'), st = card.querySelector('.drill-status');
+      function chk() {
+        const v = inp.value.trim().toUpperCase().replace(/\s+/g,'');
+        if (!v) { st.textContent = '⚠️ Em hãy gõ công thức trước nhé!'; st.style.color = '#d97706'; return; }
+        if (valid.includes(v)) { st.textContent = '✅ Chính xác!'; st.style.color = '#059669'; card.style.borderColor = '#10b981'; card.style.background = '#ecfdf5'; }
+        else { st.textContent = '❌ Chưa chuẩn! Kiểm tra dấu =, ngoặc kép "", dấu phẩy và ngoặc đóng ().'; st.style.color = '#e11d48'; }
+      }
+      btn.onclick = chk; inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk(); });
+    });
+    document.getElementById('resetDrillsBtn').onclick = () => document.querySelectorAll('#formulaDrills .drill-card').forEach(c => { c.querySelector('.drill-input').value=''; c.querySelector('.drill-status').textContent=''; c.style.borderColor='#e2e8f0'; c.style.background='#f8fafc'; });
+    document.querySelectorAll('.bug-row').forEach(r => r.onclick = () => { r.querySelector('.fix-cell').textContent = '✅ ' + r.dataset.fix; r.style.background = '#ecfdf5'; });
+    const ris = document.querySelectorAll('.rubric-score'), rtb = document.getElementById('rubricTotalBadge');
+    function ur() { let s = 0; ris.forEach(i => { let v = Math.max(0, Math.min(Number(i.max), Number(i.value)||0)); i.value = v; s += v; }); rtb.textContent = `Tổng: ${s} / 30 điểm`; }
+    ris.forEach(i => i.addEventListener('input', ur));
+  </script>
+</body>
+</html>

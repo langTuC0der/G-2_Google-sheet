@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 2 (Mức Cơ Bản) · Xét Đạt &amp; Cảnh Báo Chi Tiêu (IF Đơn) · Buổi 07</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root { --navy:#0f172a; --emerald:#059669; --emerald-dark:#047857; --emerald-soft:#ecfdf5; --ink:#1e293b; --line:#e2e8f0; --bg:#f4f7f9; }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6} a{text-decoration:none;color:inherit} code{background:#f1f5f9;color:#047857;padding:2px 6px;border-radius:5px;font-weight:700;font-size:.9em}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .progress-pill{display:flex;align-items:center;gap:10px;background:var(--emerald-soft);border:1px solid #a7f3d0;padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:800;color:#065f46}
+    .progress-track{width:100px;height:7px;background:#d1fae5;border-radius:99px;overflow:hidden} .progress-fill{height:100%;width:0%;background:var(--emerald);transition:.3s}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;font-weight:700;font-size:.82rem;border:1px solid var(--line);background:#fff;cursor:pointer} .btn.primary{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+    .container{max-width:980px;margin:24px auto 70px;padding:0 20px} .hero{background:linear-gradient(135deg,#065f46 0%,#0f172a 90%);color:#fff;padding:28px 32px;border-radius:22px;margin-bottom:22px}
+    .hero h1{margin:8px 0 8px;font-size:clamp(1.5rem,3vw,2rem)} .hero p{margin:0;color:#cbd5e1}
+    .section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:20px} .section h2{margin:0 0 12px;font-size:1.2rem;color:var(--navy)}
+    .task-list{display:grid;gap:10px} .task-item{display:flex;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#f8fafc;cursor:pointer} .task-item.done{background:var(--emerald-soft);border-color:#a7f3d0} .task-item input{width:19px;height:19px;accent-color:var(--emerald);margin-top:2px}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem} th,td{border:1px solid #cbd5e1;padding:8px 10px} th{background:#f1f5f9;color:var(--navy);font-weight:800}
+    .banner{background:#065f46!important;color:#fff!important;text-align:center} .num{text-align:right;font-weight:700} .fx{text-align:center;font-weight:800;color:#047857;background:#f0fdf4}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><strong>🟢 Bài Tập 2 (Cơ Bản) · Xét Đạt &amp; Cảnh Báo Ngân Sách (Buổi 07)</strong><div class="progress-pill"><span id="progressText">0 / 4 nhiệm vụ (0%)</span><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="buoi-07-bai-tap.html">📄 Phiếu tổng hợp</a><a class="btn" href="buoi-07-bai-tap-3.html">🟡 Vận dụng</a><a class="btn" href="buoi-07-ham-if-and-or.html">◀ Slide 3D</a><a class="btn primary" href="index.html">🏠 Cổng GĐ3</a></div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(16,185,129,.25);color:#6ee7b7;padding:4px 12px;border-radius:99px;font-size:.74rem;font-weight:800">MỨC ĐỘ 1 · CƠ BẢN · BUỔI 07</span>
+      <h1>Xét Kết Quả Thi &amp; Kiểm Tra Vượt Hạn Mức Tuần</h1>
+      <p>Luyện viết điều kiện rẽ nhánh 2 kết quả (<i>Đúng / Sai</i>) cho cả dữ liệu điểm số và ngân sách cá nhân.</p>
+    </section>
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B07_CoBan_IFDon_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Nhập danh sách 5 bài kiểm tra (cột A: Tên bài, cột B: Điểm số) theo bảng mẫu.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Ở cột C (<b>Kết quả</b>), tự viết công thức trả về <i>"Đạt"</i> nếu điểm từ 5.0 trở lên, ngược lại trả về <i>"Chưa đạt"</i>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3:</b> Ở cột D (<b>Thưởng</b>), nếu điểm từ 8.0 trở lên thưởng <code>20000</code> (dạng số), ngược lại <code>0</code>; sau đó tính Tổng tiền thưởng ở cuối cột D.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4:</b> Thử đổi điểm bài <i>Tin học</i> từ <code>4.5</code> lên <code>8.5</code> và kiểm tra cột Kết quả lẫn Tổng thưởng tự nhảy số.</div></label>
+      </div>
+    </section>
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Đối Chiếu Kết Quả</h2>
+      <table>
+        <thead><tr><th colspan="4" class="banner">BẢNG XÉT KẾT QUẢ &amp; THƯỞNG BÀI KIỂM TRA</th></tr><tr><th>A · Môn kiểm tra</th><th style="text-align:right">B · Điểm số</th><th>C · Kết quả</th><th style="text-align:right">D · Thưởng (₫)</th></tr></thead>
+        <tbody>
+          <tr><td>Toán 15 phút</td><td class="num">8.5</td><td class="fx">Đạt</td><td class="num">20.000 ₫</td></tr>
+          <tr><td>Ngữ văn giữa kỳ</td><td class="num">7.0</td><td class="fx">Đạt</td><td class="num">0 ₫</td></tr>
+          <tr><td>Tiếng Anh 1 tiết</td><td class="num">9.0</td><td class="fx">Đạt</td><td class="num">20.000 ₫</td></tr>
+          <tr><td>Tin học thực hành</td><td class="num">4.5</td><td class="fx" style="color:#be123c;background:#fff1f2">Chưa đạt</td><td class="num">0 ₫</td></tr>
+          <tr><td>Khoa học tự nhiên</td><td class="num">5.0</td><td class="fx">Đạt</td><td class="num">0 ₫</td></tr>
+          <tr style="background:#ecfdf5;font-weight:900"><td colspan="3" style="text-align:right">TỔNG TIỀN THƯỞNG:</td><td style="text-align:right">40.000 ₫</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script>const c=document.querySelectorAll('.step-cb'),t=document.getElementById('progressText'),b=document.getElementById('progressBar');c.forEach(x=>x.addEventListener('change',()=>{x.closest('.task-item').classList.toggle('done',x.checked);const d=Array.from(c).filter(i=>i.checked).length,p=Math.round(d/c.length*100);t.textContent=`${d} / ${c.length} nhiệm vụ (${p}%)`;b.style.width=`${p}%`;}));</script>
+</body>
+</html>

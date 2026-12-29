@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài Tập 4 (Mức Khó) · Xét Học Bổng &amp; Cảnh Báo (IF + AND + OR) · Buổi 07</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <style>
+    :root { --navy:#0f172a; --emerald:#059669; --emerald-soft:#ecfdf5; --rose:#e11d48; --ink:#1e293b; --line:#e2e8f0; --bg:#f4f7f9; }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6} a{text-decoration:none;color:inherit} code{background:#f1f5f9;color:#be123c;padding:2px 6px;border-radius:5px;font-weight:700;font-size:.9em}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .progress-pill{display:flex;align-items:center;gap:10px;background:#ffe4e6;border:1px solid #fecdd3;padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:800;color:#9f1239}
+    .progress-track{width:100px;height:7px;background:#fecdd3;border-radius:99px;overflow:hidden} .progress-fill{height:100%;width:0%;background:var(--rose);transition:.3s}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;font-weight:700;font-size:.82rem;border:1px solid var(--line);background:#fff;cursor:pointer} .btn.primary{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+    .container{max-width:1040px;margin:24px auto 70px;padding:0 20px} .hero{background:linear-gradient(135deg,#881337 0%,#0f172a 90%);color:#fff;padding:28px 32px;border-radius:22px;margin-bottom:22px}
+    .hero h1{margin:8px 0 8px;font-size:clamp(1.5rem,3vw,2rem)} .hero p{margin:0;color:#cbd5e1}
+    .section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:20px} .section h2{margin:0 0 12px;font-size:1.2rem;color:var(--navy)}
+    .task-list{display:grid;gap:10px} .task-item{display:flex;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#f8fafc;cursor:pointer} .task-item.done{background:var(--emerald-soft);border-color:#a7f3d0} .task-item input{width:19px;height:19px;accent-color:var(--emerald);margin-top:2px}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.84rem} th,td{border:1px solid #cbd5e1;padding:7px 9px} th{background:#f1f5f9;color:var(--navy);font-weight:800}
+    .banner{background:#9f1239!important;color:#fff!important;text-align:center} .num{text-align:right;font-weight:700} .fx{text-align:center;font-weight:800;color:#047857;background:#f0fdf4}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><strong>🔴 Bài Tập 4 (Mức Khó) · Xét Học Bổng Toàn Diện (Buổi 07)</strong><div class="progress-pill"><span id="progressText">0 / 4 nhiệm vụ (0%)</span><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="buoi-07-bai-tap-2.html">🟢 Cơ bản</a><a class="btn" href="buoi-07-bai-tap-3.html">🟡 Vận dụng</a><a class="btn" href="buoi-07-ham-if-and-or.html">◀ Slide 3D</a><a class="btn primary" href="index.html">🏠 Cổng GĐ3</a></div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <span style="background:rgba(244,63,94,.25);color:#fecdd3;padding:4px 12px;border-radius:99px;font-size:.74rem;font-weight:800">MỨC ĐỘ 3 · KHÓ (NÂNG CAO) · BUỔI 07</span>
+      <h1>Thử Thách Boss: Xét Học Bổng 2 Cấp Với <code>IF</code> + <code>AND</code> + <code>OR</code></h1>
+      <p>Kết hợp nhiều hàm logic lồng nhau để tự động quyết định danh hiệu và mức thưởng cho 6 học sinh tiêu biểu.</p>
+    </section>
+    <section class="section">
+      <h2>🎯 1. Nhiệm Vụ Thực Hành (Tệp: <code>B07_Kho_HocBong_TenEm</code>)</h2>
+      <div class="task-list">
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 1:</b> Nhập 6 học sinh theo bảng mẫu (Toán, Văn, Anh, Hạnh kiểm, Nghỉ, Giải thưởng).</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 2:</b> Ở cột G, tự viết công thức xét <b>Học bổng Toàn phần</b> nếu đạt <b>cả 3 điều kiện</b>: Điểm TB &ge; 8.5, Hạnh kiểm Tốt, và Nghỉ &le; 1 buổi; <b>Khuyến khích</b> nếu Điểm TB &ge; 8.0 HOẶC có giải thưởng <code>"Có"</code>; còn lại <i>"Không"</i>.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 3:</b> Ở cột H, tính <b>Số tiền thưởng</b> (dạng số) tương ứng: Toàn phần = <code>500000</code>, Khuyến khích = <code>200000</code>, Không = <code>0</code>; rồi tính Tổng quỹ học bổng.</div></label>
+        <label class="task-item"><input type="checkbox" class="step-cb"><div><b>Bước 4:</b> Bật bộ lọc (Buổi 06) để hiển thị riêng danh sách các bạn nhận học bổng (bỏ chữ <i>"Không"</i>).</div></label>
+      </div>
+    </section>
+    <section class="section">
+      <h2>👀 2. Bảng Mẫu Đối Chiếu Kết Quả</h2>
+      <table>
+        <thead><tr><th colspan="8" class="banner">HỆ THỐNG XÉT HỌC BỔNG &amp; KHEN THƯỞNG NĂM HỌC</th></tr><tr><th>Họ tên</th><th style="text-align:right">TB</th><th>Hạnh kiểm</th><th style="text-align:right">Nghỉ</th><th>Giải thưởng</th><th>Danh hiệu</th><th style="text-align:right">Tiền thưởng</th></tr></thead>
+        <tbody>
+          <tr><td>Lê Thảo Chi</td><td class="num">9.2</td><td>Tốt</td><td class="num">0</td><td>Có</td><td class="fx">Toàn phần</td><td class="num">500.000 ₫</td></tr>
+          <tr><td>Nguyễn Minh An</td><td class="num">8.6</td><td>Tốt</td><td class="num">2</td><td>Không</td><td class="fx">Khuyến khích</td><td class="num">200.000 ₫</td></tr>
+          <tr><td>Vũ Ngọc Hà</td><td class="num">7.4</td><td>Tốt</td><td class="num">1</td><td>Có</td><td class="fx">Khuyến khích</td><td class="num">200.000 ₫</td></tr>
+          <tr><td>Đỗ Quốc Khánh</td><td class="num">8.8</td><td>Tốt</td><td class="num">1</td><td>Không</td><td class="fx">Toàn phần</td><td class="num">500.000 ₫</td></tr>
+          <tr><td>Trần Gia Bảo</td><td class="num">6.5</td><td>Khá</td><td class="num">3</td><td>Không</td><td class="fx" style="color:#64748b;background:#f8fafc">Không</td><td class="num">0 ₫</td></tr>
+          <tr><td>Phạm Hoàng Dũng</td><td class="num">8.1</td><td>Khá</td><td class="num">0</td><td>Không</td><td class="fx">Khuyến khích</td><td class="num">200.000 ₫</td></tr>
+          <tr style="background:#ecfdf5;font-weight:900"><td colspan="6" style="text-align:right">TỔNG QUỸ HỌC BỔNG:</td><td style="text-align:right">1.600.000 ₫</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script>const c=document.querySelectorAll('.step-cb'),t=document.getElementById('progressText'),b=document.getElementById('progressBar');c.forEach(x=>x.addEventListener('change',()=>{x.closest('.task-item').classList.toggle('done',x.checked);const d=Array.from(c).filter(i=>i.checked).length,p=Math.round(d/c.length*100);t.textContent=`${d} / ${c.length} nhiệm vụ (${p}%)`;b.style.width=`${p}%`;}));</script>
+</body>
+</html>

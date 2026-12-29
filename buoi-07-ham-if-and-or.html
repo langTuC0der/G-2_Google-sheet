@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buổi 07: Tư Duy Logic Với Hàm IF, AND, OR · GĐ3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%230f9d58'/%3E%3Crect x='19' y='20' width='26' height='22' rx='3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cline x1='19' y1='31' x2='45' y2='31' stroke='white' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='32' y2='42' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy-900: #0f172a; --navy-800: #1e293b;
+      --emerald-600: #059669; --emerald-500: #10b981; --emerald-100: #d1fae5; --emerald-50: #ecfdf5;
+      --blue-600: #2563eb; --amber-500: #f59e0b; --rose-500: #f43f5e; --purple-600: #7c3aed;
+      --ink: #1e293b; --ink-soft: #475569; --muted: #64748b; --line: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.96); --card-dark-bg: rgba(15, 23, 42, 0.95);
+      --radius-step: 26px; --shadow-step: 0 25px 70px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 32px 85px rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #064e3b 0%, #0f172a 55%, #020617 100%);
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald-500); outline-offset: 2px; }
+
+    .impress-enabled { pointer-events: none; }
+    .impress-enabled #impress, .impress-enabled .step, .impress-enabled .hud,
+    .impress-enabled button, .impress-enabled a, .impress-enabled input,
+    .impress-enabled select, .impress-enabled .modal, .impress-enabled .drawer,
+    .impress-enabled .interactive-box { pointer-events: auto; }
+
+    #zoomStage { position: fixed; inset: 0; pointer-events: none; transform-origin: center center; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .zoom-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+    .zoom-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer; display: grid; place-items: center;
+    }
+    .zoom-btn:hover { background: var(--emerald-600); }
+    .zoom-label {
+      min-width: 48px; text-align: center; font-size: 0.8rem; font-weight: 800; color: #6ee7b7;
+      cursor: pointer; padding: 4px 6px; border-radius: 99px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    #impress { width: 100vw; height: 100vh; }
+
+    .step {
+      position: relative; width: 1100px; min-height: 640px; padding: 40px 48px; margin: 0 auto;
+      border-radius: var(--radius-step); background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-step); opacity: 0.16; filter: blur(1.5px);
+      transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+      display: flex; flex-direction: column; justify-content: center; cursor: default;
+    }
+    .step.active { opacity: 1; filter: none; box-shadow: var(--shadow-hover); }
+    .step.dark { background: var(--card-dark-bg); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .step.dark h1, .step.dark h2, .step.dark h3 { color: #fff; }
+    .step.dark p { color: #cbd5e1; }
+
+    #impress.step-overview .step { opacity: 0.88 !important; filter: none !important; cursor: pointer !important; }
+    #impress.step-overview .step:hover { transform: scale(1.04); border-color: var(--emerald-500); }
+    #overview.step { background: transparent !important; border: none !important; box-shadow: none !important; min-height: auto !important; padding: 0 !important; opacity: 1 !important; filter: none !important; pointer-events: none !important; }
+    .overview-banner {
+      top: 72px; left: 50%; transform: translateX(-50%); display: none; text-align: center;
+      width: min(860px, 92vw); padding: 14px 22px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(16, 185, 129, 0.45); color: white; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    body.impress-on-overview .overview-banner { display: block; }
+
+    h1, h2, h3, h4 { margin-top: 0; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: 2.5rem; font-weight: 900; }
+    h2 { font-size: 1.92rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; }
+    h3 { font-size: 1.24rem; font-weight: 700; color: var(--navy-800); }
+    p { margin-top: 0; line-height: 1.6; color: var(--ink-soft); font-size: 1.02rem; }
+    code { background: #f1f5f9; color: #047857; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.91em; }
+    .step.dark code { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px; font-family: monospace; font-size: 0.85em; font-weight: 700; color: var(--navy-900); }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-600); margin-bottom: 10px; }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 99px; background: var(--emerald-500); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .step.dark .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+    .badge-emerald { background: var(--emerald-100); color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+    #impress .step .substep { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    #impress .step .substep.substep-visible { opacity: 1; transform: translateY(0); }
+
+    .hud { position: fixed; z-index: 1000; pointer-events: auto; }
+    .hud-header {
+      top: 0; left: 0; right: 0; height: 62px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #fff;
+    }
+    .hud-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--emerald-600); display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; }
+    .brand-title { font-size: 0.92rem; font-weight: 800; }
+    .brand-title span { display: block; font-size: 0.72rem; font-weight: 500; color: #6ee7b7; }
+    .hud-progress-wrap { flex: 1; max-width: 420px; margin: 0 24px; display: flex; flex-direction: column; gap: 5px; }
+    .hud-progress-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; }
+    .hud-progress-meta span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-progress-bar { height: 6px; background: rgba(255, 255, 255, 0.15); border-radius: 99px; overflow: hidden; }
+    .hud-progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.4s ease; }
+    .hud-top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-hud { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; padding: 7px 13px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-hud:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-hud.active { background: var(--emerald-600); border-color: var(--emerald-500); }
+
+    .hud-bottom-bar {
+      bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 99px; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .nav-arrow-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: white; font-size: 1.2rem; cursor: pointer; display: grid; place-items: center; }
+    .nav-arrow-btn:hover { background: var(--emerald-600); }
+    .slide-badge-indicator { color: #e2e8f0; font-size: 0.84rem; font-weight: 800; min-width: 72px; text-align: center; }
+    .hud-select { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 99px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; max-width: 240px; }
+    .hud-select option { background: #0f172a; color: #fff; }
+
+    /* Sandbox */
+    .sb-toolbar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+    .btn-sb { padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: var(--navy-900); font-weight: 700; font-size: 0.79rem; cursor: pointer; }
+    .btn-sb:hover { border-color: var(--emerald-500); background: var(--emerald-50); }
+    .btn-sb.primary { background: var(--emerald-600); color: #fff; border-color: var(--emerald-600); }
+    .btn-sb.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .sb-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.84rem; }
+    .sb-table th, .sb-table td { border: 1px solid #cbd5e1; padding: 6px 9px; }
+    .sb-table th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+    .sb-table .col-hdr { background: #d1fae5; color: #065f46; }
+    .sb-table .row-num { background: #f1f5f9; color: #64748b; font-weight: 800; text-align: center; width: 34px; }
+    .sb-table .num { text-align: center; font-weight: 700; }
+    .qty-btn { width: 21px; height: 21px; border-radius: 5px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 900; cursor: pointer; display: inline-grid; place-items: center; font-size: 0.8rem; }
+    .pill-gioi { background: #d1fae5; color: #065f46; padding: 2px 9px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+    .pill-kha { background: #dbeafe; color: #1e40af; padding: 2px 9px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+    .pill-tb { background: #fef3c7; color: #92400e; padding: 2px 9px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+    .pill-yeu { background: #ffe4e6; color: #9f1239; padding: 2px 9px; border-radius: 99px; font-weight: 800; font-size: 0.76rem; }
+
+    .reveal-btn { padding: 5px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.82rem; font-weight: 700; color: var(--emerald-600); cursor: pointer; }
+    .reveal-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+    .mini-sheet { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.86rem; border-radius: 10px; overflow: hidden; }
+    .mini-sheet th, .mini-sheet td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+    .mini-sheet th { background: #f1f5f9; color: #334155; font-weight: 800; text-align: center; }
+
+    /* Quiz */
+    .quiz-card { background: #fff; border-radius: 18px; border: 1px solid var(--line); padding: 22px 26px; }
+    .quiz-dots { display: flex; gap: 6px; }
+    .quiz-dot { width: 24px; height: 24px; border-radius: 6px; background: #e2e8f0; display: grid; place-items: center; font-size: 0.74rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+    .quiz-dot.current { border: 2px solid var(--emerald-600); transform: scale(1.14); }
+    .quiz-dot.done { background: var(--emerald-500); color: white; }
+    .quiz-q-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-bottom: 14px; line-height: 1.4; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-btn { width: 100%; text-align: left; padding: 11px 16px; border-radius: 11px; border: 1px solid var(--line); background: #f8fafc; font-size: 0.93rem; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 12px; }
+    .quiz-btn:hover { background: var(--emerald-50); border-color: var(--emerald-500); }
+    .quiz-btn.correct { background: #ecfdf5 !important; border-color: var(--emerald-500) !important; color: #065f46 !important; }
+    .quiz-btn.wrong { background: #fff1f2 !important; border-color: var(--rose-500) !important; color: #9f1239 !important; }
+    .letter-badge { width: 28px; height: 28px; border-radius: 8px; background: white; border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.85rem; font-weight: 800; color: var(--emerald-600); flex-shrink: 0; }
+    .quiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 11px; font-size: 0.9rem; font-weight: 600; display: none; align-items: flex-start; gap: 10px; line-height: 1.5; }
+
+    .drawer { position: fixed; top: 62px; bottom: 0; right: 0; width: 420px; background: white; box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25); z-index: 1050; transform: translateX(100%); transition: transform 0.35s ease; display: flex; flex-direction: column; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; font-size: 0.92rem; line-height: 1.6; }
+    .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); z-index: 2000; display: none; place-items: center; padding: 20px; }
+    .modal.show { display: grid; }
+    .modal-box { background: white; border-radius: 22px; padding: 28px 32px; max-width: 620px; width: 100%; }
+    .toast { position: fixed; bottom: 82px; right: 26px; z-index: 1500; background: rgba(15, 23, 42, 0.95); color: white; padding: 11px 20px; border-radius: 11px; font-size: 0.88rem; font-weight: 700; opacity: 0; transform: translateY(15px); transition: all 0.25s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="impress-not-supported">
+
+  <header class="hud hud-header">
+    <div class="hud-brand">
+      <div class="brand-icon">07</div>
+      <div class="brand-title">
+        BUỔI 07 · TƯ DUY LOGIC VỚI HÀM IF, AND, OR
+        <span>GĐ3 · Kỹ năng Google Sheets THCS</span>
+      </div>
+    </div>
+    <div class="hud-progress-wrap">
+      <div class="hud-progress-meta">
+        <span id="currentStationName">Trạm 1: Khởi động &amp; Ôn tập</span>
+        <span id="progressPercent">5%</span>
+      </div>
+      <div class="hud-progress-bar"><div id="progressFill" class="hud-progress-fill"></div></div>
+    </div>
+    <div class="hud-top-actions">
+      <button type="button" class="btn-hud" id="overviewToggleBtn">🌌 Toàn cảnh</button>
+      <button type="button" class="btn-hud" id="teachingDrawerBtn">📋 Giáo án</button>
+      <button type="button" class="btn-hud" id="shortcutsBtn">⌨️ Phím tắt</button>
+      <a href="buoi-07-bai-tap.html" class="btn-hud" style="background:#059669;border-color:#10b981">📝 Phiếu bài tập</a>
+      <a href="index.html" class="btn-hud">🏠 Cổng GĐ3</a>
+    </div>
+  </header>
+
+  <footer class="hud hud-bottom-bar">
+    <button type="button" class="nav-arrow-btn" id="prevBtn">‹</button>
+    <div class="slide-badge-indicator" id="slideIndicator">1 / 20</div>
+    <button type="button" class="nav-arrow-btn" id="nextBtn">›</button>
+    <select class="hud-select" id="stationJumpSelect" aria-label="Nhảy nhanh tới trạm">
+      <option value="step-intro">Trạm 1: Khởi động</option>
+      <option value="step-goals">Trạm 2: Mục tiêu 100 phút</option>
+      <option value="step-situation">Trạm 3: Vì sao cần hàm IF?</option>
+      <option value="step-operators">Trạm 4: 6 Toán tử so sánh</option>
+      <option value="step-if-svg">Trạm 5: Giải phẫu hàm IF</option>
+      <option value="step-if-simple">Trạm 6: Ví dụ IF đơn</option>
+      <option value="step-if-nested">Trạm 7: IF lồng nhau (4 mức)</option>
+      <option value="step-and-or-svg">Trạm 8: Bảng chân lý AND &amp; OR</option>
+      <option value="step-sandbox">Trạm 9: Sandbox Xếp loại &amp; Học bổng</option>
+      <option value="step-budget-alert">Trạm 10: Cảnh báo Ngân sách</option>
+      <option value="step-quotes-rule">Trạm 11: Quy tắc dấu ngoặc kép ""</option>
+      <option value="step-common-errors">Trạm 12: 4 Lỗi logic hay gặp</option>
+      <option value="step-challenge-1">Trạm 13: Đoán kết quả IF/AND/OR</option>
+      <option value="step-challenge-2">Trạm 14: Bác sĩ Sửa hàm IF</option>
+      <option value="step-tips">Trạm 15: Mẹo viết IF không rối</option>
+      <option value="step-class-project">Trạm 16: Dự án tại lớp</option>
+      <option value="step-homework">Trạm 17: Bài tập về nhà</option>
+      <option value="step-quiz">Trạm 18: Trắc nghiệm 10 câu</option>
+      <option value="step-summary">Trạm 19: Tổng kết bài học</option>
+      <option value="overview">Trạm 20: Toàn cảnh 3D</option>
+    </select>
+    <span class="zoom-divider"></span>
+    <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ slide (Phím -)">−</button>
+    <button type="button" class="zoom-label" id="zoomResetBtn" title="Đặt lại 100% (Phím 0)">100%</button>
+    <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to slide (Phím +)">+</button>
+  </footer>
+
+  <div class="hud overview-banner" id="overviewBanner">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="text-align:left">
+        <span class="badge badge-emerald" style="margin-bottom:4px">SƠ ĐỒ 20 TRẠM KHÔNG GIAN 3D</span>
+        <div style="font-size:1.05rem;font-weight:800;color:#fff">Toàn Cảnh Buổi 07 · Tư Duy Logic Với Hàm IF, AND, OR</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-hud active" onclick="impressApi.goto('step-intro')">Trạm 1: Khởi động</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-if-svg')">Trạm 5: Cú pháp IF</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-sandbox')">Trạm 9: Sandbox</button>
+        <button type="button" class="btn-hud" onclick="impressApi.goto('step-quiz')">Trạm 18: Trắc nghiệm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="zoomStage">
+  <div id="impress" data-transition-duration="900">
+
+    <!-- STEP 1 -->
+    <div id="step-intro" class="step dark" data-x="0" data-y="0" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Giai đoạn 3 · Buổi 07 · Google Sheets</div>
+      <h1>Tư Duy Logic Với Hàm <code>IF</code>, <code>AND</code>, <code>OR</code></h1>
+      <p style="font-size:1.12rem;max-width:820px">
+        Đến nay bảng tính đã biết <b>tính toán</b> (B03–05) và <b>sắp xếp, lọc</b> (B06). Hôm nay em sẽ dạy Google Sheets biết <b>TỰ ĐƯA RA QUYẾT ĐỊNH</b>:
+        tự ghi <i>"Đạt" / "Cần cố gắng"</i>, tự xếp loại <b>Giỏi – Khá – TB – Yếu</b>, và tự phát chuông <b>Cảnh báo vượt ngân sách</b>!
+      </p>
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <span class="badge badge-emerald">PHẦN 1</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Biểu Thức &amp; IF Đơn</h4>
+          <p style="font-size:0.86rem;margin:0">6 phép so sánh và câu lệnh <i>"Nếu đúng thì..., sai thì..."</i>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">PHẦN 2</span>
+          <h4 style="color:#fff;margin:8px 0 4px">IF Lồng Nhau (Nhiều Mức)</h4>
+          <p style="font-size:0.86rem;margin:0">Phân loại tự động 4 mức học lực Giỏi / Khá / TB / Yếu.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">PHẦN 3</span>
+          <h4 style="color:#fff;margin:8px 0 4px">Kết Hợp AND &amp; OR</h4>
+          <p style="font-size:0.86rem;margin:0">Kiểm tra nhiều điều kiện cùng lúc để xét học bổng &amp; thưởng!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step-goals" class="step" data-x="1400" data-y="0" data-z="0">
+      <div class="eyebrow">Mục tiêu 100 phút</div>
+      <h2>Hôm Nay Em Sẽ Làm Chủ Những Gì?</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card substep">
+          <h3>🧠 Tư duy điều kiện (If–Then–Else)</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:0">
+            <li>Dùng đúng 6 toán tử so sánh: <code>&gt;</code>, <code>&lt;</code>, <code>=</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>.</li>
+            <li>Hiểu bản chất 3 phần của hàm <code>IF(điều_kiện, nếu_ĐÚNG, nếu_SAI)</code>.</li>
+            <li>Phân biệt rõ <b>AND</b> (đúng tất cả) và <b>OR</b> (đúng ít nhất 1).</li>
+          </ul>
+        </div>
+        <div class="card substep">
+          <h3>🛠️ Kỹ năng thực chiến</h3>
+          <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft);margin-bottom:0">
+            <li>Viết chuẩn <b>IF đơn</b>, <b>IF lồng nhau 4 mức</b> không nhầm thứ tự.</li>
+            <li>Nhớ bọc dấu ngoặc kép <code>"..."</code> quanh chữ kết quả.</li>
+            <li>Hoàn thiện <b>Hệ thống Tự động Xếp loại Học lực &amp; Cảnh báo Ngân sách</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step-situation" class="step" data-x="2800" data-y="0" data-z="-200" data-rotate-y="-15">
+      <div class="eyebrow">Tình huống thực tế</div>
+      <h2>Gõ Tay "Giỏi / Khá" Cho 40 Bạn — Rồi Điểm Đổi Thì Sao?</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:5px solid var(--rose-500);background:#fff1f2">
+          <span class="badge badge-rose">GÕ TAY THỦ CÔNG</span>
+          <p style="margin-top:10px;font-size:0.93rem;color:#9f1239">
+            Em gõ chữ <i>"Khá"</i> cho bạn Minh (`7.9`). Hôm sau Minh được cộng thêm điểm thành `8.2` — cột Xếp loại vẫn nằm ì ở chữ <b>"Khá"</b> nếu em quên sửa!
+          </p>
+        </div>
+        <div class="card" style="border-left:5px solid var(--emerald-600);background:var(--emerald-50)">
+          <span class="badge badge-emerald">DÙNG HÀM IF TỰ ĐỘNG</span>
+          <p style="margin-top:10px;font-size:0.93rem;color:#065f46">
+            Dạy bảng tính quy tắc: <i>"Nếu điểm &ge; 8.0 thì ghi Giỏi, ngược lại ghi Khá"</i>. Điểm vừa đổi thành `8.2`, chữ <b>"Giỏi"</b> tự bật sáng trong 0.01 giây!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div id="step-operators" class="step" data-x="4200" data-y="0" data-z="0" data-rotate="10">
+      <div class="eyebrow">Nền tảng so sánh</div>
+      <h2>6 Toán Tử So Sánh Trong Google Sheets</h2>
+      <table class="mini-sheet" style="margin-top:10px;font-size:0.95rem">
+        <thead>
+          <tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Ví dụ</th><th>Kết quả (Đúng / Sai)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="text-align:center"><code>&gt;</code></td><td>Lớn hơn</td><td><code>8 &gt; 5</code></td><td style="text-align:center;color:#047857;font-weight:800">TRUE (Đúng)</td></tr>
+          <tr><td style="text-align:center"><code>&lt;</code></td><td>Nhỏ hơn</td><td><code>8 &lt; 5</code></td><td style="text-align:center;color:#e11d48;font-weight:800">FALSE (Sai)</td></tr>
+          <tr><td style="text-align:center"><code>=</code></td><td>Bằng nhau</td><td><code>A2 = "Nam"</code></td><td style="text-align:center">So sánh bằng</td></tr>
+          <tr><td style="text-align:center"><code>&gt;=</code></td><td>Lớn hơn hoặc bằng</td><td><code>8 &gt;= 8</code></td><td style="text-align:center;color:#047857;font-weight:800">TRUE (Đúng)</td></tr>
+          <tr><td style="text-align:center"><code>&lt;=</code></td><td>Nhỏ hơn hoặc bằng</td><td><code>5 &lt;= 4.9</code></td><td style="text-align:center;color:#e11d48;font-weight:800">FALSE (Sai)</td></tr>
+          <tr><td style="text-align:center"><code>&lt;&gt;</code></td><td><b>Khác nhau</b> (không bằng)</td><td><code>5 &lt;&gt; 3</code></td><td style="text-align:center;color:#047857;font-weight:800">TRUE (Đúng)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 5: IF SVG -->
+    <div id="step-if-svg" class="step" data-x="5600" data-y="0" data-z="200" data-rotate-y="20">
+      <div class="eyebrow">Cú pháp chuẩn quốc tế</div>
+      <h2>Giải Phẫu Hàm <code>IF</code> &amp; Sơ Đồ Rẽ Nhánh</h2>
+      <svg viewBox="0 0 960 320" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#ffffff">
+        <rect x="30" y="22" width="900" height="84" rx="16" fill="#0f172a"/>
+        <text x="480" y="75" text-anchor="middle" font-family="monospace" font-size="31" font-weight="900">
+          <tspan fill="#fbbf24">=IF( </tspan>
+          <tspan fill="#60a5fa">C3 &gt;= 5</tspan>
+          <tspan fill="#94a3b8"> , </tspan>
+          <tspan fill="#34d399">"Đạt"</tspan>
+          <tspan fill="#94a3b8"> , </tspan>
+          <tspan fill="#fb7185">"Chưa đạt"</tspan>
+          <tspan fill="#fbbf24"> )</tspan>
+        </text>
+
+        <!-- Diamond / Decision -->
+        <rect x="345" y="132" width="270" height="62" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="480" y="159" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">1. Điều kiện kiểm tra</text>
+        <text x="480" y="181" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#0f172a">C3 &gt;= 5 ?</text>
+
+        <!-- Arrows -->
+        <line x1="345" y1="163" x2="210" y2="225" stroke="#059669" stroke-width="3.5"/>
+        <line x1="615" y1="163" x2="750" y2="225" stroke="#e11d48" stroke-width="3.5"/>
+        <text x="235" y="190" font-size="14" font-weight="900" fill="#047857">ĐÚNG (TRUE)</text>
+        <text x="648" y="190" font-size="14" font-weight="900" fill="#be123c">SAI (FALSE)</text>
+
+        <!-- Outcomes -->
+        <rect x="65" y="225" width="290" height="72" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+        <text x="210" y="255" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">2. Giá trị khi ĐÚNG</text>
+        <text x="210" y="279" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#047857">"Đạt"</text>
+
+        <rect x="605" y="225" width="290" height="72" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5"/>
+        <text x="750" y="255" text-anchor="middle" font-size="14" font-weight="800" fill="#9f1239">3. Giá trị khi SAI</text>
+        <text x="750" y="279" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#be123c">"Chưa đạt"</text>
+      </svg>
+    </div>
+
+    <!-- STEP 6 -->
+    <div id="step-if-simple" class="step" data-x="5600" data-y="1300" data-z="0" data-rotate-x="-15">
+      <div class="eyebrow">Ví dụ trực quan</div>
+      <h2>IF Đơn: Xét Kết Quả Học Tập &amp; Tiền Thưởng</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border-top:5px solid var(--emerald-600)">
+          <span class="badge badge-emerald">TRẢ VỀ CHỮ</span>
+          <h3 style="margin:10px 0 6px"><code>=IF(C3&gt;=5, "Đạt", "Cần cố gắng")</code></h3>
+          <p style="font-size:0.9rem;margin:0">Nếu điểm ô <code>C3</code> từ 5 trở lên ➔ in <b>"Đạt"</b>; ngược lại ➔ in <b>"Cần cố gắng"</b>.</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--blue-600)">
+          <span class="badge badge-blue">TRẢ VỀ SỐ (KHÔNG NGOẶC KÉP)</span>
+          <h3 style="margin:10px 0 6px"><code>=IF(C3&gt;=9, 50000, 0)</code></h3>
+          <p style="font-size:0.9rem;margin:0">Nếu đạt 9 điểm trở lên ➔ thưởng <b>50.000</b>; ngược lại ➔ <b>0</b> (số không bọc <code>""</code> để còn tính <code>SUM</code> được!).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7 -->
+    <div id="step-if-nested" class="step" data-x="4200" data-y="1300" data-z="-200" data-rotate-y="-20">
+      <div class="eyebrow">Nhiều hơn 2 lựa chọn</div>
+      <h2>IF Lồng Nhau: Xếp Loại 4 Mức (Giỏi / Khá / TB / Yếu)</h2>
+      <p>Khi có 4 mức xếp loại, ta đặt thêm hàm <code>IF</code> vào nhánh <b>SAI</b> của hàm trước — <b>đi từ cao xuống thấp</b>:</p>
+      <div class="card" style="background:#0f172a;color:#f8fafc;margin-top:8px">
+        <div style="font-family:monospace;font-size:1.08rem;line-height:1.9">
+          <span style="color:#fbbf24">=IF(</span><span style="color:#60a5fa">C3&gt;=8</span>, <span style="color:#34d399">"Giỏi"</span>,<br>
+          &nbsp;&nbsp;<span style="color:#fbbf24">IF(</span><span style="color:#60a5fa">C3&gt;=6.5</span>, <span style="color:#38bdf8">"Khá"</span>,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#fbbf24">IF(</span><span style="color:#60a5fa">C3&gt;=5</span>, <span style="color:#fde68a">"Trung bình"</span>, <span style="color:#fb7185">"Yếu"</span><span style="color:#fbbf24">)))</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px;background:#ecfdf5;border-color:#a7f3d0">
+        <p style="margin:0;font-size:0.9rem;color:#065f46">
+          💡 <b>Mẹo đếm ngoặc:</b> Mở bao nhiêu <code>IF(</code> thì cuối công thức đóng bấy nhiêu dấu ngoặc <code>)</code> (3 hàm IF ➔ đóng <b>3 dấu <code>)))</code></b>)!
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 8: AND / OR SVG -->
+    <div id="step-and-or-svg" class="step" data-x="2800" data-y="1300" data-z="150">
+      <div class="eyebrow">Nhiều điều kiện cùng lúc</div>
+      <h2>Bảng Chân Lý <code>AND</code> (VÀ) vs <code>OR</code> (HOẶC)</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border-top:5px solid var(--emerald-600)">
+          <span class="badge badge-emerald">AND — KHẮT KHE (CẦN TẤT CẢ)</span>
+          <h3 style="margin:10px 0 6px"><code>AND(ĐK1, ĐK2)</code></h3>
+          <p style="font-size:0.88rem">Chỉ <b>TRUE</b> khi <b>MỌI điều kiện đều ĐÚNG</b>.</p>
+          <p style="font-size:0.86rem;background:#fff;padding:10px;border-radius:8px;border:1px solid var(--line);margin:0">
+            <b>Ví dụ Học bổng:</b> Phải đạt Điểm TB &ge; 8.5 <b>VÀ</b> Hạnh kiểm = "Tốt":<br>
+            <code>=IF(AND(C3&gt;=8.5, D3="Tốt"), "Học bổng", "Không")</code>
+          </p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--purple-600)">
+          <span class="badge badge-purple">OR — RỘNG RÃI (CHỈ CẦN 1)</span>
+          <h3 style="margin:10px 0 6px"><code>OR(ĐK1, ĐK2)</code></h3>
+          <p style="font-size:0.88rem">Trả về <b>TRUE</b> chỉ cần <b>ÍT NHẤT 1 điều kiện ĐÚNG</b>.</p>
+          <p style="font-size:0.86rem;background:#fff;padding:10px;border-radius:8px;border:1px solid var(--line);margin:0">
+            <b>Ví dụ Cảnh báo:</b> Điểm &lt; 5 <b>HOẶC</b> Nghỉ &gt; 3 buổi:<br>
+            <code>=IF(OR(C3&lt;5, E3&gt;3), "Cần nhắc nhở", "Ổn")</code>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 9: INTERACTIVE SANDBOX -->
+    <div id="step-sandbox" class="step" data-x="1400" data-y="1300" data-z="250" data-scale="1.05">
+      <div class="eyebrow">Thực hành trực tiếp trên Slide</div>
+      <h2 style="margin-bottom:8px">Sandbox: Tự Động Xếp Loại &amp; Xét Học Bổng</h2>
+      <div class="interactive-box">
+        <div class="sb-toolbar">
+          <button type="button" class="btn-sb primary" id="sbModeSimple">IF đơn (Đạt / Chưa đạt)</button>
+          <button type="button" class="btn-sb" id="sbModeNested">IF lồng (4 mức)</button>
+          <button type="button" class="btn-sb" id="sbModeAnd">IF + AND (Học bổng)</button>
+          <button type="button" class="btn-sb" id="sbModeOr">IF + OR (Cảnh báo)</button>
+          <button type="button" class="btn-sb" id="sbResetBtn">↺ Đặt lại</button>
+        </div>
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th>Dòng</th>
+              <th class="col-hdr">Họ và tên</th>
+              <th class="col-hdr">Điểm TB (C)</th>
+              <th class="col-hdr">Hạnh kiểm (D)</th>
+              <th class="col-hdr">Số buổi nghỉ (E)</th>
+              <th class="col-hdr">Kết quả tự động (F)</th>
+            </tr>
+          </thead>
+          <tbody id="sbBody"></tbody>
+        </table>
+        <div id="sbFormulaHint" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:#065f46"></div>
+      </div>
+    </div>
+
+    <!-- STEP 10 -->
+    <div id="step-budget-alert" class="step" data-x="0" data-y="1300" data-z="200">
+      <div class="eyebrow">Ứng dụng thực tế 2</div>
+      <h2>Cảnh Báo Vượt Ngân Sách Tuần Bằng <code>IF</code></h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h4>💰 Dữ liệu chi tiêu tuần</h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0">
+            <li>Ô <code>B2</code>: Ngân sách cho phép = <code>200.000 ₫</code></li>
+            <li>Ô <code>B3</code>: Tổng chi thực tế = <code>235.000 ₫</code></li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--emerald-50);border-color:#a7f3d0">
+          <h4 style="color:#065f46">🚦 Công thức đèn giao thông</h4>
+          <p style="font-size:0.9rem;margin:0;color:#065f46">
+            <code>=IF(B3&gt;$B$2, "⚠️ Vượt ngân sách!", "✅ Trong tầm kiểm soát")</code>
+          </p>
+          <p style="font-size:0.84rem;margin:8px 0 0;color:#047857">Kết hợp với dấu khóa <code>$B$2</code> của Buổi 05 để kéo cho cả 4 tuần!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 11 -->
+    <div id="step-quotes-rule" class="step" data-x="0" data-y="2600" data-z="0">
+      <div class="eyebrow">Quy tắc sống còn</div>
+      <h2>Khi Nào Phải Bọc Dấu Ngoặc Kép <code>"..."</code>?</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card" style="border-left:5px solid var(--emerald-600)">
+          <h4 style="color:#065f46">✅ PHẢI bọc ngoặc kép <code>"..."</code></h4>
+          <p style="font-size:0.9rem;margin:0">Mọi giá trị là <b>CHỮ (Text)</b>: <code>"Đạt"</code>, <code>"Giỏi"</code>, <code>"Tốt"</code>, <code>"Vượt mức"</code>. Quên ngoặc kép sẽ bị lỗi <code>#NAME?</code> ngay!</p>
+        </div>
+        <div class="card" style="border-left:5px solid var(--blue-600)">
+          <h4 style="color:#1e40af">🔢 KHÔNG bọc ngoặc kép</h4>
+          <p style="font-size:0.9rem;margin:0">Mọi giá trị là <b>SỐ (Number)</b> hoặc <b>tên ô / công thức</b>: <code>50000</code>, <code>0</code>, <code>C3*10%</code>. Nếu viết <code>"50000"</code> thì biến thành chữ, không cộng <code>SUM</code> được!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 12 -->
+    <div id="step-common-errors" class="step" data-x="1400" data-y="2600" data-z="-150" data-rotate-x="15">
+      <div class="eyebrow">Chẩn đoán &amp; Khắc phục</div>
+      <h2>4 Lỗi Kinh Điển Khi Viết Hàm <code>IF</code></h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card" style="border-left:4px solid var(--rose-500)">
+          <h4 style="color:#9f1239;margin-bottom:6px">1. Lỗi <code>#NAME?</code></h4>
+          <p style="font-size:0.88rem;margin:0">Quên dấu ngoặc kép quanh chữ (viết <code>=IF(C3&gt;=5, Đạt, Trượt)</code> thay vì <code>"Đạt"</code>).</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--amber-500)">
+          <h4 style="color:#92400e;margin-bottom:6px">2. Xếp ngược thứ tự <code>IF</code> lồng</h4>
+          <p style="font-size:0.88rem;margin:0">Kiểm tra <code>&gt;=5</code> trước <code>&gt;=8</code> ➔ bạn `9.5` điểm cũng bị gán thành <i>"Trung bình"</i>!</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--blue-600)">
+          <h4 style="color:#1e40af;margin-bottom:6px">3. Thiếu ngoặc đóng <code>)</code></h4>
+          <p style="font-size:0.88rem;margin:0">Viết 3 hàm <code>IF</code> lồng nhau nhưng chỉ đóng 1 dấu <code>)</code> thay vì <code>)))</code>.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--purple-600)">
+          <h4 style="color:#5b21b6;margin-bottom:6px">4. Nhầm <code>AND</code> với <code>OR</code></h4>
+          <p style="font-size:0.88rem;margin:0">Đề bài yêu cầu đạt cả 2 điều kiện nhưng dùng <code>OR</code> ➔ xét thưởng sai hàng loạt.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 13 -->
+    <div id="step-challenge-1" class="step" data-x="2800" data-y="2600" data-z="0" data-rotate-y="15">
+      <div class="eyebrow">Thử thách nhanh 1</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin-bottom:6px">Đoán Kết Quả Với <code>C3 = 8.0</code>, <code>D3 = "Khá"</code>, <code>E3 = 4</code></h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-sb reveal-all-btn" data-target="step-challenge-1">👁️ Hiện tất cả</button>
+          <button type="button" class="btn-sb hide-all-btn" data-target="step-challenge-1">↺ Ẩn lại</button>
+        </div>
+      </div>
+      <table class="mini-sheet" style="margin-top:8px">
+        <thead><tr><th>Công thức</th><th>Kết quả trả về là gì?</th></tr></thead>
+        <tbody>
+          <tr><td><code>=IF(C3&gt;=8, "Giỏi", "Khá")</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='"Giỏi" (vì 8.0 >= 8 là TRUE)'>👁️ Xem đáp án</button></td></tr>
+          <tr><td><code>=IF(AND(C3&gt;=8, D3="Tốt"), "Thưởng", "Không")</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='"Không" (vì D3="Khá", chưa đạt Tốt)'>👁️ Xem đáp án</button></td></tr>
+          <tr><td><code>=IF(OR(C3&lt;5, E3&gt;3), "Cảnh báo", "Ổn")</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='"Cảnh báo" (vì E3=4 > 3 là TRUE)'>👁️ Xem đáp án</button></td></tr>
+          <tr><td><code>=IF(D3&lt;&gt;"Tốt", "Cần rèn luyện", "Xuất sắc")</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='"Cần rèn luyện" (vì Khá khác Tốt)'>👁️ Xem đáp án</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 14 -->
+    <div id="step-challenge-2" class="step" data-x="4200" data-y="2600" data-z="200">
+      <div class="eyebrow">Thử thách nhanh 2 · Bác sĩ Sửa hàm IF</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin-bottom:6px">Bắt Bệnh &amp; Kê Đơn Cho 4 Công Thức Lỗi</h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-sb reveal-all-btn" data-target="step-challenge-2">👁️ Hiện tất cả</button>
+          <button type="button" class="btn-sb hide-all-btn" data-target="step-challenge-2">↺ Ẩn lại</button>
+        </div>
+      </div>
+      <table class="mini-sheet" style="margin-top:8px">
+        <thead><tr><th>Công thức bị lỗi</th><th>Cách sửa đúng</th></tr></thead>
+        <tbody>
+          <tr><td><code>=IF(C3&gt;=5, Đạt, Trượt)</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='Bọc ngoặc kép: =IF(C3>=5, "Đạt", "Trượt")'>🩺 Chẩn đoán</button></td></tr>
+          <tr><td><code>=IF(C3&gt;=5, "TB", IF(C3&gt;=8, "Giỏi", "Yếu"))</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='Kiểm tra >=8 trước >=5!'>🩺 Chẩn đoán</button></td></tr>
+          <tr><td><code>=IF(AND(C3&gt;=8.5, "Tốt"), "Thưởng", "Không")</code></td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='Thiếu ô so sánh: D3="Tốt"'>🩺 Chẩn đoán</button></td></tr>
+          <tr><td><code>=IF(C3&gt;=9, "50000", "0")</code> (muốn tính SUM)</td><td style="text-align:center"><button type="button" class="reveal-btn" data-ans='Bỏ ngoặc kép: =IF(C3>=9, 50000, 0)'>🩺 Chẩn đoán</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STEP 15 -->
+    <div id="step-tips" class="step" data-x="5600" data-y="2600" data-z="0" data-rotate-z="-10">
+      <div class="eyebrow">Mẹo viết công thức gọn đẹp</div>
+      <h2>3 Nguyên Tắc Viết <code>IF</code> Lồng Không Bao Giờ Rối</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><span class="badge badge-emerald">1. TỪ CAO → THẤP</span><p style="font-size:0.88rem;margin:8px 0 0">Luôn đặt điều kiện khó/cao nhất (<code>&gt;=8</code>) lên đầu tiên rồi hạ dần xuống.</p></div>
+        <div class="card"><span class="badge badge-blue">2. TÔ MÀU NGOẶC</span><p style="font-size:0.88rem;margin:8px 0 0">Google Sheets tô màu từng cặp ngoặc <code>()</code> — đếm đúng số ngoặc mở = số ngoặc đóng.</p></div>
+        <div class="card"><span class="badge badge-amber">3. TEST BIÊN</span><p style="font-size:0.88rem;margin:8px 0 0">Luôn thử gõ điểm đúng mốc biên (<code>8.0</code>, <code>6.5</code>, <code>5.0</code>, <code>4.9</code>) để kiểm tra độ chính xác!</p></div>
+      </div>
+    </div>
+
+    <!-- STEP 16 -->
+    <div id="step-class-project" class="step" data-x="4200" data-y="3800" data-z="0">
+      <div class="eyebrow">Sản phẩm thực hành tại lớp (25 phút)</div>
+      <h2>Dự Án: Hệ Thống Xếp Loại Học Lực &amp; Cảnh Báo Ngân Sách</h2>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h4 style="color:var(--emerald-600);margin-bottom:8px">📋 Sheet 1: <code>XepLoaiHocLuc</code></h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0">
+            <li>8 học sinh gồm: Họ tên, Điểm TB, Hạnh kiểm, Số buổi nghỉ.</li>
+            <li>Cột <b>Xếp loại</b>: dùng IF lồng 4 mức (Giỏi / Khá / TB / Yếu).</li>
+            <li>Cột <b>Học bổng</b>: dùng <code>IF + AND</code> (TB &ge; 8.5 và Hạnh kiểm Tốt).</li>
+            <li>Cột <b>Nhắc nhở</b>: dùng <code>IF + OR</code> (TB &lt; 5 hoặc nghỉ &gt; 3 buổi).</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--emerald-50);border-color:#a7f3d0">
+          <h4 style="color:#065f46;margin-bottom:8px">💰 Sheet 2: <code>CanhBaoNganSach</code></h4>
+          <ul style="padding-left:18px;line-height:1.8;font-size:0.9rem;margin:0;color:#065f46">
+            <li>Ô ngân sách chuẩn ở hàng 2 (ví dụ <code>200.000 ₫</code>).</li>
+            <li>4 tuần chi tiêu thực tế + cột <b>Cảnh báo</b> tự động (khóa <code>$</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 17 -->
+    <div id="step-homework" class="step" data-x="2800" data-y="3800" data-z="150" data-rotate-x="-15">
+      <div class="eyebrow">Nhiệm vụ về nhà</div>
+      <h2>Bộ 4 Phiếu Bài Tập Buổi 07 (Tổng Hợp &amp; 3 Mức Độ)</h2>
+      <div class="card" style="margin-top:8px">
+        <ul style="padding-left:20px;line-height:1.85;color:var(--ink-soft)">
+          <li><b>Phiếu tổng hợp:</b> 6 bài gõ nhanh <code>IF/AND/OR</code>, dự án 2 Sheet &amp; Rubric 30đ.</li>
+          <li><b>🟢 Mức Cơ bản:</b> Xét Đạt / Chưa đạt &amp; Cảnh báo ngân sách tuần (IF đơn).</li>
+          <li><b>🟡 Mức Vận dụng:</b> Tự động xếp loại 4 mức học lực (IF lồng nhau).</li>
+          <li><b>🔴 Mức Khó:</b> Xét Học bổng &amp; Cảnh báo kết hợp <code>IF + AND + OR</code>.</li>
+        </ul>
+        <a href="buoi-07-bai-tap.html" class="btn-hud active" style="padding:10px 20px;font-size:0.92rem">📝 Mở Phiếu Bài Tập Buổi 07 ➔</a>
+      </div>
+    </div>
+
+    <!-- STEP 18 -->
+    <div id="step-quiz" class="step" data-x="1400" data-y="3800" data-z="200">
+      <div class="eyebrow">Kiểm tra nhanh cuối buổi</div>
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <span class="badge badge-emerald" id="quizCounterBadge">Câu hỏi 1 / 10</span>
+          <div class="quiz-dots" id="quizDotsWrap"></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:0.88rem;font-weight:800;color:var(--emerald-600)">Điểm: <span id="quizScoreNumber">0</span> / 10</span>
+            <button type="button" class="btn-sb" id="quizQuickRestartBtn" title="Làm lại từ đầu">↺ Làm lại</button>
+          </div>
+        </div>
+        <div class="quiz-q-title" id="quizQuestionText">Đang tải câu hỏi...</div>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+        <div class="quiz-feedback" id="quizFeedbackBox"><span style="font-size:1.2rem">💡</span><span id="quizFeedbackText"></span></div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:0.82rem;color:var(--muted)" id="quizStatusHint">Chọn một đáp án đúng nhất để tiếp tục.</span>
+          <button type="button" class="btn-hud active" id="quizNextBtn" style="display:none;padding:9px 18px">Câu tiếp theo ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 19 -->
+    <div id="step-summary" class="step dark" data-x="0" data-y="3800" data-z="0">
+      <div class="eyebrow" style="color:#6ee7b7">Tổng kết Buổi 07</div>
+      <h1>Chúc Mừng Em Làm Chủ Tư Duy Logic <code>IF</code>, <code>AND</code>, <code>OR</code>!</h1>
+      <div class="grid-3" style="margin:18px 0">
+        <div class="card"><span class="badge badge-emerald">IF ĐƠN</span><p style="margin:8px 0 0;font-size:0.88rem">3 thành phần: Điều kiện, Giá trị khi Đúng, Giá trị khi Sai.</p></div>
+        <div class="card"><span class="badge badge-blue">IF LỒNG NHAU</span><p style="margin:8px 0 0;font-size:0.88rem">Xếp từ cao xuống thấp và đóng đủ số dấu ngoặc <code>)</code>.</p></div>
+        <div class="card"><span class="badge badge-purple">AND / OR</span><p style="margin:8px 0 0;font-size:0.88rem"><code>AND</code>: đúng tất cả · <code>OR</code>: đúng ít nhất 1 điều kiện.</p></div>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,0.4)">
+        <p style="margin:0;color:#e2e8f0">🚀 <b>Hé lộ Buổi 08:</b> Đếm có bao nhiêu bạn đạt <i>"Giỏi"</i> hoặc tính tổng tiền chi cho riêng mục <i>"Ăn uống"</i>? Buổi sau em sẽ học <b><code>COUNTIF</code>, <code>SUMIF</code> &amp; <code>AVERAGEIF</code></b>!</p>
+      </div>
+    </div>
+
+    <!-- STEP 20 -->
+    <div id="overview" class="step" data-x="2800" data-y="1800" data-z="7200" data-scale="7.5"></div>
+  </div>
+  </div>
+
+  <aside class="drawer" id="teachingDrawer">
+    <div class="drawer-head"><h3 style="margin:0">📋 Giáo Án Sư Phạm Buổi 07</h3><button type="button" id="drawerCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button></div>
+    <div class="drawer-body">
+      <p><b>00–12p · Khởi động &amp; 6 toán tử so sánh:</b> Đặt bài toán gõ tay Giỏi/Khá rồi điểm thay đổi. Ôn kỹ ký hiệu khác nhau <code>&lt;&gt;</code>.</p>
+      <p><b>12–35p · IF đơn &amp; IF lồng nhau:</b> Giải thích SVG Trạm 5, nhấn mạnh quy tắc dấu ngoặc kép <code>"..."</code> cho chữ vs số, và xếp điều kiện từ cao xuống thấp.</p>
+      <p><b>35–58p · AND/OR &amp; Sandbox Trạm 9:</b> Chuyển qua 4 chế độ (IF đơn, IF lồng, IF+AND, IF+OR) trên <b>Sandbox Trạm 9</b> và cho HS chỉnh điểm <code>+ / −</code>, đổi hạnh kiểm để xem chữ tự nhảy!</p>
+      <p><b>58–85p · Thử thách &amp; Dự án tại lớp:</b> Làm miệng Trạm 13–14. HS tạo 2 Sheet: <i>XepLoaiHocLuc</i> và <i>CanhBaoNganSach</i>.</p>
+      <p><b>85–100p · Quiz &amp; Tổng kết:</b> Chấm 10 câu Quiz Trạm 18 và giao bộ 4 Phiếu bài tập Buổi 07.</p>
+    </div>
+  </aside>
+
+  <div class="modal" id="shortcutsModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">⌨️ Phím Tắt Điều Khiển Slide</h3><button type="button" id="modalCloseBtn" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800">✕</button></div>
+      <table style="width:100%;line-height:2.1;font-size:0.95rem">
+        <tr><td><kbd>→</kbd> hoặc <kbd>Space</kbd></td><td>Chuyển sang trạm tiếp theo</td></tr>
+        <tr><td><kbd>←</kbd></td><td>Quay lại trạm trước</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Bật / Tắt Toàn cảnh 3D</td></tr>
+        <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Phóng to / Thu nhỏ / Đặt lại 100%</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Mở / Đóng bảng phím tắt</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Thông báo</div>
+
+  <script src="assets/js/impress.js"></script>
+  <script>
+    const toastBox = document.getElementById('toastBox');
+    let toastTimer;
+    function showToast(msg) { clearTimeout(toastTimer); toastBox.textContent = msg; toastBox.classList.add('show'); toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2500); }
+
+    const impressApi = impress(); impressApi.init();
+    const stations = [
+      "Trạm 1: Khởi động & Ôn tập","Trạm 2: Mục tiêu 100 phút","Trạm 3: Vì sao cần hàm IF?",
+      "Trạm 4: 6 Toán tử so sánh","Trạm 5: Giải phẫu hàm IF","Trạm 6: Ví dụ IF đơn",
+      "Trạm 7: IF lồng nhau (4 mức)","Trạm 8: Bảng chân lý AND & OR","Trạm 9: Sandbox Xếp loại & Học bổng",
+      "Trạm 10: Cảnh báo Ngân sách","Trạm 11: Quy tắc ngoặc kép","Trạm 12: 4 Lỗi logic hay gặp",
+      "Trạm 13: Đoán kết quả IF/AND/OR","Trạm 14: Bác sĩ Sửa hàm IF","Trạm 15: Mẹo viết IF không rối",
+      "Trạm 16: Dự án tại lớp","Trạm 17: Bài tập về nhà","Trạm 18: Trắc nghiệm 10 câu",
+      "Trạm 19: Tổng kết bài học","Trạm 20: Toàn cảnh 3D"
+    ];
+
+    const jumpSelect = document.getElementById('stationJumpSelect');
+    document.addEventListener('impress:stepenter', (e) => {
+      const stepEl = e.target;
+      const allSteps = Array.from(document.querySelectorAll('#impress .step'));
+      const idx = allSteps.indexOf(stepEl);
+      if (stepEl.id === 'overview') {
+        document.getElementById('impress').classList.add('step-overview');
+        document.getElementById('overviewToggleBtn').classList.add('active');
+        document.getElementById('currentStationName').textContent = "🌌 Toàn cảnh không gian 3D";
+        document.getElementById('slideIndicator').textContent = "Overview";
+        document.getElementById('progressFill').style.width = "100%";
+        document.getElementById('progressPercent').textContent = "100%";
+      } else {
+        document.getElementById('impress').classList.remove('step-overview');
+        document.getElementById('overviewToggleBtn').classList.remove('active');
+        const num = idx + 1, pct = Math.round((num / allSteps.length) * 100);
+        document.getElementById('currentStationName').textContent = stations[idx] || `Trạm ${num}`;
+        document.getElementById('slideIndicator').textContent = `${num} / ${allSteps.length}`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+      }
+      if (jumpSelect && stepEl.id) jumpSelect.value = stepEl.id;
+      if (stepEl.id && location.hash !== `#/${stepEl.id}`) history.replaceState(null, '', `#/${stepEl.id}`);
+    });
+
+    document.getElementById('prevBtn').onclick = () => impressApi.prev();
+    document.getElementById('nextBtn').onclick = () => impressApi.next();
+    jumpSelect.onchange = (e) => impressApi.goto(e.target.value);
+    const drawer = document.getElementById('teachingDrawer');
+    document.getElementById('overviewToggleBtn').onclick = () => { drawer.classList.remove('open'); impressApi.goto(document.getElementById('impress').classList.contains('step-overview') ? 'step-intro' : 'overview'); };
+    document.getElementById('teachingDrawerBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('drawerCloseBtn').onclick = () => drawer.classList.remove('open');
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    document.getElementById('shortcutsBtn').onclick = () => { drawer.classList.remove('open'); shortcutsModal.classList.add('show'); };
+    document.getElementById('modalCloseBtn').onclick = () => shortcutsModal.classList.remove('show');
+    shortcutsModal.onclick = (e) => { if (e.target === shortcutsModal) shortcutsModal.classList.remove('show'); };
+
+    let slideZoom = 1;
+    const zoomStage = document.getElementById('zoomStage'), zoomResetBtn = document.getElementById('zoomResetBtn');
+    function setSlideZoom(val) { slideZoom = Math.min(1.6, Math.max(0.5, Math.round(val * 10) / 10)); zoomStage.style.transform = `scale(${slideZoom})`; zoomResetBtn.textContent = `${Math.round(slideZoom * 100)}%`; }
+    document.getElementById('zoomInBtn').onclick = () => setSlideZoom(slideZoom + 0.1);
+    document.getElementById('zoomOutBtn').onclick = () => setSlideZoom(slideZoom - 0.1);
+    zoomResetBtn.onclick = () => setSlideZoom(1);
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+      if (e.key === '?' || (e.key === '/' && e.shiftKey)) shortcutsModal.classList.toggle('show');
+      if (e.key === 'o' || e.key === 'O') impressApi.goto(document.getElementById('impress').classList.contains('step-overview') ? 'step-intro' : 'overview');
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); setSlideZoom(slideZoom + 0.1); }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); setSlideZoom(slideZoom - 0.1); }
+      if (e.key === '0') { e.preventDefault(); setSlideZoom(1); }
+    });
+
+    // Reveal / Hide challenges
+    document.querySelectorAll('.reveal-btn').forEach(btn => {
+      const td = btn.parentElement; td.dataset.ans = btn.dataset.ans; td.dataset.origLabel = btn.textContent;
+      btn.onclick = (e) => { e.stopPropagation(); td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`; };
+    });
+    document.querySelectorAll('.reveal-all-btn').forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); document.getElementById(btn.dataset.target).querySelectorAll('td[data-ans]').forEach(td => { td.innerHTML = `<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`; }); };
+    });
+    document.querySelectorAll('.hide-all-btn').forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); document.getElementById(btn.dataset.target).querySelectorAll('td[data-ans]').forEach(td => { const b = document.createElement('button'); b.type='button'; b.className='reveal-btn'; b.textContent=td.dataset.origLabel; b.onclick=(ev)=>{ev.stopPropagation();td.innerHTML=`<b style="color:#047857;font-size:0.84rem">✅ ${td.dataset.ans}</b>`;}; td.innerHTML=''; td.appendChild(b); }); };
+    });
+
+    // SANDBOX (STEP 9)
+    const sbInit = [
+      { row: 3, name: 'Lê Thảo Chi', score: 9.2, hk: 'Tốt', abs: 0 },
+      { row: 4, name: 'Nguyễn Minh An', score: 8.6, hk: 'Khá', abs: 1 },
+      { row: 5, name: 'Vũ Ngọc Hà', score: 7.4, hk: 'Tốt', abs: 2 },
+      { row: 6, name: 'Trần Gia Bảo', score: 5.8, hk: 'Tốt', abs: 4 },
+      { row: 7, name: 'Phạm Hoàng Dũng', score: 4.5, hk: 'Khá', abs: 2 }
+    ];
+    let sbData = sbInit.map(s => ({ ...s }));
+    let sbMode = 'simple';
+    const modeBtns = { simple: 'sbModeSimple', nested: 'sbModeNested', and: 'sbModeAnd', or: 'sbModeOr' };
+    const modeFormulas = {
+      simple: 'Công thức đang chạy: <code>=IF(C3&gt;=5, "Đạt", "Chưa đạt")</code>',
+      nested: 'Công thức đang chạy: <code>=IF(C3&gt;=8, "Giỏi", IF(C3&gt;=6.5, "Khá", IF(C3&gt;=5, "Trung bình", "Yếu")))</code>',
+      and: 'Công thức đang chạy: <code>=IF(AND(C3&gt;=8.5, D3="Tốt"), "🏆 Học bổng", "Không")</code>',
+      or: 'Công thức đang chạy: <code>=IF(OR(C3&lt;5, E3&gt;3), "⚠️ Cần nhắc nhở", "✅ Ổn")</code>'
+    };
+
+    function evalStudent(s) {
+      if (sbMode === 'simple') return s.score >= 5 ? '<span class="pill-gioi">Đạt</span>' : '<span class="pill-yeu">Chưa đạt</span>';
+      if (sbMode === 'nested') {
+        if (s.score >= 8) return '<span class="pill-gioi">Giỏi</span>';
+        if (s.score >= 6.5) return '<span class="pill-kha">Khá</span>';
+        if (s.score >= 5) return '<span class="pill-tb">Trung bình</span>';
+        return '<span class="pill-yeu">Yếu</span>';
+      }
+      if (sbMode === 'and') return (s.score >= 8.5 && s.hk === 'Tốt') ? '<span class="pill-gioi">🏆 Học bổng</span>' : '<span style="color:#64748b">Không</span>';
+      return (s.score < 5 || s.abs > 3) ? '<span class="pill-yeu">⚠️ Cần nhắc nhở</span>' : '<span class="pill-gioi">✅ Ổn</span>';
+    }
+
+    function renderSb() {
+      Object.entries(modeBtns).forEach(([k, id]) => document.getElementById(id).classList.toggle('primary', k === sbMode));
+      document.getElementById('sbFormulaHint').innerHTML = modeFormulas[sbMode] + ' · <i>Thử bấm + / − hoặc đổi Hạnh kiểm để thấy kết quả tự đổi!</i>';
+      document.getElementById('sbBody').innerHTML = sbData.map((s, i) => `
+        <tr>
+          <td class="row-num">${s.row}</td>
+          <td><b>${s.name}</b></td>
+          <td class="num"><button type="button" class="qty-btn" data-i="${i}" data-f="score" data-d="-0.5">−</button> <span style="display:inline-block;min-width:28px">${s.score.toFixed(1)}</span> <button type="button" class="qty-btn" data-i="${i}" data-f="score" data-d="0.5">+</button></td>
+          <td style="text-align:center"><button type="button" class="btn-sb" data-i="${i}" data-hk="1" style="padding:2px 9px">${s.hk}</button></td>
+          <td class="num"><button type="button" class="qty-btn" data-i="${i}" data-f="abs" data-d="-1">−</button> <span style="display:inline-block;min-width:18px">${s.abs}</span> <button type="button" class="qty-btn" data-i="${i}" data-f="abs" data-d="1">+</button></td>
+          <td style="text-align:center">${evalStudent(s)}</td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('#sbBody .qty-btn').forEach(b => b.onclick = (e) => {
+        e.stopPropagation();
+        const i = Number(b.dataset.i), f = b.dataset.f, d = Number(b.dataset.d);
+        if (f === 'score') sbData[i].score = Math.min(10, Math.max(0, Number((sbData[i].score + d).toFixed(1))));
+        else sbData[i].abs = Math.max(0, sbData[i].abs + d);
+        renderSb();
+      });
+      document.querySelectorAll('#sbBody button[data-hk]').forEach(b => b.onclick = (e) => {
+        e.stopPropagation();
+        const i = Number(b.dataset.i);
+        sbData[i].hk = sbData[i].hk === 'Tốt' ? 'Khá' : 'Tốt';
+        renderSb();
+      });
+    }
+    Object.entries(modeBtns).forEach(([k, id]) => document.getElementById(id).onclick = (e) => { e.stopPropagation(); sbMode = k; renderSb(); });
+    document.getElementById('sbResetBtn').onclick = (e) => { e.stopPropagation(); sbData = sbInit.map(s => ({ ...s })); sbMode = 'simple'; renderSb(); showToast('↺ Đã đặt lại Sandbox!'); };
+    renderSb();
+
+    // QUIZ 10 QUESTIONS
+    const quizQuestions = [
+      { question: "Cú pháp đúng chuẩn của hàm IF trong Google Sheets là gì?", options: ["=IF(điều_kiện, nếu_SAI, nếu_ĐÚNG)", "=IF(điều_kiện, nếu_ĐÚNG, nếu_SAI)", "=IF(nếu_ĐÚNG, điều_kiện)", "IF(điều_kiện, Đúng, Sai)"], answer: 1, explain: "Hàm IF gồm 3 phần theo đúng thứ tự: điều kiện kiểm tra, giá trị khi ĐÚNG, và giá trị khi SAI." },
+      { question: "Toán tử nào dùng để kiểm tra hai giá trị 'KHÁC NHAU' (không bằng nhau)?", options: ["!=", "<>", "/=", "><"], answer: 1, explain: "Trên Google Sheets và Excel, toán tử khác nhau là dấu <>." },
+      { question: "Công thức =IF(C3>=5, Đạt, Trượt) sẽ bị báo lỗi gì?", options: ["#DIV/0!", "#NAME?", "#REF!", "Không lỗi"], answer: 1, explain: "Vì chữ Đạt và Trượt chưa bọc trong dấu ngoặc kép \"Đạt\", \"Trượt\" nên máy hiểu nhầm là tên hàm và báo #NAME?." },
+      { question: "Nếu C3 = 8.0, công thức =IF(C3>=8, \"Giỏi\", \"Khá\") trả về kết quả nào?", options: ["\"Giỏi\"", "\"Khá\"", "TRUE", "#ERROR!"], answer: 0, explain: "Toán tử >= bao gồm cả dấu bằng, nên 8.0 >= 8 là ĐÚNG ➔ trả về \"Giỏi\"." },
+      { question: "Khi viết 3 hàm IF lồng nhau để xếp 4 mức học lực, cuối công thức cần đóng bao nhiêu dấu ngoặc tròn?", options: ["1 dấu )", "2 dấu ))", "3 dấu )))", "4 dấu ))))"], answer: 2, explain: "Mở bao nhiêu hàm IF( thì phải đóng bấy nhiêu dấu ngoặc tròn ) tương ứng." },
+      { question: "Vì sao công thức =IF(C3>=5, \"TB\", IF(C3>=8, \"Giỏi\", \"Yếu\")) xếp loại SAI cho học sinh 9.5 điểm?", options: ["Vì thiếu dấu =", "Vì điều kiện >=5 được xét trước >=8, nên 9.5 thỏa ngay >=5 và dừng lại ở \"TB\"", "Vì không dùng được chữ tiếng Việt", "Vì sai dấu ngoặc kép"], answer: 1, explain: "Với IF lồng nhau, phải kiểm tra từ điều kiện cao nhất (>=8) xuống thấp dần." },
+      { question: "Hàm AND(ĐK1, ĐK2) trả về TRUE khi nào?", options: ["Chỉ cần 1 trong 2 điều kiện đúng", "Cả 2 điều kiện ĐỀU phải đúng", "Cả 2 điều kiện đều sai", "Không điều kiện nào đúng"], answer: 1, explain: "AND có nghĩa là VÀ — tất cả các điều kiện bên trong đều phải thỏa mãn." },
+      { question: "Muốn cảnh báo nếu điểm < 5 HOẶC số buổi nghỉ > 3, ta dùng hàm logic nào?", options: ["AND", "OR", "SUM", "COUNT"], answer: 1, explain: "OR (HOẶC) trả về TRUE khi ít nhất 1 trong các điều kiện bên trong là đúng." },
+      { question: "Nếu muốn cộng tổng tiền thưởng bằng hàm SUM sau khi xét thưởng bằng IF, công thức nào ĐÚNG?", options: ["=IF(C3>=9, \"50000\", \"0\")", "=IF(C3>=9, 50000, 0)", "=IF(C3>=9, 50000đ, 0)", "Không dùng được"], answer: 1, explain: "Số trả về từ IF không được bọc ngoặc kép để Google Sheets hiểu là kiểu Số và cộng SUM được." },
+      { question: "Với C3 = 8.8 và D3 = \"Khá\", kết quả của =IF(AND(C3>=8.5, D3=\"Tốt\"), \"Học bổng\", \"Không\") là:", options: ["\"Học bổng\"", "\"Không\"", "TRUE", "FALSE"], answer: 1, explain: "Dù C3>=8.5 đúng nhưng D3=\"Tốt\" sai, nên AND trả về FALSE ➔ kết quả là \"Không\"." }
+    ];
+
+    let quizIndex = 0, quizScore = 0, quizAnswered = Array(quizQuestions.length).fill(false);
+    const quizDotsWrap = document.getElementById('quizDotsWrap');
+    function initQuizDots() {
+      quizDotsWrap.innerHTML = quizQuestions.map((_, i) => `<div class="quiz-dot" id="qDot${i}" title="Xem câu ${i + 1}">${i + 1}</div>`).join('');
+      quizDotsWrap.querySelectorAll('.quiz-dot').forEach((d, i) => d.onclick = (e) => { e.stopPropagation(); quizIndex = i; renderQuizStep(); });
+    }
+    initQuizDots();
+    function restartQuiz() { quizIndex = 0; quizScore = 0; quizAnswered = Array(quizQuestions.length).fill(false); document.getElementById('quizScoreNumber').textContent = '0'; initQuizDots(); renderQuizStep(); }
+    document.getElementById('quizQuickRestartBtn').onclick = (e) => { e.stopPropagation(); restartQuiz(); showToast('↺ Đã làm mới Quiz!'); };
+
+    function renderQuizStep() {
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quizCounterBadge').textContent = `Câu hỏi ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = `${quizIndex + 1}. ${q.question}`;
+      const optionsWrap = document.getElementById('quizOptionsWrap'); optionsWrap.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'quiz-btn';
+        btn.innerHTML = `<span class="letter-badge">${['A','B','C','D'][idx]}</span> <span>${opt}</span>`;
+        btn.onclick = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } handleAnswer(idx); };
+        optionsWrap.appendChild(btn);
+      });
+      document.getElementById('quizFeedbackBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      document.getElementById('quizStatusHint').textContent = 'Chọn một đáp án đúng nhất để tiếp tục.';
+      document.querySelectorAll('.quiz-dot').forEach((d, i) => d.classList.toggle('current', i === quizIndex));
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (quizAnswered[quizIndex]) return; quizAnswered[quizIndex] = true;
+      const q = quizQuestions[quizIndex], buttons = document.querySelectorAll('#quizOptionsWrap .quiz-btn');
+      if (chosenIdx === q.answer) {
+        buttons[chosenIdx].classList.add('correct'); quizScore++; document.getElementById('quizScoreNumber').textContent = quizScore;
+        document.getElementById(`qDot${quizIndex}`).classList.add('done'); showToast('🎉 Chính xác!');
+      } else {
+        buttons[chosenIdx].classList.add('wrong'); buttons[q.answer].classList.add('correct');
+        const dot = document.getElementById(`qDot${quizIndex}`); dot.style.background = '#f43f5e'; dot.style.color = '#fff'; showToast('Chưa đúng, xem giải thích nhé!');
+      }
+      buttons.forEach(b => { b.style.pointerEvents = 'none'; b.disabled = true; });
+      const fb = document.getElementById('quizFeedbackBox'); document.getElementById('quizFeedbackText').textContent = q.explain;
+      fb.style.display = 'flex'; fb.style.background = chosenIdx === q.answer ? '#ecfdf5' : '#fff1f2';
+      fb.style.color = chosenIdx === q.answer ? '#065f46' : '#9f1239'; fb.style.border = chosenIdx === q.answer ? '1px solid #a7f3d0' : '1px solid #fecdd3';
+      const nextBtn = document.getElementById('quizNextBtn'); nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? '🎉 Xem kết quả chung cuộc' : 'Câu tiếp theo ➔';
+    }
+
+    document.getElementById('quizNextBtn').onclick = (e) => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (quizIndex < quizQuestions.length - 1) { quizIndex++; renderQuizStep(); }
+      else {
+        document.getElementById('quizOptionsWrap').innerHTML = `<div style="text-align:center;padding:24px;background:#ecfdf5;border-radius:16px;border:2px solid #6ee7b7"><div style="font-size:2.8rem;margin-bottom:6px">🏆</div><h3 style="color:#065f46;margin:0 0 8px">Hoàn Thành Thử Thách Buổi 07!</h3><p style="color:#047857;font-size:1.08rem;margin:0 0 16px">Kết quả: <b>${quizScore} / ${quizQuestions.length}</b></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-hud" id="btnRestartQuiz" style="background:#059669;border:none;padding:10px 20px">↺ Làm lại</button><button type="button" class="btn-hud" onclick="impressApi.goto('step-summary')" style="background:#0f172a;border:none;padding:10px 20px">Sang Tổng Kết ➔</button></div></div>`;
+        document.getElementById('quizFeedbackBox').style.display = 'none';
+        document.getElementById('quizNextBtn').style.display = 'none';
+        document.getElementById('btnRestartQuiz').onclick = (re) => { if (re) { re.preventDefault(); re.stopPropagation(); } restartQuiz(); };
+      }
+    };
+    renderQuizStep();
+  </script>
+</body>
+</html>
